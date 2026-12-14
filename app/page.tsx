@@ -11,6 +11,7 @@ import AuditSection from '@/components/AuditSection';
 import KnowledgeBaseSection from '@/components/KnowledgeBaseSection';
 import ProfessionsShowcaseSection from '@/components/ProfessionsShowcaseSection';
 import SeoLeadSection from '@/components/SeoLeadSection';
+import ReliabilitySection from '@/components/ReliabilitySection';
 
 export const metadata: Metadata = {
   title: 'Рекрутингове агентство іноземних працівників в Україні | Recruiter I Club',
@@ -133,7 +134,7 @@ const jsonLd = {
           'name': 'Коли сплачується комісія агенції за підбір персоналу?',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'Залізне правило Recruiter I Club: комісію агенції роботодавець сплачує виключно в кінці — після того, як працівник фактично прибув на підприємство та вийшов на свою робочу зміну. Жодних передоплат за послуги рекрутингу до прибуття людей ми не беремо.',
+            'text': 'Наша комісія сплачується після того, як працівник приїхав і вийшов на роботу. Точну ціну замовлення називаємо після анкети і консультації, бо вона залежить від країни, професії, кількості людей і логістики.',
           },
         },
         {
@@ -172,6 +173,8 @@ export default function HomePage() {
 
         {/* 1.5. Trust stats strip — key proof points above the fold */}
         <TrustStatsStrip />
+
+        <ReliabilitySection />
 
         {/* 2. Candidate Catalog & Live Trade Tests */}
         <div id="catalog">
