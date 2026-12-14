@@ -5,6 +5,7 @@ import { articlesData } from '@/lib/articlesData';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import { RU_PAGES } from '@/lib/ruPages';
 import { parseUkDate } from '@/lib/ukDate';
+import { LANGUAGE_PAIRS } from '@/lib/languagePairs';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.recruiter-i.club';
@@ -76,5 +77,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.86,
   }));
 
-  return [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages];
+  const all = [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages];
+  const pairByPath = new Map<string, [string, string]>();
+  for (const pair of LANGUAGE_PAIRS) { pairByPath.set(pair[0], pair); pairByPath.set(pair[1], pair); }
+  return all.map((entry) => {
+    const path = entry.url.replace(baseUrl, '') || '/';
+    const pair = pairByPath.get(path);
+    if (!pair) return entry;
+    return { ...entry, alternates: { languages: { 'uk-UA': baseUrl + pair[0], 'ru-UA': baseUrl + pair[1], 'x-default': baseUrl + pair[0] } } };
+  });
 }

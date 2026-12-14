@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/industries/vyrobnytstvo',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/industries/vyrobnytstvo', 'ru-UA': 'https://www.recruiter-i.club/ru/proizvodstvo', 'x-default': 'https://www.recruiter-i.club/industries/vyrobnytstvo' },
   },
   openGraph: {
     title: 'Робітники на виробництво та заводи України — Персонал з Азії під ключ | Recruiter I Club',

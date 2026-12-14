@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   keywords: 'рекрутингові агенції, рекрутингове агентство, підбір персоналу, робітничі спеціальності, зварювальники з узбекистану, будівельники з азії, складські працівники аутсорсинг, лінійний персонал україна',
   alternates: {
     canonical: 'https://www.recruiter-i.club/professions',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/professions', 'ru-UA': 'https://www.recruiter-i.club/ru/professii', 'x-default': 'https://www.recruiter-i.club/professions' },
   },
   openGraph: {
     title: 'Каталог робітничих професій з Азії | Recruiter I Club',

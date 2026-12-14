@@ -1,4 +1,5 @@
 import React from 'react';
+import { hreflangAlternates } from '@/lib/languagePairs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: page.title,
     description: page.description,
     keywords: page.keywords,
-    alternates: { canonical: `https://www.recruiter-i.club/napryamky/${page.slug}` },
+    alternates: { canonical: `https://www.recruiter-i.club/napryamky/${page.slug}`, languages: hreflangAlternates(`/napryamky/${page.slug}`) },
     openGraph: {
       title: `${page.title} | Recruiter I Club`,
       description: page.description,

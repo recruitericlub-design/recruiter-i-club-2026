@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/calculator',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/calculator', 'ru-UA': 'https://www.recruiter-i.club/ru/kalkulyator', 'x-default': 'https://www.recruiter-i.club/calculator' },
   },
   openGraph: {
     title: 'Калькулятор попередньої вартості найму | Recruiter I Club',

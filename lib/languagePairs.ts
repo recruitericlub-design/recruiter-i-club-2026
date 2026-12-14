@@ -1,0 +1,55 @@
+// Ukrainian is primary at root, Russian lives under /ru.
+// One source of truth for the language switcher, hreflang and sitemap alternates.
+export const LANGUAGE_PAIRS: [string, string][] = [
+  ['/', '/ru'],
+  ['/countries', '/ru/strany'],
+  ['/countries/uzbekistan', '/ru/rabotniki-iz-uzbekistana'],
+  ['/countries/india', '/ru/rabotniki-iz-indii'],
+  ['/countries/bangladesh', '/ru/rabotniki-iz-bangladesh'],
+  ['/countries/nepal', '/ru/rabotniki-iz-nepala'],
+  ['/countries/philippines', '/ru/rabotniki-iz-filippin'],
+  ['/professions', '/ru/professii'],
+  ['/professions/zvaryuvalnyky-mig-mag', '/ru/svarshchiki'],
+  ['/professions/armaturnyky-monolitnyky', '/ru/armaturniki-monolitshchiki'],
+  ['/professions/vodiiv-navantazhuvacha', '/ru/voditeli-pogruzchikov'],
+  ['/professions/operatory-verstativ-chpk', '/ru/operatory-chpu'],
+  ['/professions/skladski-robitnyky-fasuvalnyky', '/ru/skladskie-rabotniki'],
+  ['/professions/robitnyky-v-teplytsi-ahro', '/ru/rabochie-teplic-i-agro'],
+  ['/napryamky/zvaryuvalnyky-z-uzbekystanu', '/ru/svarshchiki-iz-uzbekistana'],
+  ['/napryamky/zvaryuvalnyky-z-indiyi', '/ru/svarshchiki-iz-indii'],
+  ['/napryamky/armaturnyky-monolitnyky-z-uzbekystanu', '/ru/armaturniki-iz-uzbekistana'],
+  ['/napryamky/robitnyky-z-indiyi-na-vyrobnytstvo', '/ru/rabochie-iz-indii'],
+  ['/napryamky/operatory-chpk-z-indiyi', '/ru/operatory-chpu-iz-indii'],
+  ['/napryamky/skladski-robitnyky-z-uzbekystanu', '/ru/skladskie-rabotniki-iz-uzbekistana'],
+  ['/calculator', '/ru/kalkulyator'],
+  ['/documents/work-permit', '/ru/razreshenie-na-rabotu-inostrantsu'],
+  ['/documents/visa-d', '/ru/viza-d04'],
+  ['/documents/vnzh', '/ru/vid-na-zhitelstvo'],
+  ['/about', '/ru/o-kompanii'],
+  ['/company-documents', '/ru/dokumenty-kompanii'],
+  ['/privacy', '/ru/konfidencialnost'],
+  ['/blog', '/ru/blog'],
+  ['/trade-tests', '/ru/trade-testy'],
+  ['/industries/vyrobnytstvo', '/ru/proizvodstvo'],
+  ['/industries/lohistyka', '/ru/logistika'],
+  ['/industries/budivnytstvo', '/ru/stroitelstvo'],
+];
+
+const UK_TO_RU = new Map(LANGUAGE_PAIRS);
+const RU_TO_UK = new Map(LANGUAGE_PAIRS.map(([uk, ru]) => [ru, uk]));
+
+export function equivalentPath(pathname: string | null, target: 'uk' | 'ru'): string {
+  const path = (pathname || '/').replace(/\/$/, '') || '/';
+  if (target === 'ru') return UK_TO_RU.get(path) || '/ru';
+  return RU_TO_UK.get(path) || '/';
+}
+
+export function hreflangAlternates(ukPath: string) {
+  const ru = UK_TO_RU.get(ukPath);
+  if (!ru) return undefined;
+  return {
+    'uk-UA': `https://www.recruiter-i.club${ukPath}`,
+    'ru-UA': `https://www.recruiter-i.club${ru}`,
+    'x-default': `https://www.recruiter-i.club${ukPath}`,
+  };
+}

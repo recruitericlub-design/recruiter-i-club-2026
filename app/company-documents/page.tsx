@@ -5,7 +5,7 @@ import { CONTACTS } from '@/lib/siteFacts';
 export const metadata: Metadata = {
   title: 'Документи компанії та договір',
   description: 'Що Recruiter I Club надає роботодавцю для перевірки до підписання договору: реквізити, проєкт договору, кошторис і умови заміни.',
-  alternates: { canonical: 'https://www.recruiter-i.club/company-documents' },
+  alternates: { canonical: 'https://www.recruiter-i.club/company-documents', languages: { 'uk-UA': 'https://www.recruiter-i.club/company-documents', 'ru-UA': 'https://www.recruiter-i.club/ru/dokumenty-kompanii', 'x-default': 'https://www.recruiter-i.club/company-documents' } },
 };
 
 const DOCUMENTS = [

@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/about',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/about', 'ru-UA': 'https://www.recruiter-i.club/ru/o-kompanii', 'x-default': 'https://www.recruiter-i.club/about' },
   },
   openGraph: {
     title: 'Керівництво та Команда | Recruiter I Club',

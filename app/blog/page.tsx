@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/blog',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/blog', 'ru-UA': 'https://www.recruiter-i.club/ru/blog', 'x-default': 'https://www.recruiter-i.club/blog' },
   },
   openGraph: {
     title: 'База знань та аналітика з найму іноземців 2026 | Recruiter I Club',

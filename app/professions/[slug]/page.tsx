@@ -1,4 +1,5 @@
 import React from 'react';
+import { hreflangAlternates } from '@/lib/languagePairs';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: item.keywords,
     alternates: {
       canonical: `https://www.recruiter-i.club/professions/${params.slug}`,
+      languages: hreflangAlternates(`/professions/${params.slug}`),
     },
     openGraph: {
       title: item.seoTitle,

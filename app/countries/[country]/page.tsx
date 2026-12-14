@@ -1,4 +1,5 @@
 import React from 'react';
+import { hreflangAlternates } from '@/lib/languagePairs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -109,7 +110,7 @@ export async function generateMetadata({ params }: { params: { country: string }
     title,
     description,
     keywords: `працівники з ${copy.genitive}, робітники з ${copy.genitive} в україну, підбір персоналу ${copy.genitive}, рекрутингове агентство, дозвіл на роботу іноземцю`,
-    alternates: { canonical: `https://www.recruiter-i.club/countries/${params.country}` },
+    alternates: { canonical: `https://www.recruiter-i.club/countries/${params.country}`, languages: hreflangAlternates(`/countries/${params.country}`) },
     openGraph: {
       title: `${title} | Recruiter I Club`,
       description,
