@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Країни відбору іноземних працівників в Україну',
   description: 'Порівняння маршрутів найму іноземців в Україну: Узбекистан 4–7 тижнів і дохід від $900, Індія 8–12 тижнів і від $550–$600, Бангладеш 8–14 тижнів. Непал і Філіппіни перевіряємо під запит.',
   keywords: ['працівники з узбекистану', 'працівники з індії', 'робітники з бангладеш', 'робітники з непалу', 'працівники з філіппін', 'центр рекрутингу іноземців'],
-  alternates: { canonical: 'https://www.recruiter-i.club/countries' },
+  alternates: { canonical: 'https://www.recruiter-i.club/countries', languages: { 'uk-UA': 'https://www.recruiter-i.club/countries', 'ru-UA': 'https://www.recruiter-i.club/ru/strany', 'x-default': 'https://www.recruiter-i.club/countries' } },
   openGraph: {
     title: 'Країни відбору іноземних працівників | Recruiter I Club',
     description: 'Активні маршрути і напрями під перевірку: строки, очікуваний дохід, документи і повний кошторис до договору.',

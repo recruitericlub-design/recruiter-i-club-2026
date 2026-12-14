@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/documents/work-permit',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/documents/work-permit', 'ru-UA': 'https://www.recruiter-i.club/ru/razreshenie-na-rabotu-inostrantsu', 'x-default': 'https://www.recruiter-i.club/documents/work-permit' },
   },
   openGraph: {
     title: 'Оформлення дозволу на застосування праці іноземців (ДЦЗ) | Recruiter I Club',

@@ -5,7 +5,7 @@ import { CONTACTS } from '@/lib/siteFacts';
 export const metadata: Metadata = {
   title: 'Політика конфіденційності',
   description: 'Як Recruiter I Club обробляє дані з форм сайту: склад даних, мета, зберігання та права користувача.',
-  alternates: { canonical: 'https://www.recruiter-i.club/privacy' },
+  alternates: { canonical: 'https://www.recruiter-i.club/privacy', languages: { 'uk-UA': 'https://www.recruiter-i.club/privacy', 'ru-UA': 'https://www.recruiter-i.club/ru/konfidencialnost', 'x-default': 'https://www.recruiter-i.club/privacy' } },
 };
 
 export default function PrivacyPage() {

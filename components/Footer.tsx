@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ShieldCheck, Phone, Mail, MapPin, ExternalLink, Lock, CheckCircle2 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import SlavaUkrainiBadge from './SlavaUkrainiBadge';
+import { equivalentPath } from '@/lib/languagePairs';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -35,13 +36,20 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              <Link href="/company-documents" className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
+              <Link href={isRu ? '/ru/dokumenty-kompanii' : '/company-documents'} className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
                 {isRu ? 'Документы компании и договор' : 'Документи компанії та договір'}
               </Link>
-              <Link href="/privacy" className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
+              <Link href={isRu ? '/ru/konfidencialnost' : '/privacy'} className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
                 {isRu ? 'Политика конфиденциальности' : 'Політика конфіденційності'}
               </Link>
             </div>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-bold">
+            <span className="text-slate-500">{isRu ? 'Язык:' : 'Мова:'}</span>
+            <Link href={equivalentPath(pathname, 'uk')} hrefLang="uk-UA" className={!isRu ? 'text-white' : 'hover:text-white'}>UA</Link>
+            <span className="text-slate-600">|</span>
+            <Link href={equivalentPath(pathname, 'ru')} hrefLang="ru-UA" className={isRu ? 'text-white' : 'hover:text-white'}>RU</Link>
           </div>
 
           {/* Col 2: Navigation */}
@@ -52,11 +60,11 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li><Link href={isRu ? '/ru' : '/'} className="hover:text-white transition-colors">{isRu ? 'Главная' : 'Головна'}</Link></li>
               <li><Link href={isRu ? '/ru#catalog' : '/#catalog'} className="hover:text-white transition-colors">{isRu ? 'Каталог работников' : 'Каталог працівників'}</Link></li>
-              <li><Link href="/professions" className="hover:text-white transition-colors">{isRu ? 'Профессии' : 'Професії'}</Link></li>
-              <li><Link href="/countries" className="hover:text-white transition-colors">{isRu ? 'Страны отбора' : 'Країни відбору'}</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">{isRu ? 'Команда и Основатели' : 'Команда та Засновники'}</Link></li>
-              <li><Link href="/trade-tests" className="hover:text-white transition-colors">Trade Tests ({isRu ? 'Видео' : 'Відео'})</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">{isRu ? 'Блог & База знаний' : 'Блог & База знань'}</Link></li>
+              <li><Link href={isRu ? '/ru/professii' : '/professions'} className="hover:text-white transition-colors">{isRu ? 'Профессии' : 'Професії'}</Link></li>
+              <li><Link href={isRu ? '/ru/strany' : '/countries'} className="hover:text-white transition-colors">{isRu ? 'Страны отбора' : 'Країни відбору'}</Link></li>
+              <li><Link href={isRu ? '/ru/o-kompanii' : '/about'} className="hover:text-white transition-colors">{isRu ? 'Команда и Основатели' : 'Команда та Засновники'}</Link></li>
+              <li><Link href={isRu ? '/ru/trade-testy' : '/trade-tests'} className="hover:text-white transition-colors">Trade Tests ({isRu ? 'Видео' : 'Відео'})</Link></li>
+              <li><Link href={isRu ? '/ru/blog' : '/blog'} className="hover:text-white transition-colors">{isRu ? 'Блог & База знаний' : 'Блог & База знань'}</Link></li>
             </ul>
           </div>
 
@@ -66,12 +74,12 @@ export default function Footer() {
               {isRu ? 'Документы & Отрасли' : 'Документи & Галузі'}
             </h4>
             <ul className="space-y-2.5">
-              <li><Link href="/documents/work-permit" className="hover:text-white transition-colors text-emerald-400/90 hover:text-emerald-300 font-medium">{isRu ? 'Разрешение на работу (ГЦЗ)' : 'Дозвіл на роботу (ДЦЗ)'}</Link></li>
-              <li><Link href="/documents/visa-d" className="hover:text-white transition-colors">{isRu ? 'Рабочая виза D-04' : 'Робоча віза D-04'}</Link></li>
-              <li><Link href="/documents/vnzh" className="hover:text-white transition-colors">{isRu ? 'Вид на жительство (ВНЖ)' : 'Посвідка на проживання (ВНЖ)'}</Link></li>
-              <li className="pt-1 border-t border-slate-800"><Link href="/industries/vyrobnytstvo" className="hover:text-white transition-colors">{isRu ? 'Заводы и производство' : 'Заводи та виробництво'}</Link></li>
-              <li><Link href="/industries/lohistyka" className="hover:text-white transition-colors">{isRu ? 'Склады и логистика' : 'Склади та логістика'}</Link></li>
-              <li><Link href="/industries/budivnytstvo" className="hover:text-white transition-colors">{isRu ? 'Строительство и девелопмент' : 'Будівництво та девелопмент'}</Link></li>
+              <li><Link href={isRu ? '/ru/razreshenie-na-rabotu-inostrantsu' : '/documents/work-permit'} className="hover:text-white transition-colors text-emerald-400/90 hover:text-emerald-300 font-medium">{isRu ? 'Разрешение на работу (ГЦЗ)' : 'Дозвіл на роботу (ДЦЗ)'}</Link></li>
+              <li><Link href={isRu ? '/ru/viza-d04' : '/documents/visa-d'} className="hover:text-white transition-colors">{isRu ? 'Рабочая виза D-04' : 'Робоча віза D-04'}</Link></li>
+              <li><Link href={isRu ? '/ru/vid-na-zhitelstvo' : '/documents/vnzh'} className="hover:text-white transition-colors">{isRu ? 'Вид на жительство (ВНЖ)' : 'Посвідка на проживання (ВНЖ)'}</Link></li>
+              <li className="pt-1 border-t border-slate-800"><Link href={isRu ? '/ru/proizvodstvo' : '/industries/vyrobnytstvo'} className="hover:text-white transition-colors">{isRu ? 'Заводы и производство' : 'Заводи та виробництво'}</Link></li>
+              <li><Link href={isRu ? '/ru/logistika' : '/industries/lohistyka'} className="hover:text-white transition-colors">{isRu ? 'Склады и логистика' : 'Склади та логістика'}</Link></li>
+              <li><Link href={isRu ? '/ru/stroitelstvo' : '/industries/budivnytstvo'} className="hover:text-white transition-colors">{isRu ? 'Строительство и девелопмент' : 'Будівництво та девелопмент'}</Link></li>
             </ul>
           </div>
 
@@ -81,11 +89,11 @@ export default function Footer() {
               {isRu ? 'Страны отбора' : 'Країни відбору'}
             </h4>
             <ul className="space-y-2.5">
-              <li><Link href="/countries/uzbekistan" className="hover:text-white transition-colors">{isRu ? 'Узбекистан (4–7 недель)' : 'Узбекистан (4–7 тижнів)'}</Link></li>
-              <li><Link href="/countries/india" className="hover:text-white transition-colors">{isRu ? 'Индия (Сварщики 6G, ЧПУ)' : 'Індія (Зварювальники 6G, ЧПК)'}</Link></li>
-              <li><Link href="/countries/nepal" className="hover:text-white transition-colors">{isRu ? 'Непал (маршрут проверяем)' : 'Непал (маршрут перевіряємо)'}</Link></li>
-              <li><Link href="/countries/bangladesh" className="hover:text-white transition-colors">{isRu ? 'Бангладеш (Производство)' : 'Бангладеш (Виробництво)'}</Link></li>
-              <li><Link href="/countries/philippines" className="hover:text-white transition-colors">{isRu ? 'Филиппины (маршрут проверяем)' : 'Філіппіни (маршрут перевіряємо)'}</Link></li>
+              <li><Link href={isRu ? '/ru/rabotniki-iz-uzbekistana' : '/countries/uzbekistan'} className="hover:text-white transition-colors">{isRu ? 'Узбекистан (4–7 недель)' : 'Узбекистан (4–7 тижнів)'}</Link></li>
+              <li><Link href={isRu ? '/ru/rabotniki-iz-indii' : '/countries/india'} className="hover:text-white transition-colors">{isRu ? 'Индия (Сварщики 6G, ЧПУ)' : 'Індія (Зварювальники 6G, ЧПК)'}</Link></li>
+              <li><Link href={isRu ? '/ru/rabotniki-iz-nepala' : '/countries/nepal'} className="hover:text-white transition-colors">{isRu ? 'Непал (маршрут проверяем)' : 'Непал (маршрут перевіряємо)'}</Link></li>
+              <li><Link href={isRu ? '/ru/rabotniki-iz-bangladesh' : '/countries/bangladesh'} className="hover:text-white transition-colors">{isRu ? 'Бангладеш (Производство)' : 'Бангладеш (Виробництво)'}</Link></li>
+              <li><Link href={isRu ? '/ru/rabotniki-iz-filippin' : '/countries/philippines'} className="hover:text-white transition-colors">{isRu ? 'Филиппины (маршрут проверяем)' : 'Філіппіни (маршрут перевіряємо)'}</Link></li>
             </ul>
           </div>
 
@@ -114,7 +122,7 @@ export default function Footer() {
                   <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>b2b@recruiter-i.club</span>
                 </a>
-                <Link href="/company-documents" className="flex items-center gap-2 text-slate-300 hover:text-white">
+                <Link href={isRu ? '/ru/dokumenty-kompanii' : '/company-documents'} className="flex items-center gap-2 text-slate-300 hover:text-white">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>{isRu ? 'Документы предоставляем до подписания договора' : 'Документи надаємо до підписання договору'}</span>
                 </Link>
@@ -152,8 +160,8 @@ export default function Footer() {
             <p>© 2026 Recruiter I Club. {isRu ? 'Все права защищены.' : 'Всі права захищені.'}</p>
           </div>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white">{isRu ? 'Политика конфиденциальности' : 'Політика конфіденційності'}</Link>
-            <Link href="/company-documents" className="hover:text-white">{isRu ? 'Документы компании' : 'Документи компанії'}</Link>
+            <Link href={isRu ? '/ru/konfidencialnost' : '/privacy'} className="hover:text-white">{isRu ? 'Политика конфиденциальности' : 'Політика конфіденційності'}</Link>
+            <Link href={isRu ? '/ru/dokumenty-kompanii' : '/company-documents'} className="hover:text-white">{isRu ? 'Документы компании' : 'Документи компанії'}</Link>
           </div>
         </div>
       </div>

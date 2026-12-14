@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   keywords: 'trade test відео, відео зварювальників міг маг, трансфер робітників україна, випробування персоналу з азії, recruiter i club відео',
   alternates: {
     canonical: 'https://www.recruiter-i.club/trade-tests',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/trade-tests', 'ru-UA': 'https://www.recruiter-i.club/ru/trade-testy', 'x-default': 'https://www.recruiter-i.club/trade-tests' },
   },
   openGraph: {
     title: 'Відеозвіти Trade-Tests та Трансферу | Recruiter I Club',

@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/industries/budivnytstvo',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/industries/budivnytstvo', 'ru-UA': 'https://www.recruiter-i.club/ru/stroitelstvo', 'x-default': 'https://www.recruiter-i.club/industries/budivnytstvo' },
   },
   openGraph: {
     title: 'Будівельники з Азії в Україну — Бригади монолітників та мулярів | Recruiter I Club',

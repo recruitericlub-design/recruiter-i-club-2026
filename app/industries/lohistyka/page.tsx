@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/industries/lohistyka',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/industries/lohistyka', 'ru-UA': 'https://www.recruiter-i.club/ru/logistika', 'x-default': 'https://www.recruiter-i.club/industries/lohistyka' },
   },
   openGraph: {
     title: 'Персонал для складів та логістики — Вантажники та пакувальники з Азії | Recruiter I Club',

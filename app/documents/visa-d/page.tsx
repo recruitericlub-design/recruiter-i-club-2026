@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/documents/visa-d',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/documents/visa-d', 'ru-UA': 'https://www.recruiter-i.club/ru/viza-d04', 'x-default': 'https://www.recruiter-i.club/documents/visa-d' },
   },
   openGraph: {
     title: 'Робоча віза D-04 в Україну: супровід під ключ | Recruiter I Club',

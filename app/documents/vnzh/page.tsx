@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/documents/vnzh',
+    languages: { 'uk-UA': 'https://www.recruiter-i.club/documents/vnzh', 'ru-UA': 'https://www.recruiter-i.club/ru/vid-na-zhitelstvo', 'x-default': 'https://www.recruiter-i.club/documents/vnzh' },
   },
   openGraph: {
     title: 'Посвідка на проживання (ВНЖ) для іноземних працівників | Recruiter I Club',
