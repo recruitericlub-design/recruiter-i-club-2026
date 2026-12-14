@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({ 
         success: true, 
-        message: `Заявку на ${headcount} фахівців (${profession}) успішно передано в CRM! Куратор призначить кандидатів протягом 24 годин.` 
+        message: `Заявку на ${headcount} фахівців (${profession}) успішно передано в CRM. Менеджер уточнить задачу та наступні кроки.` 
       });
     }
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { articlesData } from '@/lib/articlesData';
 
 export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
@@ -10,15 +11,15 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           category: 'АЛГОРИТМ И СМЕТА',
           year: '2026 ГОД',
           title: 'Завоз иностранцев и трудовые мигранты в Украину 2026: пошаговый алгоритм для работодателей',
-          desc: 'Официальный подбор, разрешения ГЦЗ, визы D-04, 100% защита от мобилизации по ст. 23 ЗУ. Финансовая модель от $500.',
+          desc: 'Подбор, разрешения, визы D-04 и этапы оформления. Комиссия агентства от $500 за работника, прямые расходы показываем отдельно.',
           href: '/blog/zaviz-inozemtsiv-trudovi-mihranty-v-ukrainu-2026',
           time: '8 мин чтения'
         },
         {
           category: 'ОНЛАЙН КАЛЬКУЛЯТОР',
           year: 'СМЕТА ОНЛАЙН',
-          title: 'Калькулятор стоимости завоза персонала: госпошлины, визы, трансфер и окупаемость',
-          desc: 'Интерактивный расчет расходов на 1, 5, 20 или 50 сотрудников под ключ с учетом всех госпошлин и сроков заезда.',
+          title: 'Калькулятор предварительной стоимости найма',
+          desc: 'Комиссия агентства и государственный сбор за разрешение отдельными суммами, плюс честный список расходов, которые подтверждаются в смете.',
           href: '/calculator',
           time: '2 мин расчет'
         },
@@ -36,15 +37,15 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           category: 'АЛГОРИТМ ТА КОШТОРИС',
           year: '2026 РІК',
           title: 'Завіз іноземців та підбір трудових мігрантів в Україну 2026: покроковий алгоритм для роботодавців',
-          desc: 'Офіційний підбір, дозволи ДЦЗ, візи D-04, 100% захист від мобілізації за ст. 23 ЗУ. Фінансова модель від $500.',
+          desc: 'Підбір, дозволи, візи D-04 та етапи оформлення. Комісія агенції від $500 за працівника, прямі витрати показуємо окремо.',
           href: '/blog/zaviz-inozemtsiv-trudovi-mihranty-v-ukrainu-2026',
           time: '8 хв читання'
         },
         {
           category: 'ОНЛАЙН КАЛЬКУЛЯТОР',
           year: 'КОШТОРИС ОНЛАЙН',
-          title: 'Калькулятор вартості завозу персоналу: держмито, візи, трансфер та окупність інвестицій',
-          desc: 'Інтерактивний розрахунок витрат на 1, 5, 20 або 50 співробітників під ключ з урахуванням держмит та строків заїзду.',
+          title: 'Калькулятор попередньої вартості найму',
+          desc: 'Комісія агенції та державний збір за дозвіл окремими сумами, плюс чесний перелік витрат, які підтверджуються в кошторисі.',
           href: '/calculator',
           time: '2 хв розрахунок'
         },
@@ -66,7 +67,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-300 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-              {isRu ? 'Официальная аналитика и юридический комплаенс' : 'Офіційна аналітика та юридичний комплаєнс'}
+              {isRu ? 'Статьи и разъяснения для работодателей' : 'Статті та роз’яснення для роботодавців'}
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
               {isRu ? (
@@ -81,7 +82,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
               href="/blog" 
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group"
             >
-              <span>{isRu ? 'Все 17 аналитических статей' : 'Всі 17 аналітичних статей'}</span>
+              <span>{isRu ? `Все статьи (${articlesData.length})` : `Всі статті (${articlesData.length})`}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
           </div>
@@ -121,7 +122,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-100">
             <div>
               <span className="text-emerald-700 font-bold text-[11px] uppercase tracking-wider block">
-                {isRu ? 'Официальные регламенты и отрасли найма' : 'Офіційні регламенти та галузі найму'}
+                {isRu ? 'Документы и отрасли' : 'Документи та галузі'}
               </span>
               <p className="text-slate-900 font-extrabold text-sm sm:text-base">
                 {isRu ? 'Нормативная документация и специализация предприятий' : 'Нормативна документація та спеціалізація підприємств'}

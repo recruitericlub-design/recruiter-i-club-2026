@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl + '/trade-tests', lastModified: now, changeFrequency: 'weekly' as const, priority: 0.85 },
     { url: baseUrl + '/blog', lastModified: now, changeFrequency: 'daily' as const, priority: 0.85 },
     { url: baseUrl + '/about', lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: baseUrl + '/company-documents', lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 },
+    { url: baseUrl + '/privacy', lastModified: now, changeFrequency: 'yearly' as const, priority: 0.3 },
   ];
 
   const countries = ['india', 'uzbekistan', 'nepal', 'bangladesh', 'philippines'];

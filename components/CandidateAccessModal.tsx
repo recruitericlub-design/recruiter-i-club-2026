@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, Lock, ShieldCheck, CheckCircle2, Send, PhoneCall, Sparkles } from 'lucide-react';
+import { X, ShieldCheck, CheckCircle2, Send } from 'lucide-react';
+import { CONTACTS } from '@/lib/siteFacts';
 
 interface CandidateAccessModalProps {
   isOpen: boolean;
@@ -11,46 +13,72 @@ interface CandidateAccessModalProps {
   profession?: string;
 }
 
-export default function CandidateAccessModal({
-  isOpen,
-  onClose,
-  candidateName,
-  profession
-}: CandidateAccessModalProps) {
+const inputClass =
+  'w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500';
+const labelClass = 'block text-xs font-bold text-slate-200 mb-1.5';
+
+export default function CandidateAccessModal({ isOpen, onClose, candidateName, profession }: CandidateAccessModalProps) {
   const pathname = usePathname();
   const isRu = pathname?.startsWith('/ru');
-
-  const [company, setCompany] = useState('');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [website, setWebsite] = useState(''); // honeypot
+  const [form, setForm] = useState({
+    company: '',
+    name: '',
+    phone: '',
+    email: '',
+    city: '',
+    desiredStart: '',
+    preferredContact: 'whatsapp',
+    consent: false,
+    website: '',
+  });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   if (!isOpen) return null;
+  const set = (patch: Partial<typeof form>) => setForm((p) => ({ ...p, ...patch }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!company.trim() || !phone.trim()) return;
-
+    if (!form.consent) {
+      setError(isRu ? 'Подтвердите согласие на обработку данных.' : 'Підтвердьте згоду на обробку даних.');
+      return;
+    }
     setLoading(true);
+    setError('');
     try {
-      await fetch('/api/leads', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name.trim() || 'Керівник',
-          phone: phone.trim(),
-          company: company.trim(),
-          workersNeeded: 'Доступ до бази / відео Trade-Test',
-          industry: profession ? `Запит відео: ${profession} (${candidateName || 'Загальна база'})` : 'Запит доступу до відео Trade-Test',
-          source: isRu ? 'trade_test_access_modal_ru' : 'trade_test_access_modal_ua',
-          website
-        })
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          company: form.company,
+          city: form.city,
+          desiredStart: form.desiredStart,
+          preferredContact: form.preferredContact,
+          messenger: form.preferredContact,
+          workersNeeded: '',
+          industry: profession || '',
+          specialization: profession || '',
+          profession: profession || '',
+          candidateName: candidateName || '',
+          consent: form.consent,
+          source: isRu ? 'candidate_access_modal_ru' : 'candidate_access_modal_ua',
+          page: pathname || '',
+          website: form.website,
+        }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error('lead failed');
       setSubmitted(true);
-    } catch (err) {
-      console.error('Lead error', err);
+    } catch {
+      setError(
+        isRu
+          ? `Не удалось отправить запрос. Позвоните нам: ${CONTACTS.phoneDisplay}.`
+          : `Не вдалося надіслати запит. Зателефонуйте нам: ${CONTACTS.phoneDisplay}.`
+      );
     } finally {
       setLoading(false);
     }
@@ -58,155 +86,138 @@ export default function CandidateAccessModal({
 
   const handleReset = () => {
     setSubmitted(false);
-    setCompany('');
-    setName('');
-    setPhone('');
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-amber-500/30 p-6 sm:p-8 shadow-2xl text-white">
-        
-        {/* Close Button */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-lg rounded-3xl bg-slate-900 border border-amber-500/30 p-6 sm:p-8 shadow-2xl text-white my-auto">
         <button
           onClick={handleReset}
+          aria-label={isRu ? 'Закрыть' : 'Закрити'}
           className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-          title={isRu ? 'Закрыть' : 'Закрити'}
         >
           <X className="w-5 h-5" />
         </button>
 
         {!submitted ? (
-          <div className="space-y-5">
-            {/* Header Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold">
-              <Lock className="w-3.5 h-3.5 text-amber-400" />
-              <span>{isRu ? 'ЗАКРЫТЫЙ B2B ДОСТУП · РЕЖИМ NDA' : 'ЗАКРИТИЙ B2B ДОСТУП · РЕЖИМ NDA'}</span>
-            </div>
-
+          <div className="space-y-4">
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                {isRu 
-                  ? 'Доступ к видео-досье и анкетам кандидатов' 
-                  : 'Доступ до відео-досьє та анкет кандидатів'}
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight">
+                {isRu ? 'Запросить досье и видео кандидата' : 'Запросити досьє та відео кандидата'}
               </h3>
               {candidateName && (
-                <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-amber-300 font-semibold">
-                  <span>Кандидат:</span>
+                <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-amber-300 font-semibold">
+                  <span>{isRu ? 'Кандидат:' : 'Кандидат:'}</span>
                   <strong className="text-white">{candidateName}</strong>
                   {profession && <span className="text-slate-400">({profession})</span>}
                 </div>
               )}
             </div>
-
             <p className="text-xs text-slate-300 leading-relaxed">
               {isRu
-                ? 'Согласно протоколу безопасности и регламенту защиты персональных данных, полные видеозаписи практических Trade-Tests и паспорта предоставляются исключительно верифицированным работодателям. Оставьте контакты вашего предприятия — куратор вышлет персональный доступ к видео в течение 15 минут.'
-                : 'Згідно з протоколом безпеки та регламентом захисту персональних даних, повні відеозаписи практичних Trade-Tests та паспорти надаються виключно верифікованим роботодавцям. Залиште контакти вашого підприємства — куратор надішле персональний доступ до відео протягом 15 хвилин.'
-              }
+                ? 'Полные досье и видео Trade-Test передаем работодателям после уточнения запроса. Оставьте контакты предприятия, менеджер свяжется выбранным способом и объяснит следующие шаги.'
+                : 'Повні досьє та відео Trade-Test передаємо роботодавцям після уточнення запиту. Залиште контакти підприємства, менеджер зв’яжеться обраним способом і пояснить наступні кроки.'}
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-            {/* Honeypot anti-spam: invisible to humans, bots fill it and get silently rejected */}
-            <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} autoComplete="off" tabIndex={-1} aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: '1px', height: '1px', opacity: 0 }} />
-              <div>
-                <label className="block text-xs font-bold text-slate-200 mb-1.5">
-                  {isRu ? 'Название компании / ООО *' : 'Назва компанії / ТОВ *'}
-                </label>
-                <input
-                  required
-                  type="text"
-                  placeholder={isRu ? 'ООО «Агро-Пром Сервис»' : 'ТОВ «Агро-Пром Сервіс»'}
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
-                />
-              </div>
-
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={(e) => set({ website: e.target.value })}
+                autoComplete="off"
+                tabIndex={-1}
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-200 mb-1.5">
-                    {isRu ? 'Ваше имя и должность' : 'Ваше ім’я та посада'}
-                  </label>
-                  <input
-                    type="text"
-                    placeholder={isRu ? 'Александр, HRD' : 'Олександр, HRD'}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
-                  />
+                  <label className={labelClass}>{isRu ? 'Название предприятия *' : 'Назва підприємства *'}</label>
+                  <input required type="text" value={form.company} onChange={(e) => set({ company: e.target.value })} className={inputClass} />
                 </div>
-
                 <div>
-                  <label className="block text-xs font-bold text-slate-200 mb-1.5">
-                    {isRu ? 'Телефон для связи (Telegram/звонок) *' : 'Телефон для зв’язку (Telegram/дзвінок) *'}
-                  </label>
-                  <input
-                    required
-                    type="tel"
-                    placeholder="+380 67 000 00 00"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono"
-                  />
+                  <label className={labelClass}>{isRu ? 'Ваше имя *' : 'Ваше ім’я *'}</label>
+                  <input required type="text" value={form.name} onChange={(e) => set({ name: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Телефон *' : 'Телефон *'}</label>
+                  <input required type="tel" placeholder="+380 ..." value={form.phone} onChange={(e) => set({ phone: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Город предприятия' : 'Місто підприємства'}</label>
+                  <input type="text" value={form.city} onChange={(e) => set({ city: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Желаемая дата выхода' : 'Бажана дата виходу'}</label>
+                  <input type="date" value={form.desiredStart} onChange={(e) => set({ desiredStart: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Удобный способ связи' : 'Зручний спосіб зв’язку'}</label>
+                  <select value={form.preferredContact} onChange={(e) => set({ preferredContact: e.target.value })} className={inputClass}>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="phone">{isRu ? 'Звонок' : 'Дзвінок'}</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelClass}>{isRu ? 'Email (необязательно)' : 'Email (необов’язково)'}</label>
+                  <input type="email" value={form.email} onChange={(e) => set({ email: e.target.value })} className={inputClass} />
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-slate-300 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <label className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={form.consent}
+                  onChange={(e) => set({ consent: e.target.checked })}
+                  className="mt-0.5 w-4 h-4 accent-amber-500"
+                />
                 <span>
-                  {isRu 
-                    ? '100% конфиденциальность. Данные защищены согласно ст. 23 ЗУ и NDA.' 
-                    : '100% конфіденційність. Дані захищені згідно ст. 23 ЗУ та угоди NDA.'}
+                  {isRu ? 'Соглашаюсь с обработкой моих данных для ответа на запрос согласно ' : 'Погоджуюся з обробкою моїх даних для відповіді на запит згідно з '}
+                  <Link href="/privacy" target="_blank" className="underline font-semibold text-amber-300">
+                    {isRu ? 'политике конфиденциальности' : 'політикою конфіденційності'}
+                  </Link>
+                  .
                 </span>
-              </div>
+              </label>
+
+              {error && <p className="text-xs font-semibold text-red-300">{error}</p>}
 
               <button
                 type="submit"
                 disabled={loading}
                 className="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
-                {loading ? (
-                  <span>{isRu ? 'Отправка...' : 'Відправка...'}</span>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 text-slate-950" />
-                    <span>{isRu ? 'Получить доступ к видео и базе кандидатов' : 'Отримати доступ до відео та бази кандидатів'}</span>
-                  </>
-                )}
+                <Send className="w-4 h-4" />
+                <span>{loading ? (isRu ? 'Отправка...' : 'Надсилання...') : isRu ? 'Отправить запрос' : 'Надіслати запит'}</span>
               </button>
+              <p className="flex items-start gap-2 text-[11px] text-slate-400 leading-relaxed">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                {isRu
+                  ? 'Персональные данные кандидатов передаем только в объеме, нужном для оценки запроса работодателя.'
+                  : 'Персональні дані кандидатів передаємо лише в обсязі, потрібному для оцінки запиту роботодавця.'}
+              </p>
             </form>
           </div>
         ) : (
-          /* SUCCESS STATE */
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/10">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-
-            <h3 className="text-2xl font-black text-white">
-              {isRu ? 'Заявка на доступ принята!' : 'Заявку на доступ прийнято!'}
-            </h3>
-
+            <h3 className="text-2xl font-black">{isRu ? 'Запрос принят' : 'Запит прийнято'}</h3>
             <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
               {isRu
-                ? `Дежурный куратор свяжется с вами по номеру ${phone} в течение 15 минут для подтверждения статуса работодателя и откроет доступ к полным видео-тестам и анкетам.`
-                : `Черговий куратор зв’яжеться з вами за номером ${phone} протягом 15 хвилин для підтвердження статусу роботодавця та відкриє доступ до повних відео-тестів і анкет.`
-              }
+                ? 'Менеджер свяжется с вами выбранным способом, уточнит запрос и передаст доступные материалы по кандидату.'
+                : 'Менеджер зв’яжеться з вами обраним способом, уточнить запит і передасть доступні матеріали щодо кандидата.'}
             </p>
-
-            <div className="pt-4 border-t border-slate-800">
-              <button
-                onClick={handleReset}
-                className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all"
-              >
-                {isRu ? 'Понятно' : 'Зрозуміло'}
-              </button>
-            </div>
+            <button onClick={handleReset} className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all">
+              {isRu ? 'Закрыть' : 'Закрити'}
+            </button>
           </div>
         )}
-
       </div>
     </div>
   );

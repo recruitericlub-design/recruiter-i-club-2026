@@ -201,7 +201,7 @@ export async function POST(req: NextRequest) {
           success: false,
           pendingApproval: true,
           companyName: company.name,
-          error: `Доступ до бази кандидатів для «${company.name}» ще очікує активації. Доступ надається після підписання договору та узгодження квоти. Зверніться до чергового координатора: +38 (067) 800-40-40`
+          error: `Доступ до бази кандидатів для «${company.name}» ще очікує активації. Доступ надається після підписання договору. Зателефонуйте нам: +380 (73) 947-53-24`
         }, { status: 403 });
       }
 
@@ -311,7 +311,7 @@ export async function POST(req: NextRequest) {
         pendingApproval: true,
         companyName: newCompany.name,
         pinHint: process.env.NODE_ENV !== 'production' ? generatedPin : undefined,
-        message: `Дякуємо! Заявку підприємства «${newCompany.name}» прийнято в CRM. Протягом 15 хвилин координатор клубу підтвердить реквізити та надішле вам персональний 4-значний PIN-код для входу.`
+        message: `Дякуємо! Заявку підприємства «${newCompany.name}» прийнято. Менеджер зв'яжеться з вами щодо доступу до кабінету.`
       });
     }
 

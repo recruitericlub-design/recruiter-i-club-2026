@@ -1,26 +1,42 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send, CheckCircle2, ShieldCheck, MessageSquare } from 'lucide-react';
+import Link from 'next/link';
+import { Send, CheckCircle2 } from 'lucide-react';
+import { CONTACTS } from '@/lib/siteFacts';
+
+const inputClass =
+  'w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:outline-none';
+const labelClass = 'block text-xs font-bold text-slate-700 mb-1';
 
 export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
-
   const [formData, setFormData] = useState({
     name: '',
     specialization: '',
     headcount: '',
     phone: '',
     company: '',
-    website: ''
+    city: '',
+    desiredStart: '',
+    preferredContact: 'whatsapp',
+    email: '',
+    consent: false,
+    website: '',
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [responseInfo, setResponseInfo] = useState<{ leadId?: string; telegramLink?: string; whatsappLink?: string } | null>(null);
+  const [error, setError] = useState('');
+  const set = (patch: Partial<typeof formData>) => setFormData((p) => ({ ...p, ...patch }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.consent) {
+      setError(isRu ? 'Подтвердите согласие на обработку данных.' : 'Підтвердьте згоду на обробку даних.');
+      return;
+    }
     setLoading(true);
+    setError('');
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -29,16 +45,20 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
           ...formData,
           source: isRu ? 'homepage_audit_section_ru' : 'homepage_audit_section_uk',
           workersNeeded: formData.headcount,
-          industry: formData.specialization
-        })
+          industry: formData.specialization,
+          profession: formData.specialization,
+          messenger: formData.preferredContact,
+        }),
       });
-      const data = await res.json();
-      if (data.success) {
-        setSubmitted(true);
-        setResponseInfo(data);
-      }
-    } catch (err) {
-      console.error('Audit lead submission error:', err);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error('lead failed');
+      setSubmitted(true);
+    } catch {
+      setError(
+        isRu
+          ? `Не удалось отправить заявку. Позвоните нам: ${CONTACTS.phoneDisplay} или напишите на ${CONTACTS.email}.`
+          : `Не вдалося надіслати заявку. Зателефонуйте нам: ${CONTACTS.phoneDisplay} або напишіть на ${CONTACTS.email}.`
+      );
     } finally {
       setLoading(false);
     }
@@ -47,24 +67,18 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
   return (
     <section id="audit" className="scroll-mt-28 py-20 bg-warm-paper">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-        
         <div className="max-w-4xl mx-auto tactile-card rounded-3xl p-8 sm:p-12 border-2 border-slate-300 shadow-2xl bg-white">
-          
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="inline-block rounded-full uppercase tracking-wide bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-4 py-1.5 mb-3">
-              {isRu ? 'БЕСПЛАТНЫЙ АУДИТ И СМЕТА' : 'БЕЗКОШТОВНИЙ АУДИТ ТА КОШТОРИС'}
+              {isRu ? 'Аудит запроса и смета' : 'Аудит запиту та кошторис'}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-              {isRu 
-                ? 'Готовы закрыть кадровый дефицит без рисков?'
-                : 'Готові закрити кадровий дефіцит без ризиків?'
-              }
+              {isRu ? 'Расскажите, кого не хватает предприятию' : 'Розкажіть, кого бракує підприємству'}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               {isRu
-                ? 'Получите бесплатный аудит вашего запроса: проверим наличие свободных людей в центрах отбора и подготовим индивидуальную смету доставки на ваше предприятие.'
-                : 'Отримайте безкоштовний аудит вашого запиту: перевіримо наявність вільних людей у тестових центрах та підготуємо індивідуальний кошторис доставки на ваше підприємство.'
-              }
+                ? 'Проверим наличие кандидатов по вашей профессии и подготовим предварительный расчет с составом расходов и сроками по стране.'
+                : 'Перевіримо наявність кандидатів за вашою професією і підготуємо попередній розрахунок зі складом витрат та строками за країною.'}
             </p>
           </div>
 
@@ -72,115 +86,118 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
             <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-4">
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
               <h3 className="text-xl font-black text-emerald-950">
-                {isRu ? 'Заявка успешно принята!' : 'Заявку успішно прийнято!'}
+                {isRu ? 'Заявка принята' : 'Заявку прийнято'}
               </h3>
               <p className="text-sm text-emerald-800 max-w-md mx-auto">
                 {isRu
-                  ? 'Ведущий координатор свяжется с вами в течение 30 минут с подробным расчетом сметы и досье кандидатов.'
-                  : 'Провідний координатор зв’яжеться з вами протягом 30 хвилин з детальним розрахунком кошторису та досьє кандидатів.'
-                }
+                  ? 'Менеджер свяжется с вами выбранным способом, уточнит задачу и подготовит предварительный расчет.'
+                  : 'Менеджер зв’яжеться з вами обраним способом, уточнить задачу і підготує попередній розрахунок.'}
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 max-w-xl mx-auto">
-            {/* Honeypot anti-spam: invisible to humans, bots fill it and get silently rejected */}
-            <input type="text" name="website" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} autoComplete="off" tabIndex={-1} aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: '1px', height: '1px', opacity: 0 }} />
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={(e) => set({ website: e.target.value })}
+                autoComplete="off"
+                tabIndex={-1}
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    {isRu ? 'Компания / ООО' : 'Компанія / ТОВ'}
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder={isRu ? 'Название предприятия' : 'Назва підприємства'}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:outline-none"
-                  />
+                  <label className={labelClass}>{isRu ? 'Название предприятия *' : 'Назва підприємства *'}</label>
+                  <input type="text" required value={formData.company} onChange={(e) => set({ company: e.target.value })} className={inputClass} />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    {isRu ? 'Ваше имя' : 'Ваше ім’я'}
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder={isRu ? 'Имя директора или HRD' : 'Ім’я директора або HRD'}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    {isRu ? 'Телефон (WhatsApp / Telegram)' : 'Телефон (WhatsApp / Telegram)'}
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+380 ..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:outline-none"
-                  />
+                  <label className={labelClass}>{isRu ? 'Ваше имя *' : 'Ваше ім’я *'}</label>
+                  <input type="text" required value={formData.name} onChange={(e) => set({ name: e.target.value })} className={inputClass} />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    {isRu ? 'Количество рабочих' : 'Кількість робітників'}
-                  </label>
-                  <select
-                    value={formData.headcount}
-                    onChange={(e) => setFormData({ ...formData, headcount: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:outline-none"
-                  >
+                  <label className={labelClass}>{isRu ? 'Телефон *' : 'Телефон *'}</label>
+                  <input type="tel" required placeholder="+380 ..." value={formData.phone} onChange={(e) => set({ phone: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Город предприятия' : 'Місто підприємства'}</label>
+                  <input type="text" value={formData.city} onChange={(e) => set({ city: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Количество работников' : 'Кількість працівників'}</label>
+                  <select value={formData.headcount} onChange={(e) => set({ headcount: e.target.value })} className={inputClass}>
                     <option value="">{isRu ? 'Выберите количество' : 'Оберіть кількість'}</option>
-                    <option value="3-5">{isRu ? '3 – 5 человек' : '3 – 5 працівників'}</option>
-                    <option value="5-10">{isRu ? '5 – 10 человек' : '5 – 10 працівників'}</option>
-                    <option value="10-25">{isRu ? '10 – 25 человек' : '10 – 25 працівників'}</option>
-                    <option value="25-50">{isRu ? '25 – 50 человек' : '25 – 50 працівників'}</option>
-                    <option value="50+">{isRu ? '50+ человек (бригада)' : '50+ працівників (бригада)'}</option>
+                    <option value="3-5">3–5</option>
+                    <option value="6-10">6–10</option>
+                    <option value="11-25">11–25</option>
+                    <option value="26-50">26–50</option>
+                    <option value="51+">51+</option>
                   </select>
                 </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Желаемая дата выхода' : 'Бажана дата виходу'}</label>
+                  <input type="date" value={formData.desiredStart} onChange={(e) => set({ desiredStart: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Удобный способ связи' : 'Зручний спосіб зв’язку'}</label>
+                  <select value={formData.preferredContact} onChange={(e) => set({ preferredContact: e.target.value })} className={inputClass}>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="phone">{isRu ? 'Звонок' : 'Дзвінок'}</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Email для сметы (необязательно)' : 'Email для кошторису (необов’язково)'}</label>
+                  <input type="email" value={formData.email} onChange={(e) => set({ email: e.target.value })} className={inputClass} />
+                </div>
               </div>
-
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  {isRu ? 'Специальность / Сфера деятельности' : 'Спеціальність / Сфера діяльності'}
-                </label>
+                <label className={labelClass}>{isRu ? 'Профессия или сфера' : 'Професія або сфера'}</label>
                 <input
                   type="text"
                   value={formData.specialization}
-                  onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
-                  placeholder={isRu ? 'Например: Комплектовщики, склад, теплицы, производство, монолит' : 'Наприклад: Комплектувальники, склад, теплиці, виробництво, моноліт'}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:outline-none"
+                  onChange={(e) => set({ specialization: e.target.value })}
+                  placeholder={isRu ? 'Например: сварщики, склад, теплицы, производство' : 'Наприклад: зварювальники, склад, теплиці, виробництво'}
+                  className={inputClass}
                 />
               </div>
+
+              <label className="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={formData.consent}
+                  onChange={(e) => set({ consent: e.target.checked })}
+                  className="mt-0.5 w-4 h-4 accent-emerald-600"
+                />
+                <span>
+                  {isRu ? 'Соглашаюсь с обработкой моих данных для ответа на заявку согласно ' : 'Погоджуюся з обробкою моїх даних для відповіді на заявку згідно з '}
+                  <Link href="/privacy" target="_blank" className="underline font-semibold text-blue-700">
+                    {isRu ? 'политике конфиденциальности' : 'політикою конфіденційності'}
+                  </Link>
+                  .
+                </span>
+              </label>
+
+              {error && <p className="text-xs font-semibold text-red-700">{error}</p>}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
-                <span>{loading ? (isRu ? 'Отправка...' : 'Відправка...') : (isRu ? 'Получить расчет сметы и реальные сроки' : 'Отримати розрахунок кошторису та реальні строки')}</span>
+                <span>{loading ? (isRu ? 'Отправка...' : 'Надсилання...') : isRu ? 'Получить предварительный расчет' : 'Отримати попередній розрахунок'}</span>
               </button>
-
-              <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500 text-center mt-3">
-                <span className="flex items-center gap-1">🔒 {isRu ? 'Конфиденциально' : 'Конфіденційно'}</span>
-                <span>•</span>
-                <span className="flex items-center gap-1">🛡️ {isRu ? 'Оплата комиссии по факту выхода' : 'Оплата комісії за фактом виходу'}</span>
-                <span>•</span>
-                <span className="flex items-center gap-1">📋 {isRu ? 'Лицензия Минсоцполитики №1428' : 'Ліцензія Мінсоцполітики №1428'}</span>
-              </div>
+              <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+                {isRu
+                  ? 'После заявки менеджер уточнит задачу и подготовит расчет. Документы компании и проект договора предоставляем до подписания.'
+                  : 'Після заявки менеджер уточнить задачу і підготує розрахунок. Документи компанії та проєкт договору надаємо до підписання.'}
+              </p>
             </form>
           )}
-
         </div>
-
       </div>
     </section>
   );

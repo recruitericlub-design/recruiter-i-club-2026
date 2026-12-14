@@ -154,7 +154,7 @@ export default function ManufacturingIndustryPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">
-            Ліквідуйте кадровий дефіцит на металообробних, харчових, меблевих та машинобудівних підприємствах. Кваліфіковані верстатники, оператори ЧПК, зварювальники та монтажники з підтвердженим Trade Test. 100% захист від вилучення персоналу за ст. 23 ЗУ.
+            Ліквідуйте кадровий дефіцит на металообробних, харчових, меблевих та машинобудівних підприємствах. Кваліфіковані верстатники, оператори ЧПК, зварювальники та монтажники з підтвердженим Trade Test. Іноземні громадяни не є військовозобов’язаними за ст. 23 закону.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl pt-4 border-t border-slate-800/80">
@@ -163,8 +163,8 @@ export default function ManufacturingIndustryPage() {
               <div className="text-xs text-slate-400">Безперебійна робота у 2 або 3 зміни</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1">0%</div>
-              <div className="text-xs text-slate-400">Ризик мобілізації (ст. 23 ЗУ)</div>
+              <div className="text-2xl sm:text-3xl font-black text-white mb-1">ст. 23</div>
+              <div className="text-xs text-slate-400">іноземні громадяни не є військовозобов’язаними</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
               <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">&lt; 3%</div>
@@ -210,7 +210,7 @@ export default function ManufacturingIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Напівавтоматичне зварювання металоконструкцій, трубних вузлів, нержавіючої сталі та алюмінію. Сертифікація 3G, 4G, 6G.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Індія, В'єтнам</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Індія, Узбекистан</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -292,7 +292,7 @@ export default function ManufacturingIndustryPage() {
                 <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                   <span className="text-xs sm:text-sm text-slate-200">
-                    <strong>Дисципліна та нульовий алкоголізм:</strong> строгий контроль з боку бригадира, 100% вихід на робочі зміни.
+                    <strong>Дисципліна на зміні:</strong> правила щодо алкоголю, графіка та відповідальності бригадира фіксуємо в умовах до приїзду працівників.
                   </span>
                 </div>
               </div>
@@ -340,11 +340,11 @@ export default function ManufacturingIndustryPage() {
 
             <details className="group rounded-xl bg-slate-900/80 border border-slate-800 p-5 open:border-slate-700 transition-all">
               <summary className="font-semibold text-white text-sm sm:text-base cursor-pointer list-none flex justify-between items-center">
-                Яка мінімальна партія робітників для замовлення?
+                Яка мінімальна кількість працівників для замовлення?
                 <span className="text-emerald-400 transition group-open:rotate-180">▾</span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Ми формуємо групи від 5 до 100+ осіб для одного підприємства. Для партій від 10 осіб надається постійний координатор-перекладач для первинного онбордингу та інструктажу з охорони праці.
+                Мінімальна кількість залежить від професії та країни і підтверджується під час аудиту запиту. Для великих груп окремо узгоджуємо координатора та інструктаж з охорони праці.
               </p>
             </details>
 

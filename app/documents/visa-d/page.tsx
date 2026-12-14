@@ -168,7 +168,7 @@ export default function VisaDPage() {
               <div className="text-xs text-slate-400">Пряме бронювання слотів без посередників</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1">100%</div>
+              <div className="text-2xl sm:text-3xl font-black text-white mb-1">Договір</div>
               <div className="text-xs text-slate-400">Супровід перетину кордону з ДПСУ</div>
             </div>
           </div>

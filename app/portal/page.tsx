@@ -1014,7 +1014,7 @@ export default function EmployerPortalPage() {
                   {[
                     {
                       title: 'Типовий B2B договір на підбір персоналу',
-                      desc: 'Гарантія безкоштовної заміни протягом 48 годин, 100% захист від мобілізації (ст. 23 ЗУ).',
+                      desc: 'Гарантійний період і порядок заміни фіксуються в договорі',
                       type: 'PDF · 280 KB',
                       badge: 'Офіційний договір'
                     },
@@ -1204,7 +1204,7 @@ export default function EmployerPortalPage() {
             </div>
 
             <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300/90 leading-relaxed">
-              🛡 За договором гарантія заміни становить 48 годин без додаткової комісії.
+              🛡 Гарантійний період і порядок заміни фіксуються в договорі до підписання.
             </div>
 
             <div className="flex gap-2.5 pt-2">

@@ -21,7 +21,7 @@ const hubsData: Record<string, any> = {
     countryGenitiveRu: 'Индии',
     flag: '🇮🇳',
     badge: 'Технічна еліта',
-    timing: '45–60 днів',
+    timing: '35–45 днів',
     salary: '–',
     description: 'Головне світове джерело кваліфікованих технічних спеціалістів. Робітники проходять суворий Trade Test на закордонній базі (зварювання 6G, верстати з ЧПК, токарні та монтажні роботи, армування).',
     roles: [
@@ -53,7 +53,7 @@ const hubsData: Record<string, any> = {
     countryGenitiveRu: 'Узбекистана',
     flag: '🇺🇿',
     badge: 'Найшвидший старт',
-    timing: '20–30 днів',
+    timing: '20–25 днів',
     salary: '–',
     description: 'Ідеальний коридор для підприємств України, яким потрібно запустити зміну в найкоротший термін. Безвізовий в\'їзд, відсутність мовного бар\'єру, висока працездатність та швидка адаптація на виробництві.',
     roles: [
@@ -84,7 +84,7 @@ const hubsData: Record<string, any> = {
     countryGenitiveRu: 'Бангладеш',
     flag: '🇧🇩',
     badge: 'Конвеєр та текстиль',
-    timing: '40–55 днів',
+    timing: '35–45 днів',
     salary: '–',
     description: 'Висока старанність, відсутність конфліктів, неймовірна дисципліна при багатогодинній конвеєрній роботі. Провідні кадри для швейних фабрик, харчових виробництв та ліній фасування.',
     roles: [
@@ -111,8 +111,8 @@ const hubsData: Record<string, any> = {
     countryGenitiveUk: 'Непалу',
     countryGenitiveRu: 'Непала',
     flag: '🇳🇵',
-    badge: 'Дисципліна 100%',
-    timing: '45–60 днів',
+    badge: 'Склади та агро',
+    timing: '40–50 днів',
     salary: '–',
     description: 'Надзвичайно доброзичливі, працьовиті та стресостійкі працівники. Традиційно шанують працедавця, ретельно дотримуються суворого графіку змін та регламентів виробництва.',
     roles: [
@@ -173,7 +173,7 @@ export async function generateMetadata({ params }: { params: { country: string }
   if (!hub) return {};
 
   const title = `Робітники з ${hub.countryGenitiveUk} в Україну — Підбір персоналу на заводи та склади`;
-  const description = `Офіційний підбір та завіз робітників з ${hub.countryGenitiveUk} на підприємства України під ключ: ${hub.roles.slice(0, 3).join(', ')}. Термін від ${hub.timing}, 100% захист від мобілізації (ст. 23 ЗУ).`;
+  const description = `Підбір працівників з ${hub.countryGenitiveUk} на підприємства України під ключ: ${hub.roles.slice(0, 3).join(', ')}. Термін від ${hub.timing}. Іноземні громадяни не є військовозобов’язаними за ст. 23 закону.`;
 
   const kw = [
     `робітники з ${hub.countryGenitiveUk}`,
@@ -348,13 +348,13 @@ export default function CountryDetailPage({ params }: { params: { country: strin
               Замовити кандидатів з {hub.country}
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Отримайте перші резюме та відеозвіти Trade Test протягом 3–5 робочих днів.
+              Порахуйте попередню вартість, а повний кошторис і матеріали кандидатів менеджер підготує після заявки.
             </p>
             <Link
               href="/calculator"
               className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20"
             >
-              <span>Розрахувати квоту та забронювати</span>
+              <span>Розрахувати попередню вартість</span>
             </Link>
           </div>
 

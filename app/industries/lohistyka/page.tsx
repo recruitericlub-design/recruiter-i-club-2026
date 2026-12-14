@@ -163,8 +163,8 @@ export default function LogisticsIndustryPage() {
               <div className="text-xs text-slate-400">Плинність складського штату</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1">100%</div>
-              <div className="text-xs text-slate-400">Вихід на зміну в сезонні піки</div>
+              <div className="text-2xl sm:text-3xl font-black text-white mb-1">Графік</div>
+              <div className="text-xs text-slate-400">Зміни та пікові періоди узгоджуємо до приїзду</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
               <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">2–3 дні</div>
@@ -280,7 +280,7 @@ export default function LogisticsIndustryPage() {
                 <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                   <span className="text-xs sm:text-sm text-slate-200">
-                    <strong>100% заповнення нічних змін:</strong> безперервна комплектація нічних рейсів для ранкової доставки в ритейл.
+                    <strong>Нічні зміни:</strong> графік, житло та умови нічної роботи узгоджуємо до приїзду працівників.
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-3">

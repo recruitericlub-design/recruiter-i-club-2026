@@ -29,18 +29,18 @@ export default function Footer() {
 
             <p className="text-slate-400 leading-relaxed max-w-sm">
               {isRu
-                ? 'Национальный оператор легального подбора иностранного персонала для промышленных, строительных, аграрных и логистических предприятий Украины. Прямое официальное трудоустройство в штат заказчика и 100% защита от мобилизации (ст. 23 ЗУ).'
-                : 'Національний оператор легального підбору іноземного персоналу для промислових, будівельних, аграрних та логістичних підприємств України. Пряме офіційне працевлаштування в штат замовника та 100% захист від мобілізації (ст. 23 ЗУ).'
+                ? 'Подбор иностранных работников для промышленных, строительных, аграрных и логистических предприятий Украины с сопровождением документов и приезда.'
+                : 'Підбір іноземних працівників для промислових, будівельних, аграрних та логістичних підприємств України із супроводом документів і приїзду.'
               }
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              <span className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200">
-                {isRu ? '🇺🇦 Лицензия Минсоцполитики №1428' : '🇺🇦 Ліцензія Мінсоцполітики №1428'}
-              </span>
-              <span className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-emerald-400 font-medium">
-                ISO 9001:2026 Certified
-              </span>
+              <Link href="/company-documents" className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
+                {isRu ? 'Документы компании и договор' : 'Документи компанії та договір'}
+              </Link>
+              <Link href="/privacy" className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
+                {isRu ? 'Политика конфиденциальности' : 'Політика конфіденційності'}
+              </Link>
             </div>
           </div>
 
@@ -53,7 +53,7 @@ export default function Footer() {
               <li><Link href={isRu ? '/ru' : '/'} className="hover:text-white transition-colors">{isRu ? 'Главная' : 'Головна'}</Link></li>
               <li><Link href={isRu ? '/ru#catalog' : '/#catalog'} className="hover:text-white transition-colors">{isRu ? 'Каталог работников' : 'Каталог працівників'}</Link></li>
               <li><Link href="/professions" className="hover:text-white transition-colors">{isRu ? 'Профессии' : 'Професії'}</Link></li>
-              <li><Link href="/countries" className="hover:text-white transition-colors">{isRu ? 'Страны-доноры' : 'Країни-донори'}</Link></li>
+              <li><Link href="/countries" className="hover:text-white transition-colors">{isRu ? 'Страны отбора' : 'Країни відбору'}</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">{isRu ? 'Команда и Основатели' : 'Команда та Засновники'}</Link></li>
               <li><Link href="/trade-tests" className="hover:text-white transition-colors">Trade Tests ({isRu ? 'Видео' : 'Відео'})</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">{isRu ? 'Блог & База знаний' : 'Блог & База знань'}</Link></li>
@@ -81,7 +81,7 @@ export default function Footer() {
               {isRu ? 'Страны отбора' : 'Країни відбору'}
             </h4>
             <ul className="space-y-2.5">
-              <li><Link href="/countries/uzbekistan" className="hover:text-white transition-colors">{isRu ? 'Узбекистан (Старт за 20 дней)' : 'Узбекистан (Старт за 20 днів)'}</Link></li>
+              <li><Link href="/countries/uzbekistan" className="hover:text-white transition-colors">{isRu ? 'Узбекистан (ориентировочно 20–25 дней)' : 'Узбекистан (орієнтовно 20–25 днів)'}</Link></li>
               <li><Link href="/countries/india" className="hover:text-white transition-colors">{isRu ? 'Индия (Сварщики 6G, ЧПУ)' : 'Індія (Зварювальники 6G, ЧПК)'}</Link></li>
               <li><Link href="/countries/nepal" className="hover:text-white transition-colors">{isRu ? 'Непал (Склады & Логистика)' : 'Непал (Склади & Логістика)'}</Link></li>
               <li><Link href="/countries/bangladesh" className="hover:text-white transition-colors">{isRu ? 'Бангладеш (Производство)' : 'Бангладеш (Виробництво)'}</Link></li>
@@ -106,18 +106,18 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>{isRu ? 'Запорожье, ул. Узбекистанская, 1, кв. 11' : 'Запоріжжя, вул. Узбекистанська, 1, кв. 11'}</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-300">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>ФОП Лухменко С. О. · ІПН 3534300652</span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{isRu ? 'Прием заявок: онлайн 24/7' : 'Прийом заявок: онлайн 24/7'}</span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-300">
+                <a href="https://wa.me/380739475324" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-emerald-300 hover:text-emerald-200 font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+                <a href="mailto:b2b@recruiter-i.club" className="flex items-center gap-2 text-slate-200 hover:text-amber-300 font-semibold">
                   <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>b2b@recruiter-i.club</span>
-                </div>
+                </a>
+                <Link href="/company-documents" className="flex items-center gap-2 text-slate-300 hover:text-white">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>{isRu ? 'Документы предоставляем до подписания договора' : 'Документи надаємо до підписання договору'}</span>
+                </Link>
               </div>
           </div>
 
@@ -149,11 +149,11 @@ export default function Footer() {
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[11px]">
           <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
             <SlavaUkrainiBadge size="sm" />
-            <p>© 2026 Recruiter I Club. {isRu ? 'Официальный B2B-оператор: ФОП Лухменко С. О. (ІПН 3534300652). Все права защищены.' : 'Офіційний B2B-оператор: ФОП Лухменко С. О. (ІПН 3534300652). Всі права захищені.'}</p>
+            <p>© 2026 Recruiter I Club. {isRu ? 'Все права защищены.' : 'Всі права захищені.'}</p>
           </div>
           <div className="flex gap-6">
-            <span>{isRu ? 'Защита от мобилизации (ст. 23 ЗУ)' : 'Захист від мобілізації (ст. 23 ЗУ)'}</span>
-            <span>{isRu ? 'Договорная гарантия замены' : 'Договірна гарантія заміни'}</span>
+            <Link href="/privacy" className="hover:text-white">{isRu ? 'Политика конфиденциальности' : 'Політика конфіденційності'}</Link>
+            <Link href="/company-documents" className="hover:text-white">{isRu ? 'Документы компании' : 'Документи компанії'}</Link>
           </div>
         </div>
       </div>

@@ -1,0 +1,72 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { CONTACTS } from '@/lib/siteFacts';
+
+export const metadata: Metadata = {
+  title: 'Документи компанії та договір',
+  description: 'Що Recruiter I Club надає роботодавцю для перевірки до підписання договору: реквізити, проєкт договору, кошторис і умови заміни.',
+  alternates: { canonical: 'https://www.recruiter-i.club/company-documents' },
+};
+
+const DOCUMENTS = [
+  'реквізити сторони договору для перевірки вашим юристом і бухгалтерією',
+  'проєкт договору з умовами оплати, гарантійним періодом і порядком заміни працівника',
+  'індивідуальний кошторис, де комісія агенції та прямі витрати показані окремими рядками',
+  'перелік документів, які потрібні від вашого підприємства для дозволу на роботу',
+  'графік етапів за обраною країною: відбір, дозвіл, віза, приїзд і вихід на роботу',
+];
+
+export default function CompanyDocumentsPage() {
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-8 text-slate-700 leading-relaxed">
+      <div className="space-y-3">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Документи компанії та договір</h1>
+        <p>
+          Ми не публікуємо скани документів на сайті. Повний пакет для перевірки надаємо роботодавцю
+          до підписання договору, щоб ваш юрист міг спокійно його переглянути.
+        </p>
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-slate-900">Що ви отримаєте до підписання</h2>
+        <ul className="list-disc pl-5 space-y-1.5">
+          {DOCUMENTS.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-bold text-slate-900">Як влаштована оплата</h2>
+        <p>
+          Комісія агенції становить від $500 за працівника і сплачується після виходу працівника на роботу.
+          Прямі витрати, наприклад державний збір за дозвіл на роботу, показуються в кошторисі окремо.
+          Попередню оцінку двох відомих складових можна порахувати в{' '}
+          <Link href="/calculator" className="underline font-semibold text-blue-700">калькуляторі</Link>.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-bold text-slate-900">Гарантія і заміна</h2>
+        <p>
+          Гарантійний період і порядок заміни працівника фіксуються в договорі до підписання.
+          Строк приїзду заміни залежить від країни, документів і наявності кандидатів,
+          тому ми не обіцяємо прибуття за фіксовані години.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-bold text-slate-900">Запитати документи</h2>
+        <p>
+          Напишіть на{' '}
+          <a href={CONTACTS.emailHref} className="underline font-semibold text-blue-700">{CONTACTS.email}</a>,
+          зателефонуйте за номером{' '}
+          <a href={CONTACTS.phoneHref} className="underline font-semibold text-blue-700">{CONTACTS.phoneDisplay}</a>{' '}
+          або напишіть у{' '}
+          <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="underline font-semibold text-emerald-700">WhatsApp</a>.
+          Вкажіть назву підприємства і професію, яка потрібна, так менеджер одразу підготує релевантний пакет.
+        </p>
+      </section>
+    </div>
+  );
+}
