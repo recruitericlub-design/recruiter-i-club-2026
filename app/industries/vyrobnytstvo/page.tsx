@@ -65,7 +65,7 @@ export default function ManufacturingIndustryPage() {
           '@type': 'Offer',
           'price': '500',
           'priceCurrency': 'USD',
-          'description': 'Рекрутинг під ключ з гарантією заміни'
+          'description': 'Рекрутинг під ключ з гарантією заміни. Пакет під ключ від $500 за працівника з усіма документами, фінальний розрахунок після приїзду і виходу на роботу'
         }
       },
       {

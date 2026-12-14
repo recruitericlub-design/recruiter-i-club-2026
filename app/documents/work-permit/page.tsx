@@ -63,7 +63,7 @@ export default function WorkPermitPage() {
           '@type': 'Offer',
           'price': '500',
           'priceCurrency': 'USD',
-          'description': 'Комісія агенції від $500 після виходу працівника на роботу. Державний збір окремо.'
+          'description': 'Пакет під ключ від $500 за працівника з усіма документами, державний збір уже всередині пакета і зверху не додається. Фінальний розрахунок після приїзду і виходу на роботу.'
         }
       },
       {
@@ -167,7 +167,7 @@ export default function WorkPermitPage() {
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
               <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">від $500</div>
-              <div className="text-xs text-slate-400">Комісія агенції після виходу на роботу. Державний збір окремо</div>
+              <div className="text-xs text-slate-400">Пакет під ключ з усіма документами, державний збір всередині пакета. Фінальний розрахунок після приїзду і виходу на роботу</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
               <div className="text-2xl sm:text-3xl font-black text-white mb-1">Договір</div>
@@ -453,7 +453,7 @@ export default function WorkPermitPage() {
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Професія, кількість, місто підприємства і графік зміни</li>
                 <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Зарплата gross і net, години, переробки, житло і харчування</li>
-                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Строк дозволу і державний збір окремим рядком кошторису</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Строк дозволу і державний збір всередині пакета під ключ, зверху не додається</li>
                 <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Хто платить візу, посвідку, переклади, медицину, страхування і дорогу</li>
                 <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Гарантійний період, заміна і повторні витрати в договорі</li>
           </ul>

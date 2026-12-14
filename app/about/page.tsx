@@ -370,7 +370,7 @@ export default function AboutPage() {
         <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <FileCheck2 className="w-4 h-4 text-emerald-500" />
-            <span>Офіційний B2B договір з фіксацією безкоштовної заміни та пост-оплати комісії.</span>
+            <span>Офіційний B2B договір з фіксацією безкоштовної заміни та фінального розрахунку після приїзду і виходу на роботу.</span>
           </div>
           <Link
             href="/calculator"

@@ -93,8 +93,8 @@ export default function CountryProfessionPage({ params }: { params: { slug: stri
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
             <ShieldCheck className="w-5 h-5 text-emerald-400 mb-2" />
-            <div className="text-slate-400 text-xs font-bold uppercase">Комісія агенції</div>
-            <div className="font-bold mt-1">від $500 після виходу на роботу</div>
+            <div className="text-slate-400 text-xs font-bold uppercase">Пакет під ключ з усіма документами</div>
+            <div className="font-bold mt-1">від $500 під ключ з усіма документами, фінальний розрахунок після приїзду і виходу на роботу</div>
           </div>
         </div>
         <p className="text-xs text-slate-400 leading-relaxed">{SALARY_BASIS_NOTE_UK}</p>
@@ -123,7 +123,7 @@ export default function CountryProfessionPage({ params }: { params: { slug: stri
       <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
         <h2 className="text-2xl font-black text-slate-900">Документи і повна вартість</h2>
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-          До договору показуємо окремі рядки: комісію агенції, державний збір за дозвіл на роботу, візу D-04, якщо вона потрібна,
+          До договору показуємо окремі рядки: пакет під ключ з усіма документами, де державний збір за дозвіл і віза D-04, якщо вона потрібна, уже всередині, а не зверху, а також
           посвідку на тимчасове проживання, переклади, медичні огляди, страхування, дорогу, житло, харчування, зарплату і податки.
           Так HR може передати керівнику не обіцянку, а кошторис.
         </p>
