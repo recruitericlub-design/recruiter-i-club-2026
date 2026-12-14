@@ -12,6 +12,7 @@ import KnowledgeBaseSection from '@/components/KnowledgeBaseSection';
 import ProfessionsShowcaseSection from '@/components/ProfessionsShowcaseSection';
 import Link from 'next/link';
 import { RU_PAGES } from '@/lib/ruPages';
+import ReliabilitySection from '@/components/ReliabilitySection';
 
 export const metadata: Metadata = {
   title: 'Подбор и завоз иностранцев на работу в Украину — Трудовые мигранты под ключ',
@@ -92,6 +93,7 @@ export default function RussianHomePage() {
         {/* 1. Hero Pitch & Profession Cluster */}
         <HeroSection locale="ru" />
         <TrustStatsStrip locale="ru" />
+        <ReliabilitySection locale="ru" />
 
         {/* 2. Candidate Catalog & Live Trade Tests */}
         <div id="catalog">
