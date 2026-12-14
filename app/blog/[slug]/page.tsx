@@ -47,7 +47,8 @@ export function generateMetadata({ params }: Props): Metadata {
       description: article.summary,
       url: `https://www.recruiter-i.club/blog/${params.slug}`,
       type: 'article',
-      publishedTime: '2026-09-08T08:00:00.000Z',
+      publishedTime: toIsoDateOnly(parseUkDate(article.date)),
+      modifiedTime: toIsoDateOnly(parseUkDate(article.updated || article.date)),
       authors: [article.author.name],
       locale: 'uk_UA',
       siteName: 'Recruiter I Club — Платформа імпорту персоналу',
@@ -96,7 +97,7 @@ export default function ArticleDetailPage({ params }: Props) {
             "headline": article.title,
             "description": article.summary,
             "datePublished": publishedDate,
-            "dateModified": publishedDate,
+            "dateModified": toIsoDateOnly(parseUkDate(article.updated || article.date)),
             "author": {
               "@type": "Person",
               "name": article.author.name,
@@ -137,6 +138,7 @@ export default function ArticleDetailPage({ params }: Props) {
           </span>
           <span className="text-slate-400">·</span>
           <span>{article.date}</span>
+          {article.updated && (<><span className="text-slate-400">·</span><span>Оновлено: {article.updated}</span></>)}
           <span className="text-slate-400">·</span>
           <span className="flex items-center gap-1 text-slate-600">
             <Clock className="w-3.5 h-3.5" />
@@ -243,7 +245,7 @@ export default function ArticleDetailPage({ params }: Props) {
             Потрібна індивідуальна юридична або фінансова консультація?
           </h4>
           <p className="text-xs sm:text-sm text-blue-100">
-            Отримайте безкоштовний аудит вашої виробничої потреби від керуючих партнерів Recruiter I Club.
+            Залиште заявку. Менеджер підтвердить маршрут, строки і точний кошторис під ваше підприємство.
           </p>
         </div>
         <Link

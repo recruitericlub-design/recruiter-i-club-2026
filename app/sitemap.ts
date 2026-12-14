@@ -3,6 +3,7 @@ import { PROFESSIONS_DATA } from '@/lib/professionsData';
 
 import { articlesData } from '@/lib/articlesData';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
+import { RU_PAGES } from '@/lib/ruPages';
 import { parseUkDate } from '@/lib/ukDate';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -44,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articlePages = articlesData.map((article) => ({
     url: baseUrl + '/blog/' + article.slug,
-    lastModified: parseUkDate(article.date, siteUpdated),
+    lastModified: parseUkDate(article.updated || article.date, siteUpdated),
     changeFrequency: 'monthly' as const,
     priority: 0.75,
   }));
@@ -68,5 +69,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.88,
   }));
 
-  return [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...articlePages];
+  const ruPages = RU_PAGES.map((page) => ({
+    url: baseUrl + '/ru/' + page.slug,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.86,
+  }));
+
+  return [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages];
 }
