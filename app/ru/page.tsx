@@ -10,6 +10,8 @@ import FaqSection from '@/components/FaqSection';
 import AuditSection from '@/components/AuditSection';
 import KnowledgeBaseSection from '@/components/KnowledgeBaseSection';
 import ProfessionsShowcaseSection from '@/components/ProfessionsShowcaseSection';
+import Link from 'next/link';
+import { RU_PAGES } from '@/lib/ruPages';
 
 export const metadata: Metadata = {
   title: 'Подбор и завоз иностранцев на работу в Украину — Трудовые мигранты под ключ',
@@ -116,6 +118,17 @@ export default function RussianHomePage() {
 
         {/* 8. Free Audit & Calculation Form */}
         <AuditSection locale="ru" />
+
+        <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+          <h2 className="text-2xl font-black text-slate-900 mb-4">Страны, профессии, стоимость и документы</h2>
+          <div className="flex flex-wrap gap-3">
+            {RU_PAGES.map((page) => (
+              <Link key={page.slug} href={`/ru/${page.slug}`} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:border-emerald-500 hover:text-emerald-700">
+                {page.title}
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* 9. Knowledge Base & Indexed Analytics Hub */}
         <KnowledgeBaseSection locale="ru" />
