@@ -243,7 +243,7 @@ export default function ProfessionDetailPage({ params }: Props) {
               </ul>
               <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                <span>Жодних оплат за підбір до приїзду людей на ваше підприємство. Ви сплачуєте лише після виходу на зміну.</span>
+                <span>Мінімальний вхід запускає замовлення і пошук. Нашу комісію сплачуєте лише після виходу працівника на зміну, точні етапи фіксуємо в договорі.</span>
               </div>
             </div>
           </div>
