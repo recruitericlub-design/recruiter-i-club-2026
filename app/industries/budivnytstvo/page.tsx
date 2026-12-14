@@ -221,7 +221,7 @@ export default function ConstructionIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Кладка зовнішніх стін та міжквартирних перегородок з газобетону, керамоблоку та силікатної цегли. Висока швидкість та рівність швів.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Непал</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Індія</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -243,7 +243,7 @@ export default function ConstructionIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Машинне та ручне нанесення штукатурки, монтаж фасадного утеплення (мінвата/пінополістирол), армувальна сітка, декоративне покриття.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Непал, Узбекистан</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Бангладеш</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">

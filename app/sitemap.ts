@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { PROFESSIONS_DATA } from '@/lib/professionsData';
 
 import { articlesData } from '@/lib/articlesData';
+import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import { parseUkDate } from '@/lib/ukDate';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (matches the newest article date), articles use their own dates.
   // The old `new Date()` made every page look "updated today", which
   // crawlers learn to ignore.
-  const siteUpdated = new Date('2026-09-21T00:00:00+03:00');
+  const siteUpdated = new Date('2026-12-14T00:00:00+02:00');
   const now = siteUpdated;
 
   const staticPages = [
@@ -60,5 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl + '/industries/budivnytstvo', lastModified: now, changeFrequency: 'weekly' as const, priority: 0.9 },
   ];
 
-  return [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...professionPages, ...articlePages];
+  const countryProfessionPages = COUNTRY_PROFESSION_PAGES.map((page) => ({
+    url: baseUrl + '/napryamky/' + page.slug,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.88,
+  }));
+
+  return [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...articlePages];
 }

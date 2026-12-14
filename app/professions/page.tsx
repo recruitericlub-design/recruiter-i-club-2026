@@ -3,11 +3,13 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Award } from 'lucide-react';
 import { PROFESSIONS_DATA } from '@/lib/professionsData';
+import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
+import LeadCta from '@/components/LeadCta';
 
 export const metadata: Metadata = {
   title: 'Каталог робітничих професій з Азії для бізнесу України',
   description: 'Повний каталог кваліфікованого іноземного персоналу: зварювальники, арматурники, водії навантажувача, оператори ЧПК, фасувальники, робітники теплиць. Строки залежать від країни, комісія агенції від $500 за працівника.',
-  keywords: 'підбір персоналу, робітничі спеціальності, зварювальники з узбекистану, будівельники з азії, складські працівники аутсорсинг, лінійний персонал україна',
+  keywords: 'рекрутингові агенції, рекрутингове агентство, підбір персоналу, робітничі спеціальності, зварювальники з узбекистану, будівельники з азії, складські працівники аутсорсинг, лінійний персонал україна',
   alternates: {
     canonical: 'https://www.recruiter-i.club/professions',
   },
@@ -130,6 +132,20 @@ export default function ProfessionsCatalogPage() {
           ))}
         </div>
 
+        <section className="mt-14 space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Країна плюс професія</h2>
+          <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">Сторінки під конкретну вакансію: зарплата, строк, маршрут, документи, ризики і заявка з уже збереженим контекстом професії та країни.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {COUNTRY_PROFESSION_PAGES.map((page) => (
+              <Link key={page.slug} href={`/napryamky/${page.slug}`} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-300 transition">
+                <div className="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-2">{page.country}</div>
+                <div className="font-black text-slate-900 leading-snug">{page.title}</div>
+                <p className="text-xs text-slate-600 mt-2 leading-relaxed">{page.salary}. {page.timing}.</p>
+              </Link>
+            ))}
+          </div>
+          <LeadCta source="professions_catalog" title="Потрібна професія, якої немає в каталозі?" text="Залиште заявку. Менеджер перевірить кандидатів, маршрут, зарплату і строк під ваше обладнання та графік." />
+        </section>
       </div>
     </div>
   );

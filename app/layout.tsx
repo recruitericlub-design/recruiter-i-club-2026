@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: 'Підбір та завіз іноземців на роботу в Україну | Трудові мігранти під ключ — Recruiter I Club',
     template: '%s | Recruiter I Club',
   },
-  description: 'Підбір іноземних працівників з Азії для підприємств України. Комісія агенції від $500 за працівника, прямі витрати показуємо окремо. статус за ст. 23 закону, гарантія заміни.',
+  description: 'Рекрутингове агентство Recruiter I Club: підбір іноземних працівників з Узбекистану, Індії та Бангладеш для підприємств України. Комісія від $500 після виходу на роботу, повний кошторис до договору.',
   keywords: [
     'підбір іноземців на роботу в україну',
     'завіз іноземців',
@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     'завезення трудових мігрантів',
     'подбор иностранцев на работу в украину',
     'підбір іноземного персоналу',
+    'рекрутингові компанії',
+    'рекрутингові агенції',
+    'рекрутингове агентство',
+    'центр рекрутингу іноземців',
     'імпорт робочої сили в україну',
     'трудоустройство иностранцев в украине',
     'робітники з азії',
@@ -54,7 +58,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Підбір та завіз персоналу з Азії в Україну | Recruiter I Club',
-    description: 'Підбір працівників з Узбекистану, Індії, Непалу, Бангладеш і Філіппін для виробництв, складів і будівництва. іноземні громадяни не є військовозобов’язаними за ст. 23 закону. Комісія агенції сплачується після виходу працівника на роботу.',
+    description: 'Підбір працівників з Узбекистану, Індії та Бангладеш для виробництв, складів і будівництва. Непал і Філіппіни перевіряємо під запит. Комісія агенції сплачується після виходу працівника на роботу.',
     url: 'https://www.recruiter-i.club/',
     siteName: 'Recruiter I Club',
     locale: 'uk_UA',
@@ -71,11 +75,14 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Підбір та завіз персоналу з Азії в Україну — Recruiter I Club',
-    description: 'Підбір працівників з Узбекистану, Індії, Непалу, Бангладеш і Філіппін для виробництв, складів і будівництва. іноземні громадяни не є військовозобов’язаними за ст. 23 закону. Комісія агенції сплачується після виходу працівника на роботу.',
+    description: 'Підбір працівників з Узбекистану, Індії та Бангладеш для виробництв, складів і будівництва. Непал і Філіппіни перевіряємо під запит. Комісія агенції сплачується після виходу працівника на роботу.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012'],
   },
   verification: {
     google: 'googledf1a957fbdbc5b1c',
+    other: {
+      'ahrefs-site-verification': '081a2627bf05ab153941305d6c16921f2159930c6c64ea1ffcdf1295cfe86de9',
+    },
   },
 };
 
@@ -91,33 +98,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-        {(() => {
-          const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-XJFLR5TL22';
-          return (
-            <>
-              <Script
-                strategy="afterInteractive"
-                src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              />
-              <Script
-                id="google-analytics"
-                strategy="afterInteractive"
-                dangerouslySetInnerHTML={{
-                  __html: `
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag(){dataLayer.push(arguments);}
-                    gtag('js', new Date());
-                    gtag('config', '${gaId}', {
-                      page_path: window.location.pathname,
-                    });
-                  `,
-                }}
-              />
-            </>
-          );
-        })()}
+        <Script id="google-tag-manager" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNC9R8VH');` }} />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-amber-500 selection:text-slate-950 font-sans">
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNC9R8VH" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

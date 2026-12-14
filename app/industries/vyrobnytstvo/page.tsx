@@ -199,7 +199,7 @@ export default function ManufacturingIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Налагодження, завантаження заготовок, контроль розмірів штангенциркулем/мікрометром, робота зі стійками Fanuc, Siemens Sinumerik, Haas.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Індія, Філіппіни</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Індія, Бангладеш</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -232,7 +232,7 @@ export default function ManufacturingIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Обслуговування конвеєрів харчової, деревообробної, пластикової та картонної промисловості. Висока концентрація та монотонна витривалість.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Бангладеш, Непал</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Бангладеш, Індія</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -243,7 +243,7 @@ export default function ManufacturingIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Збирання промислових вузлів, підгонка деталей, слюсарна обробка, робота з пневмо- та електроінструментом.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Непал</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Індія</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">

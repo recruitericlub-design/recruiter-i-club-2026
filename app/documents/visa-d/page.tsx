@@ -18,7 +18,7 @@ import AuditSection from '@/components/AuditSection';
 
 export const metadata: Metadata = {
   title: 'Робоча віза типу D-04 в Україну для іноземців — Консульства, терміни, e-Consul',
-  description: 'Повний юридичний супровід отримання довгострокової робочої візи D-04 для робітників з Індії, Бангладеш, Непалу. Запис в електронну чергу e-Consul, гарантійні листи, проходження консульства та логістика під ключ.',
+  description: 'Робоча віза D-04 в Україну для працівників з Індії і Бангладеш: дозвіл на роботу, консульський строк до 10 робочих днів, перевірки до 30, чеклист роботодавця і маршрут до першої зміни.',
   keywords: [
     'робоча віза d-04 україна',
     'віза d для іноземних працівників',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Робоча віза D-04 в Україну: супровід під ключ | Recruiter I Club',
-    description: 'Оформлення візи типу D-04 для іноземних фахівців. Супровід у консульствах, логістика до цеху замовника через Кишинів та Варшаву.',
+    description: 'Віза D-04 після дозволу на роботу. Стандартний розгляд до 10 робочих днів, при перевірках до 30. Узбекистан в’їжджає без візово, але право на роботу дають дозвіл і посвідка.',
     url: 'https://www.recruiter-i.club/documents/visa-d',
     siteName: 'Recruiter I Club',
     locale: 'uk_UA',
@@ -59,9 +59,9 @@ export default function VisaDPage() {
         'areaServed': 'Ukraine',
         'offers': {
           '@type': 'Offer',
-          'price': '0',
+          'price': '500',
           'priceCurrency': 'USD',
-          'description': 'Включено в комплексний пакет рекрутингу під ключ'
+          'description': 'Комісія агенції від $500 після виходу на роботу. Віза, дорога і документи окремими рядками кошторису.'
         }
       },
       {
@@ -103,7 +103,7 @@ export default function VisaDPage() {
             'name': 'Скільки часу займає відкриття візи D в консульстві України?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Стандартний регламентний термін розгляду візової анкети в консульствах України становить від 10 до 15 робочих днів. У терміновому порядку (зі сплатою подвійного консульського збору) термін розгляду може бути скорочений до 5 робочих днів.'
+              'text': 'Стандартний строк розгляду візи D становить до 10 робочих днів. При додаткових перевірках він може бути продовжений до 30 робочих днів. Це не строк усього проєкту від договору до першої зміни.'
             }
           },
           {
@@ -147,7 +147,7 @@ export default function VisaDPage() {
           </div>
           
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6 max-w-4xl">
-            Робоча віза типу D-04 в Україну: <span className="bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">гарантований в’їзд і логістика під ключ</span>
+            Робоча віза типу D-04 в Україну: <span className="bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">документи, строки і чесний маршрут</span>
           </h1>
 
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">
@@ -156,7 +156,7 @@ export default function VisaDPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl pt-4 border-t border-slate-800/80">
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">10–15 днів</div>
+              <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">до 10 днів</div>
               <div className="text-xs text-slate-400">Розгляд у консульстві України</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
@@ -337,7 +337,7 @@ export default function VisaDPage() {
                 <span className="text-emerald-400 transition group-open:rotate-180">▾</span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Усі кандидати проходять перевірку надійності до початку оформлення. Якщо виникає форс-мажор із боку консульства, ми безкоштовно замінюємо кандидата та покриваємо витрати на повторне подання. Роботодавець застрахований від будь-яких фінансових втрат.
+                Кандидатів перевіряємо до початку оформлення. Якщо консульство затягує розгляд або відмовляє, порядок заміни, повторних документів і витрат фіксується в договорі до підписання. Абсолютного захисту від усіх втрат не обіцяємо.
               </p>
             </details>
           </div>
@@ -345,6 +345,24 @@ export default function VisaDPage() {
       </section>
 
       {/* CTA Section */}
+
+      <section className="py-14 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="text-2xl sm:text-3xl font-black text-white">Чеклист перед візою D-04</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Дозвіл на роботу вже отриманий або дата подачі відома</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Паспорт, фото, страховка і гарантійний лист готові</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Слот консульства не з’їдає строк дії дозволу</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Маршрут в’їзду, зустріч і трансфер підтверджені</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Після в’їзду є план посвідки, реєстрації адреси і першої зміни</li>
+          </ul>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/calculator" className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-black text-slate-950">Порахувати повну вартість</Link>
+            <Link href="/countries" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100">Порівняти країни і строки</Link>
+            <Link href="/professions" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100">Обрати професію</Link>
+          </div>
+        </div>
+      </section>
       <AuditSection />
     </div>
   );
