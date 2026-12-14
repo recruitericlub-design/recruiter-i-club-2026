@@ -1,12 +1,15 @@
 import crypto from 'crypto';
 import { NextRequest } from 'next/server';
 
-const SECRET: string = process.env.JWT_SECRET || process.env.CRM_INTERNAL_SECRET || '';
-if (!SECRET) {
-  throw new Error(
-    '[auth] JWT_SECRET is not set. Generate a strong secret (e.g. `openssl rand -hex 32`) ' +
-    'and add it to your environment variables. Refusing to sign tokens with a weak default.'
-  );
+function getSecret(): string {
+  const secret = process.env.JWT_SECRET || process.env.CRM_INTERNAL_SECRET || '';
+  if (!secret) {
+    throw new Error(
+      '[auth] JWT_SECRET is not set. Generate a strong secret (e.g. `openssl rand -hex 32`) ' +
+      'and add it to your environment variables. Refusing to sign tokens with a weak default.'
+    );
+  }
+  return secret;
 }
 
 export interface EmployerSession {
@@ -25,7 +28,7 @@ export function signSessionToken(payload: Omit<EmployerSession, 'exp'>, expiresI
   const data: EmployerSession = { ...payload, exp };
   const jsonStr = JSON.stringify(data);
   const base64Data = Buffer.from(jsonStr, 'utf-8').toString('base64url');
-  const signature = crypto.createHmac('sha256', SECRET).update(base64Data).digest('base64url');
+  const signature = crypto.createHmac('sha256', getSecret()).update(base64Data).digest('base64url');
   return `${base64Data}.${signature}`;
 }
 
@@ -33,7 +36,7 @@ export function verifySessionToken(token: string): EmployerSession | null {
   try {
     if (!token || !token.includes('.')) return null;
     const [base64Data, signature] = token.split('.');
-    const expectedSignature = crypto.createHmac('sha256', SECRET).update(base64Data).digest('base64url');
+    const expectedSignature = crypto.createHmac('sha256', getSecret()).update(base64Data).digest('base64url');
     
     const sigBuffer = Buffer.from(signature);
     const expBuffer = Buffer.from(expectedSignature);
