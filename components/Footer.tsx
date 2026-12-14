@@ -81,11 +81,11 @@ export default function Footer() {
               {isRu ? 'Страны отбора' : 'Країни відбору'}
             </h4>
             <ul className="space-y-2.5">
-              <li><Link href="/countries/uzbekistan" className="hover:text-white transition-colors">{isRu ? 'Узбекистан (ориентировочно 20–25 дней)' : 'Узбекистан (орієнтовно 20–25 днів)'}</Link></li>
+              <li><Link href="/countries/uzbekistan" className="hover:text-white transition-colors">{isRu ? 'Узбекистан (4–7 недель)' : 'Узбекистан (4–7 тижнів)'}</Link></li>
               <li><Link href="/countries/india" className="hover:text-white transition-colors">{isRu ? 'Индия (Сварщики 6G, ЧПУ)' : 'Індія (Зварювальники 6G, ЧПК)'}</Link></li>
-              <li><Link href="/countries/nepal" className="hover:text-white transition-colors">{isRu ? 'Непал (Склады & Логистика)' : 'Непал (Склади & Логістика)'}</Link></li>
+              <li><Link href="/countries/nepal" className="hover:text-white transition-colors">{isRu ? 'Непал (маршрут проверяем)' : 'Непал (маршрут перевіряємо)'}</Link></li>
               <li><Link href="/countries/bangladesh" className="hover:text-white transition-colors">{isRu ? 'Бангладеш (Производство)' : 'Бангладеш (Виробництво)'}</Link></li>
-              <li><Link href="/countries/philippines" className="hover:text-white transition-colors">{isRu ? 'Филиппины (Англоязычные операторы)' : 'Філіппіни (Англомовні оператори)'}</Link></li>
+              <li><Link href="/countries/philippines" className="hover:text-white transition-colors">{isRu ? 'Филиппины (маршрут проверяем)' : 'Філіппіни (маршрут перевіряємо)'}</Link></li>
             </ul>
           </div>
 

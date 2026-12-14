@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, ShieldCheck, Clock, Award, Users, AlertCircle } from 'lucide-react';
 import { PROFESSIONS_DATA } from '@/lib/professionsData';
 import AuditSection from '@/components/AuditSection';
+import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
+import { SALARY_BASIS_NOTE_UK } from '@/lib/siteFacts';
 
 interface Props {
   params: { slug: string };
@@ -95,6 +97,7 @@ export default function ProfessionDetailPage({ params }: Props) {
     });
   }
 
+  const relatedLandings = COUNTRY_PROFESSION_PAGES.filter((page) => page.professionSlug === params.slug);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': schemas,
@@ -156,6 +159,7 @@ export default function ProfessionDetailPage({ params }: Props) {
                   <div>Країни: <strong className="text-white">{item.countries.join(', ')}</strong></div>
                   <div>Комісія: <strong className="text-emerald-400">від $500, після виходу на роботу</strong></div>
                   <div>Заміна: <strong className="text-white">порядок фіксується в договорі</strong></div>
+                  <div className="text-[11px] text-slate-400 leading-relaxed">{SALARY_BASIS_NOTE_UK}</div>
                 </div>
 
                 <a 
@@ -256,6 +260,21 @@ export default function ProfessionDetailPage({ params }: Props) {
               ))}
             </div>
           </div>
+
+          {relatedLandings.length > 0 && (
+            <section className="tactile-card rounded-3xl p-8 bg-white mb-12 space-y-4">
+              <h2 className="text-xl font-black text-slate-900">Ця професія за країнами</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {relatedLandings.map((page) => (
+                  <Link key={page.slug} href={`/napryamky/${page.slug}`} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-emerald-300 transition">
+                    <div className="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-2">{page.country}</div>
+                    <div className="font-black text-slate-900 leading-snug">{page.title}</div>
+                    <p className="text-xs text-slate-600 mt-2">{page.salary}. {page.timing}.</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Audit CTA */}
           <div id="audit">

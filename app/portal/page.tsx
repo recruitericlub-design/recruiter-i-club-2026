@@ -316,7 +316,7 @@ export default function EmployerPortalPage() {
       });
       const data = await res.json();
       if (data.success) {
-        setActionSuccessMsg(`⚠️ Запит на заміну фахівця ${candidateToReject.name} передано координатору (гарантія 48 год).`);
+        setActionSuccessMsg(`⚠️ Запит на заміну фахівця ${candidateToReject.name} передано координатору (порядок заміни за договором).`);
         setTimeout(() => setActionSuccessMsg(''), 5000);
         fetchCandidates(user.companyId);
         setRejectModalOpen(false);

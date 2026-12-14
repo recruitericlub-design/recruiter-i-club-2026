@@ -18,7 +18,7 @@ import AuditSection from '@/components/AuditSection';
 
 export const metadata: Metadata = {
   title: 'Посвідка на тимчасове проживання (ВНЖ) для робітників — Оформлення в ДМС під ключ',
-  description: 'Офіційне отримання біометричної посвідки на тимчасове проживання (ВНЖ) в Україні на підставі дозволу ДЦЗ. Супровід у ДМС, реєстрація місця проживання, отримання ІПН та зарплатний проект.',
+  description: 'Посвідка на тимчасове проживання для іноземного працівника: документи подаються не пізніше ніж за 15 робочих днів до кінця дозволеного перебування, реєстрація адреси, РНОКПП і банківський рахунок.',
   keywords: [
     'посвідка на тимчасове проживання внж україна',
     'внж для іноземних працівників 2026',
@@ -59,9 +59,9 @@ export default function VnzhPage() {
         'areaServed': 'Ukraine',
         'offers': {
           '@type': 'Offer',
-          'price': '0',
+          'price': '500',
           'priceCurrency': 'USD',
-          'description': 'Супровід входить у повний пакет рекрутингу під ключ'
+          'description': 'Комісія агенції від $500 після виходу на роботу. Посвідка, переклади і супровід окремими рядками кошторису.'
         }
       },
       {
@@ -337,6 +337,24 @@ export default function VnzhPage() {
       </section>
 
       {/* CTA Section */}
+
+      <section className="py-14 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="text-2xl sm:text-3xl font-black text-white">Чеклист після приїзду працівника</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Документи на посвідку подані не пізніше ніж за 15 робочих днів до кінця дозволеного перебування</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Житло і реєстрація адреси узгоджені до приїзду</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">РНОКПП, банківський рахунок і зарплатний процес готові</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Бригадир або перекладач на перші зміни призначений</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Дата першої зміни і відповідальний на підприємстві відомі</li>
+          </ul>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/calculator" className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-black text-slate-950">Порахувати повну вартість</Link>
+            <Link href="/countries" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100">Порівняти країни і строки</Link>
+            <Link href="/professions" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100">Обрати професію</Link>
+          </div>
+        </div>
+      </section>
       <AuditSection />
     </div>
   );

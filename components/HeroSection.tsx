@@ -236,7 +236,7 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
                     </span>
                   </div>
                   <span className="text-slate-400 text-[11px]">
-                    {isRu ? 'Узбекистан от 20 дней' : 'Узбекистан від 20 днів'}
+                    {isRu ? 'Узбекистан 4–7 недель' : 'Узбекистан 4–7 тижнів'}
                   </span>
                 </div>
 

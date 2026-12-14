@@ -89,6 +89,16 @@ export default function FloatingLeadBar() {
 
   return (
     <>
+      {!isOpen && (
+        <div className="fixed bottom-4 left-4 z-40 flex sm:hidden gap-2">
+          <button onClick={() => setIsModalOpen(true)} className="rounded-full bg-emerald-600 text-white font-black text-xs px-4 py-3 shadow-2xl border border-emerald-500 cursor-pointer">
+            {isRu ? 'Получить смету' : 'Отримати кошторис'}
+          </button>
+          <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="rounded-full bg-[#128c4a] text-white font-black text-xs px-4 py-3 shadow-2xl border border-emerald-700">
+            WhatsApp
+          </a>
+        </div>
+      )}
       <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 max-w-[390px] w-[calc(100%-2rem)]">
         {!isOpen && (
           <button

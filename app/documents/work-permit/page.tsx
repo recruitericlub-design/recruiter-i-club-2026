@@ -18,7 +18,7 @@ import AuditSection from '@/components/AuditSection';
 
 export const metadata: Metadata = {
   title: 'Оформлення дозволу на застосування праці іноземців в Україні (ДЦЗ) — Держмито, терміни під ключ',
-  description: 'Офіційне отримання дозволу на роботу іноземця в Державному центрі зайнятості (ДЦЗ). Держмито 2026 року, строки 7 робочих днів, Етапи, строки та державний збір. Документи компанії надаємо до підписання договору.',
+  description: 'Дозвіл на роботу іноземцю в Україні 2026: державний збір 9 984, 16 640 і 26 624 грн за строком, рішення до 7 робочих днів, чеклист роботодавця, штраф 20 мінімальних зарплат і повна вартість у калькуляторі.',
   keywords: [
     'дозвіл на роботу іноземця україна',
     'дозвіл на застосування праці іноземців дцз',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Оформлення дозволу на застосування праці іноземців (ДЦЗ) | Recruiter I Club',
-    description: 'Отримання дозволу на роботу для іноземних фахівців за 7 робочих днів. Повний супровід від Recruiter I Club: захист від відмов та штрафів Держпраці.',
+    description: 'Державний збір за строком дозволу, рішення до 7 робочих днів при повному пакеті, чеклист роботодавця і штраф 20 мінімальних зарплат за роботу без дозволу.',
     url: 'https://www.recruiter-i.club/documents/work-permit',
     siteName: 'Recruiter I Club',
     locale: 'uk_UA',
@@ -56,13 +56,13 @@ export default function WorkPermitPage() {
           'name': 'Recruiter I Club',
           'url': 'https://www.recruiter-i.club/'
         },
-        'description': 'Офіційний юридичний супровід оформлення дозволу на роботу іноземців через регіональні центри зайнятості України без ризику відмов.',
+        'description': 'Супровід оформлення дозволу на роботу іноземців через регіональні центри зайнятості України. Державний збір і строки перевіряються перед договором.',
         'areaServed': 'Ukraine',
         'offers': {
           '@type': 'Offer',
-          'price': '0',
+          'price': '500',
           'priceCurrency': 'USD',
-          'description': 'Супровід включений у пакет рекрутингу під ключ'
+          'description': 'Комісія агенції від $500 після виходу працівника на роботу. Державний збір окремо.'
         }
       },
       {
@@ -104,7 +104,7 @@ export default function WorkPermitPage() {
             'name': 'Який розмір офіційного держмита за видачу дозволу у 2026 році?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Розмір державного збору прив’язаний до прожиткового мінімуму для працездатних осіб на 1 січня календарного року: на строк до 6 місяців — 3 прожиткові мінімуми; від 6 місяців до 1 року — 5 прожиткових мінімумів; від 1 до 2 років — 8 прожиткових мінімумів; до 3 років — 10 прожиткових мінімумів.'
+              'text': 'У 2026 році орієнтири такі: до 6 місяців 9 984 грн, від 6 місяців до 1 року 16 640 грн, від 1 до 2 років 26 624 грн. Точну суму підтверджуємо перед договором.'
             }
           },
           {
@@ -112,7 +112,7 @@ export default function WorkPermitPage() {
             'name': 'Які штрафи загрожують за допуск іноземця без дозволу?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Згідно зі статтею 53 ЗУ «Про зайнятість населення», за кожного працівника, допущеного до роботи без дозволу, накладається штраф у двадцятикратному розмірі мінімальної заробітної плати (понад 160 000 – 320 000 грн за особу).'
+              'text': 'Згідно зі статтею 53 ЗУ «Про зайнятість населення», за кожного працівника, допущеного до роботи без дозволу, накладається штраф у двадцятикратному розмірі мінімальної заробітної плати (20 × 8 647 грн = 172 940 грн за особу за мінімальної зарплати 2026 року).'
             }
           }
         ]
@@ -165,8 +165,8 @@ export default function WorkPermitPage() {
               <div className="text-xs text-slate-400">Термін дії дозволу (з правом пролонгації)</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">0 грн</div>
-              <div className="text-xs text-slate-400">Вартість супроводу для клієнтів клубу</div>
+              <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">від $500</div>
+              <div className="text-xs text-slate-400">Комісія агенції після виходу на роботу. Державний збір окремо</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
               <div className="text-2xl sm:text-3xl font-black text-white mb-1">Договір</div>
@@ -199,7 +199,7 @@ export default function WorkPermitPage() {
                   Оптимально для сезонних агропідприємств, збору врожаю або короткострокових монтажних робіт.
                 </p>
                 <div className="text-3xl font-extrabold text-emerald-400 mb-1">
-                  3 прожиткові мінімуми
+                  9 984 грн
                 </div>
                 <div className="text-xs text-slate-500 mb-6">Офіційна ставка до спецфонду Держбюджету</div>
               </div>
@@ -228,7 +228,7 @@ export default function WorkPermitPage() {
                   Базовий вибір для виробничих цехів, заводів, логістичних комплексів та будівельних генпідрядників.
                 </p>
                 <div className="text-3xl font-extrabold text-emerald-400 mb-1">
-                  5 прожиткових мінімумів
+                  16 640 грн
                 </div>
                 <div className="text-xs text-slate-500 mb-6">Строк дозволу та посвідки на проживання</div>
               </div>
@@ -251,14 +251,14 @@ export default function WorkPermitPage() {
             <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 flex flex-col justify-between hover:border-slate-700 transition-all">
               <div>
                 <div className="inline-block px-3 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold mb-4">
-                  Від 1 до 2–3 років
+                  Від 1 до 2 років
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">Довгостроковий контракт</h3>
                 <p className="text-slate-400 text-xs mb-6">
                   Для ключових інженерів, висококваліфікованих операторів верстатів ЧПК та керівників бригад.
                 </p>
                 <div className="text-3xl font-extrabold text-emerald-400 mb-1">
-                  8–10 прожиткових мінімумів
+                  26 624 грн
                 </div>
                 <div className="text-xs text-slate-500 mb-6">Максимальна стабільність бізнес-процесів</div>
               </div>
@@ -290,7 +290,7 @@ export default function WorkPermitPage() {
                 Що потрібно для подачі заяви в Центр зайнятості
               </h2>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                Юристи <strong className="text-emerald-400 font-semibold">Recruiter I Club</strong> беруть 90% паперової рутини на себе. Від роботодавця вимагається мінімальний пакет установчих даних:
+                Юристи <strong className="text-emerald-400 font-semibold">Recruiter I Club</strong> допомагають зібрати пакет і перевірити документи. Від роботодавця потрібні установчі дані і погоджені умови вакансії:
               </p>
 
               <div className="space-y-3">
@@ -379,7 +379,7 @@ export default function WorkPermitPage() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white mb-2">
-                  Ризики роботи без дозволу: Штрафи Держпраці до 320 000 грн
+                  Ризики роботи без дозволу: штраф 20 мінімальних зарплат, 172 940 грн за особу
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed mb-4">
                   Згідно зі ст. 53 Закону України «Про зайнятість населення», фактичний допуск іноземця до роботи без оформленого дозволу тягне за собою штраф у розмірі <strong className="text-red-400 font-semibold">20 мінімальних заробітних плат за кожного працівника</strong>. Крім того, нелегальне працевлаштування є підставою для негайної депортації працівника із забороною в'їзду в Україну на строк до 5 років.
@@ -445,6 +445,24 @@ export default function WorkPermitPage() {
       </section>
 
       {/* CTA Section */}
+
+      <section className="py-14 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="text-2xl sm:text-3xl font-black text-white">Чеклист роботодавця перед подачею</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Професія, кількість, місто підприємства і графік зміни</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Зарплата gross і net, години, переробки, житло і харчування</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Строк дозволу і державний збір окремим рядком кошторису</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Хто платить візу, посвідку, переклади, медицину, страхування і дорогу</li>
+                <li className="rounded-xl bg-slate-900 border border-slate-800 p-4 text-sm text-slate-300">Гарантійний період, заміна і повторні витрати в договорі</li>
+          </ul>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/calculator" className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-black text-slate-950">Порахувати повну вартість</Link>
+            <Link href="/countries" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100">Порівняти країни і строки</Link>
+            <Link href="/professions" className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100">Обрати професію</Link>
+          </div>
+        </div>
+      </section>
       <AuditSection />
     </div>
   );

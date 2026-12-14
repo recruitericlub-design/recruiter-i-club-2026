@@ -1,6 +1,6 @@
 // Shared public facts for conversion surfaces. Keep repeated claims here so
-// pages do not drift apart. Figures already published on the site; anything
-// not confirmed here must be worded as confirmed in the contract or estimate.
+// pages do not drift apart. Anything not confirmed here must be worded as
+// confirmed during consultation, in the estimate or in the contract.
 export const CONTACTS = {
   phoneDisplay: '+380 (73) 947-53-24',
   phoneHref: 'tel:+380739475324',
@@ -10,38 +10,101 @@ export const CONTACTS = {
 };
 
 export const AGENCY_COMMISSION_FROM_USD = 500;
+export const SITE_UPDATED_ISO = '2026-12-14';
 
-// Work-permit state fee already published in site articles, by permit term.
-// The exact amount depends on the subsistence minimum on the filing date and
-// is confirmed in the individual estimate before signing.
+// Work-permit state fee by permit term. The exact amount depends on the
+// subsistence minimum on the filing date and is confirmed before signing.
 export const WORK_PERMIT_FEES = [
   { id: 'up-to-6-months', label: 'Дозвіл до 6 місяців', feeUah: 9984 },
   { id: '6-to-12-months', label: 'Дозвіл від 6 місяців до 1 року', feeUah: 16640 },
   { id: '1-to-2-years', label: 'Дозвіл від 1 до 2 років', feeUah: 26624 },
 ] as const;
 
+export type CountryRouteStatus = 'active' | 'check';
+
 export interface CountryFact {
   slug: string;
   name: string;
   flag: string;
+  status: CountryRouteStatus;
+  statusLabel: string;
   timing: string;
   salaryRange: string;
+  salaryNote: string;
+  routeNote: string;
 }
 
-// Timings and salary ranges as published on /countries.
+// Active routes use contract-to-first-shift planning ranges. Nepal and
+// Philippines stay indexable for search demand, but they are not sold as
+// routine active corridors. Their legal route is checked under a request.
 export const COUNTRY_FACTS: CountryFact[] = [
-  { slug: 'uzbekistan', name: 'Узбекистан', flag: '🇺🇿', timing: '20–25 днів', salaryRange: '$600–$850' },
-  { slug: 'india', name: 'Індія', flag: '🇮🇳', timing: '35–45 днів', salaryRange: '$650–$900' },
-  { slug: 'bangladesh', name: 'Бангладеш', flag: '🇧🇩', timing: '35–45 днів', salaryRange: '$500–$700' },
-  { slug: 'nepal', name: 'Непал', flag: '🇳🇵', timing: '40–50 днів', salaryRange: '$550–$750' },
-  { slug: 'philippines', name: 'Філіппіни', flag: '🇵🇭', timing: '50–70 днів', salaryRange: '$800–$1,100' },
+  {
+    slug: 'uzbekistan',
+    name: 'Узбекистан',
+    flag: '🇺🇿',
+    status: 'active',
+    statusLabel: 'Активний маршрут',
+    timing: '4–7 тижнів',
+    salaryRange: 'від $900',
+    salaryNote: 'Очікуваний дохід працівника. Gross, net, графік і житло підтверджуємо в кошторисі.',
+    routeNote: 'Безвізовий в’їзд не дає права працювати. Потрібні дозвіл на роботу і посвідка на тимчасове проживання.',
+  },
+  {
+    slug: 'india',
+    name: 'Індія',
+    flag: '🇮🇳',
+    status: 'active',
+    statusLabel: 'Активний маршрут',
+    timing: '8–12 тижнів',
+    salaryRange: 'від $550–$600',
+    salaryNote: 'Практичний поріг очікуваного доходу. Точну суму, графік, переробки і житло підтверджуємо під вакансію.',
+    routeNote: 'Після дозволу на роботу кандидат подається на робочу візу D-04. Консульський строк не контролює агенція.',
+  },
+  {
+    slug: 'bangladesh',
+    name: 'Бангладеш',
+    flag: '🇧🇩',
+    status: 'active',
+    statusLabel: 'Активний маршрут',
+    timing: '8–14 тижнів',
+    salaryRange: 'підтверджуємо під вакансію',
+    salaryNote: 'Очікуваний дохід залежить від професії, графіка, житла і маршруту. Точну цифру даємо в кошторисі.',
+    routeNote: 'Візовий маршрут із транзитом. Плануйте групу заздалегідь, а не під дату, яка вже горить.',
+  },
+  {
+    slug: 'nepal',
+    name: 'Непал',
+    flag: '🇳🇵',
+    status: 'check',
+    statusLabel: 'Маршрут перевіряємо під запит',
+    timing: 'підтверджуємо після перевірки маршруту',
+    salaryRange: 'підтверджуємо після перевірки маршруту',
+    salaryNote: 'Не обіцяємо зарплату і строк до перевірки легального виїзду саме на роботу в Україну.',
+    routeNote: 'Залиште заявку. Перевіримо поточний маршрут і запропонуємо найближчу доступну країну, строк і кошторис.',
+  },
+  {
+    slug: 'philippines',
+    name: 'Філіппіни',
+    flag: '🇵🇭',
+    status: 'check',
+    statusLabel: 'Маршрут перевіряємо під запит',
+    timing: 'підтверджуємо після перевірки маршруту',
+    salaryRange: 'підтверджуємо після перевірки маршруту',
+    salaryNote: 'Не обіцяємо зарплату і строк до юридичної перевірки легального виїзду саме на роботу в Україну.',
+    routeNote: 'Залиште заявку. Перевіримо поточний маршрут і запропонуємо найближчу доступну країну, строк і кошторис.',
+  },
 ];
 
+export const ACTIVE_COUNTRY_FACTS = COUNTRY_FACTS.filter((country) => country.status === 'active');
+
 export const TIMELINE_NOTE_UK =
-  'Строк залежить від країни, професії та документів: орієнтовно від 20 днів для Узбекистану до 50–70 днів для Філіппін. Точний графік фіксуємо в кошторисі.';
+  'Планові строки від договору до першої зміни: Узбекистан 4–7 тижнів, Індія 8–12 тижнів, Бангладеш 8–14 тижнів. Непал і Філіппіни перевіряємо під конкретний запит і пропонуємо доступну альтернативу.';
 
 export const GUARANTEE_NOTE_UK =
   'Гарантійний період і порядок заміни працівника фіксуються в договорі до підписання. Строк приїзду заміни залежить від країни та документів, тому ми не обіцяємо прибуття за фіксовані години.';
 
 export const MINIMUM_NOTE_UK =
   'Мінімальна кількість залежить від професії та країни і підтверджується під час аудиту запиту.';
+
+export const SALARY_BASIS_NOTE_UK =
+  'Суми на сайті показують очікуваний дохід працівника, а не повну вартість для роботодавця. У кошторисі окремо фіксуємо gross, net, години, переробки, житло, харчування, транспорт і податки.';

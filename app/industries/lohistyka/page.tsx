@@ -154,7 +154,7 @@ export default function LogisticsIndustryPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">
-            Швидке закриття змін на складах класу А, В та розподільчих центрах ритейлу. Комплектувальники WMS, водії висотних річтраків, пакувальники та вантажники. Зниження плинності кадрів з типових 40% до менше ніж 5% завдяки довгостроковим річним контрактам.
+            Швидке закриття змін на складах класу А, В та розподільчих центрах ритейлу. Комплектувальники WMS, водії висотних річтраків, пакувальники та вантажники. Довгострокові контракти і підготовлена адаптація допомагають знизити плинність, але точний результат залежить від зарплати, житла і умов на підприємстві.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl pt-4 border-t border-slate-800/80">
@@ -199,7 +199,7 @@ export default function LogisticsIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Збір замовлень за маршрутними листами або за допомогою ТСД. Висока швидкість крокування по рядах, уважність до артикулів та штрихкодів.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Непал</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Індія</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -221,7 +221,7 @@ export default function LogisticsIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Маркування товарів українськими етикетками, копакінг, формування промо-наборів, пакування у термозбіжну плівку та коробки.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Бангладеш, Непал</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Бангладеш, Індія</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -232,7 +232,7 @@ export default function LogisticsIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Розвантаження та завантаження 20-тонних автофургонів і морських контейнерів. Робота з гідравлічними роклами та електровізками.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Непал</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Узбекистан, Індія</div>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
@@ -254,7 +254,7 @@ export default function LogisticsIndustryPage() {
               <p className="text-xs text-slate-400 leading-relaxed mb-4">
                 Підтримання чистоти стелажних зон, робота на підлогомиючих машинах, утилізація пакувального картону та плівки за стандартами ISO.
               </p>
-              <div className="text-[11px] font-semibold text-emerald-400">Країни: Непал, Бангладеш</div>
+              <div className="text-[11px] font-semibold text-emerald-400">Країни: Індія, Бангладеш</div>
             </div>
           </div>
         </div>
@@ -354,7 +354,7 @@ export default function LogisticsIndustryPage() {
                 <span className="text-emerald-400 transition group-open:rotate-180">▾</span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                При виборі кандидатів з Узбекистану перший вихід на зміну можливий уже через 20–25 днів від моменту погодження заявки. Кандидати з Індії та Непалу прибувають за 40–50 днів.
+                Планові строки від договору до першої зміни: Узбекистан 4–7 тижнів, Індія 8–12 тижнів, Бангладеш 8–14 тижнів. Непал і Філіппіни перевіряємо під запит.
               </p>
             </details>
           </div>
