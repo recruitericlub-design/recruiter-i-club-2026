@@ -168,7 +168,7 @@ export default function VnzhPage() {
               <div className="text-xs text-slate-400">Регламент на реєстрацію адреси у ЦНАП</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1">100%</div>
+              <div className="text-2xl sm:text-3xl font-black text-white mb-1">Договір</div>
               <div className="text-xs text-slate-400">Юридичний комплаєнс перед ДМС та ДПС</div>
             </div>
           </div>
@@ -283,7 +283,7 @@ export default function VnzhPage() {
                 Відповідно до <strong className="text-emerald-400">ст. 23 Закону України «Про мобілізаційну підготовку та мобілізацію»</strong>, особи з іноземним громадянством не підлягають військовому призову, не стають на облік у ТЦК та СП і не мають мобілізаційних ризиків.
               </p>
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 leading-relaxed">
-                ✓ 100% збереження робочої сили протягом усього періоду дії трудового договору без несподіваного вилучення персоналу з виробничої зміни.
+                Іноземні громадяни не є військовозобов’язаними за ст. 23 закону, що знімає саме цей ризик для змін.
               </div>
             </div>
           </div>

@@ -73,7 +73,7 @@ export default function ProfessionDetailPage({ params }: Props) {
             '@type': 'Offer',
             'itemOffered': {
               '@type': 'Service',
-              'name': `Офіційний підбір: ${item.title}`,
+              'name': `Підбір: ${item.title}`,
               'description': item.tradeTestSpec,
             },
           },
@@ -142,7 +142,7 @@ export default function ProfessionDetailPage({ params }: Props) {
                   </span>
                   <span className="inline-flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-xl font-bold text-emerald-800 border border-emerald-200">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>100% захист від мобілізації (ст. 23 ЗУ)</span>
+                    <span>іноземні громадяни не є військовозобов’язаними за ст. 23 закону</span>
                   </span>
                 </div>
               </div>
@@ -154,15 +154,15 @@ export default function ProfessionDetailPage({ params }: Props) {
                 
                 <div className="text-xs text-slate-300 space-y-2 mb-6 border-t border-slate-800 pt-3">
                   <div>Країни: <strong className="text-white">{item.countries.join(', ')}</strong></div>
-                  <div>Комісія: <strong className="text-emerald-400">Строго після виходу</strong></div>
-                  <div>Заміна: <strong className="text-white">Безкоштовно (договір)</strong></div>
+                  <div>Комісія: <strong className="text-emerald-400">від $500, після виходу на роботу</strong></div>
+                  <div>Заміна: <strong className="text-white">порядок фіксується в договорі</strong></div>
                 </div>
 
                 <a 
-                  href="#audit" 
+                  href="/calculator" 
                   className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center transition"
                 >
-                  Замовити підбір бригади
+                  Розрахувати попередню вартість
                 </a>
               </div>
             </div>

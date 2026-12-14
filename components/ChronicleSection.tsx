@@ -20,7 +20,7 @@ export default function ChronicleSection({ locale = 'uk' }: { locale?: 'uk' | 'r
         },
         {
           day: 'ДЕНЬ 9 · КИЕВ',
-          title: '100% белое оформление',
+          title: 'Официальное оформление',
           desc: 'Владлен Пономаренко получает приказ ДЦЗ на разрешение на труд и организует вклейку виз D-04 в Консульстве.',
           img: '/images/chronicle/step3_lawyer.jpg'
         },
@@ -53,7 +53,7 @@ export default function ChronicleSection({ locale = 'uk' }: { locale?: 'uk' | 'r
         },
         {
           day: 'ДЕНЬ 9 · КИЇВ',
-          title: '100% біле оформлення',
+          title: 'Офіційне оформлення',
           desc: 'Владлен Пономаренко отримує наказ ДЦЗ на дозвіл праці та організовує вклейку віз D-04 у Консульстві.',
           img: '/images/chronicle/step3_lawyer.jpg'
         },

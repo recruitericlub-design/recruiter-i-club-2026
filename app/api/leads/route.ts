@@ -20,11 +20,18 @@ export async function POST(request: NextRequest) {
       name: data.name || 'Не вказано',
       phone: data.phone || 'Не вказано',
       company: data.company || 'Не вказано',
-      messenger: data.messenger || 'telegram',
+      messenger: data.preferredContact || data.messenger || '',
       handle: data.handle || '',
-      industry: data.industry || 'Не вказано',
-      workersNeeded: data.workersNeeded || '5-10',
-      country: data.country || 'Узбекистан / Індія',
+      industry: data.profession || data.specialization || data.industry || 'Не вказано',
+      workersNeeded: data.workersNeeded || data.headcount || '',
+      country: data.country || '',
+      city: data.city || '',
+      desiredStart: data.desiredStart || '',
+      email: data.email || '',
+      candidateName: data.candidateName || '',
+      calculatorSummary: data.calculatorSummary || '',
+      consent: data.consent === true,
+      page: data.page || '',
       currentExpenses: data.currentExpenses || '',
       source: data.source || 'ai_workforce_audit',
       ip: request.headers.get('x-forwarded-for') || '127.0.0.1',
@@ -32,7 +39,7 @@ export async function POST(request: NextRequest) {
       status: 'NEW_UNPROCESSED'
     };
 
-    const parsedHeadcount = parseInt(String(data.headcount || data.workersNeeded || '').replace(/\D/g, '')) || 5;
+    const parsedHeadcount = parseInt(String(data.headcount || data.workersNeeded || '').replace(/\D/g, '')) || 0;
     const cleanPhone = String(leadRecord.phone).replace(/[^\d+]/g, '');
 
     // 1. Persistent Storage in Neon PostgreSQL CRM
@@ -72,7 +79,7 @@ export async function POST(request: NextRequest) {
             leadRecord.name,
             cleanPhone,
             companyId,
-            `Джерело ліда: ${leadRecord.source} | Галузь: ${leadRecord.industry}`
+            `Джерело ліда: ${leadRecord.source} | Професія: ${leadRecord.industry} | Місто: ${leadRecord.city || 'не вказано'} | Зручний зв'язок: ${leadRecord.messenger || 'не вказано'}`
           ]
         );
         contactId = newContact.rows[0]?.id;
@@ -106,6 +113,14 @@ export async function POST(request: NextRequest) {
               workersNeeded: leadRecord.workersNeeded,
               industry: leadRecord.industry,
               country: leadRecord.country,
+              city: leadRecord.city,
+              desiredStart: leadRecord.desiredStart,
+              preferredContact: leadRecord.messenger,
+              email: leadRecord.email,
+              candidateName: leadRecord.candidateName,
+              calculatorSummary: leadRecord.calculatorSummary,
+              consent: leadRecord.consent,
+              page: leadRecord.page,
               ip: leadRecord.ip
             })
           ]
@@ -130,7 +145,17 @@ export async function POST(request: NextRequest) {
           email: data.email || '',
           company: leadRecord.company,
           headcount: parsedHeadcount,
-          message: data.message || `Спеціалізація: ${data.specialization || leadRecord.industry}. Потрібно: ${leadRecord.workersNeeded} робітників. Джерело: ${leadRecord.source}`,
+          message: data.message || [
+            `Професія: ${leadRecord.industry}`,
+            leadRecord.workersNeeded ? `Кількість: ${leadRecord.workersNeeded}` : '',
+            leadRecord.country ? `Країна: ${leadRecord.country}` : '',
+            leadRecord.city ? `Місто: ${leadRecord.city}` : '',
+            leadRecord.desiredStart ? `Бажана дата виходу: ${leadRecord.desiredStart}` : '',
+            leadRecord.messenger ? `Зручний зв'язок: ${leadRecord.messenger}` : '',
+            leadRecord.candidateName ? `Кандидат: ${leadRecord.candidateName}` : '',
+            leadRecord.calculatorSummary || '',
+            `Джерело: ${leadRecord.source}`,
+          ].filter(Boolean).join('. '),
           utm_source: data.utm_source || 'Next.js API Gateway',
           utm_campaign: data.utm_campaign || 'B2B Recruitment 2026',
           utm_medium: data.utm_medium || 'website_lead'
@@ -146,7 +171,7 @@ export async function POST(request: NextRequest) {
       message: 'Заявку успішно збережено в системі Recruiter I Club',
       founderAssigned: 'Роман Яновський & Станіслав Лухменко',
       telegramLink: `https://t.me/RecruiterIClub?text=${encodeURIComponent(`Доброго дня! Я щойно зробив запит для компанії ${leadRecord.company || ''} (${leadRecord.workersNeeded} працівників). Номер заявки: ${leadRecord.id}`)}`,
-      whatsappLink: `https://wa.me/380678004040?text=${encodeURIComponent(`Доброго дня! Я щодо розрахунку найму працівників для ${leadRecord.company || ''}. Заявка ${leadRecord.id}`)}`
+      whatsappLink: `https://wa.me/380739475324?text=${encodeURIComponent(`Доброго дня! Я щодо розрахунку найму працівників для ${leadRecord.company || ''}. Заявка ${leadRecord.id}`)}`
     });
 
   } catch (err: unknown) {

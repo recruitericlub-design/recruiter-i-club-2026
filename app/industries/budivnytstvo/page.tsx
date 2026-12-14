@@ -19,7 +19,7 @@ import AuditSection from '@/components/AuditSection';
 
 export const metadata: Metadata = {
   title: 'Будівельники з Азії в Україну — Бригади монолітників, мулярів та арматурників',
-  description: 'Офіційний підбір та завіз будівельників з Азії в Україну: арматурники, бетонщики, муляри, монтажники, зварювальники під ключ. Здача об’єктів у строк без зриву графіків, 100% захист від мобілізації (ст. 23 ЗУ).',
+  description: 'Офіційний підбір та завіз будівельників з Азії в Україну: арматурники, бетонщики, муляри, монтажники, зварювальники під ключ. Здача об’єктів у строк без зриву графіків, іноземні громадяни не є військовозобов’язаними за ст. 23 закону.',
   keywords: [
     'будівельники з азії україна',
     'будівельники з узбекистану',
@@ -154,7 +154,7 @@ export default function ConstructionIndustryPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">
-            Готові будівельні ланки та бригади від 15 до 100+ осіб під ключ. Кваліфіковані в’язальники арматури, монолітники, монтажники опалубки (Doka / Peri), муляри та зварювальники. 100% захист вашого будівельного майданчика від зупинки робіт.
+            Будівельні ланки та бригади під вашу задачу, мінімальна кількість залежить від професії та країни. Кваліфіковані в’язальники арматури, монолітники, монтажники опалубки (Doka / Peri), муляри та зварювальники. Іноземні громадяни не є військовозобов’язаними за ст. 23 закону.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl pt-4 border-t border-slate-800/80">
@@ -308,7 +308,7 @@ export default function ConstructionIndustryPage() {
               </p>
               <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
                 <span className="text-xs text-slate-400">Юридична відповідальність:</span>
-                <span className="text-sm font-bold text-emerald-400">100% комплаєнс</span>
+                <span className="text-sm font-bold text-emerald-400">Документи за процедурою</span>
               </div>
             </div>
           </div>

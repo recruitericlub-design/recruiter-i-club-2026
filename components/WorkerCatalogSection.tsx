@@ -29,7 +29,7 @@ export interface WorkerCandidate {
   name: string;
   age: number;
   country: string;
-  countryCode: 'uz' | 'in' | 'np' | 'bd';
+  countryCode: 'uz' | 'in' | 'np' | 'bd' | 'ph';
   flag: string;
   category: 'welding' | 'cnc' | 'logistics' | 'agro_construction';
   specialty: string;
@@ -107,7 +107,7 @@ const CANDIDATES: WorkerCandidate[] = [
     testVideoUrl: '/videos/arrival_in_ukraine.mp4',
     salaryExpectation: '$550 – $700 / міс',
     arrivalDays: '40–50 днів',
-    skills: ['Сканування штрих-кодів', 'Сортування 120 од/год', 'Дисципліна 100%', 'Фізична витривалість'],
+    skills: ['Сканування штрих-кодів', 'Сортування за WMS', 'Робота зі сканером', 'Фізична витривалість'],
     status: 'available',
     passportVerified: true,
     medicalClearance: true,
@@ -300,8 +300,10 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
     });
   }, [activeCategory, selectedCountry, searchQuery]);
 
+  const [bookingWorker, setBookingWorker] = useState<WorkerCandidate | null>(null);
   const handleBook = (worker: WorkerCandidate) => {
     setDossierWorker(null);
+    setBookingWorker(worker);
     setIsBookingOpen(true);
   };
 
@@ -314,23 +316,15 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
               <ShieldCheck className="w-4 h-4 text-blue-600" />
-              {isRu ? 'Каталог проверенных работников (Trade Test Verified)' : 'Каталог перевірених працівників (Trade Test Verified)'}
+              {isRu ? 'Примеры профилей кандидатов' : 'Приклади профілів кандидатів'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              {isRu ? 'Готовые кандидаты с подтвержденной квалификацией' : 'Готові кандидати з підтвердженою кваліфікацією'}
+              {isRu ? 'Кандидаты с проверкой практических навыков' : 'Кандидати з перевіркою практичних навичок'}
             </h2>
             <p className="mt-3 text-base text-slate-600">
-              {isRu 
-                ? 'Каждый работник прошел практический экзамен (Trade Test) на камеру, медицинскую комиссию и проверку безопасности. '
-                : 'Кожен працівник пройшов практичний іспит (Trade Test) на камеру, медичну комісію та перевірку безпеки. '
-              }
-              <span className="font-semibold text-slate-900">
-                {isRu ? 'Бронирование квоты' : 'Бронювання квоти'}
-              </span>
               {isRu
-                ? ', полное сопровождение и бесплатная замена за 48 часов по договору.'
-                : ', повний супровід та безкоштовна заміна за 48 годин за договором.'
-              }
+                ? 'Это примеры профилей. Наличие конкретного кандидата, сроки и условия подтверждаем под ваш запрос. Полное досье и видео практического теста передаем работодателю после уточнения задачи.'
+                : 'Це приклади профілів. Наявність конкретного кандидата, строки та умови підтверджуємо під ваш запит. Повне досьє та відео практичного тесту передаємо роботодавцю після уточнення задачі.'}
             </p>
           </div>
 
@@ -376,11 +370,12 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 onChange={(e) => setSelectedCountry(e.target.value)}
                 className="flex-1 bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer py-1.5 pr-2"
               >
-                <option value="all">{isRu ? `Все страны (${CANDIDATES.length})` : `Всі країни (${CANDIDATES.length})`}</option>
+                <option value="all">{isRu ? `Все страны · ${CANDIDATES.length} профилей` : `Всі країни · ${CANDIDATES.length} профілів`}</option>
                 <option value="uz">🇺🇿 Узбекистан</option>
                 <option value="in">{isRu ? "🇮🇳 Индия" : "🇮🇳 Індія"}</option>
                 <option value="np">🇳🇵 Непал</option>
                 <option value="bd">🇧🇩 Бангладеш</option>
+                <option value="ph">{isRu ? "🇵🇭 Филиппины (нет текущих профилей)" : "🇵🇭 Філіппіни (немає поточних профілів)"}</option>
               </select>
             </div>
           </div>
@@ -444,13 +439,28 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
         {/* Results Counter */}
         <div className="flex items-center justify-between text-xs text-slate-500 mb-6">
           <span>{isRu ? "Найдено анкет:" : "Знайдено анкет:"} <strong className="text-slate-900">{filteredCandidates.length}</strong></span>
-          <span className="text-emerald-700 font-bold flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            {isRu ? "Квота сентября открыта" : "Квота вересня відкрита"}
+          <span className="text-slate-500">
+            {isRu ? "Наличие кандидатов подтверждаем под запрос" : "Наявність кандидатів підтверджуємо під запит"}
           </span>
         </div>
 
-        {/* Product Cards Grid ("Люди — це товар") */}
+        {filteredCandidates.length === 0 && (
+          <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3 mb-8">
+            <p className="font-bold text-slate-900">
+              {isRu ? 'Сейчас нет публичных профилей по этому фильтру' : 'Зараз немає публічних профілів за цим фільтром'}
+            </p>
+            <p className="text-sm text-slate-600 max-w-xl mx-auto">
+              {isRu
+                ? 'Это не значит, что подбор невозможен. Оставьте запрос, и мы проверим наличие кандидатов по профессии и стране.'
+                : 'Це не означає, що підбір неможливий. Залиште запит, і ми перевіримо наявність кандидатів за професією та країною.'}
+            </p>
+            <button onClick={() => setIsBookingOpen(true)} className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+              {isRu ? 'Оставить запрос' : 'Залишити запит'}
+            </button>
+          </div>
+        )}
+
+        {/* Candidate profile cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredCandidates.map((worker) => (
             <div 
@@ -476,7 +486,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 </div>
 
                 <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                  Вільний до броні
+                  {isRu ? 'Профиль-пример' : 'Профіль-приклад'}
                 </div>
 
                 {/* Name & Specialty Over Photo */}
@@ -484,7 +494,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                   <h3 className="font-bold text-base text-white drop-shadow-sm leading-snug">
                     {worker.name}
                   </h3>
-                  <p className="text-xs text-amber-300 font-medium line-clamp-1">
+                  <p className="text-xs text-white font-semibold line-clamp-1 drop-shadow">
                     {worker.specialty}
                   </p>
                 </div>
@@ -497,9 +507,9 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs py-1 px-2.5 rounded-lg bg-slate-50 border border-slate-100">
                     <span className="text-slate-500 font-medium">Trade Test:</span>
-                    <span className="font-bold text-emerald-700 flex items-center gap-1">
-                      <Award className="w-3.5 h-3.5 text-emerald-600" />
-                      {worker.tradeTestScore}
+                    <span className="font-bold text-emerald-800 flex items-center gap-1 text-right">
+                      <Award className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      {isRu ? 'Практический тест пройден' : 'Практичний тест пройдено'}
                     </span>
                   </div>
 
@@ -558,7 +568,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                     }}
                     className="w-full py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs shadow transition-all duration-200 flex items-center justify-center gap-1 group-hover:bg-emerald-600"
                   >
-                    <span>{isRu ? "Забронировать" : "Забронювати"}</span>
+                    <span>{isRu ? "Запросить кандидата" : "Запросити кандидата"}</span>
                     <ArrowRight className="w-3 h-3" />
                   </button>
                 </div>
@@ -572,12 +582,12 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2">
             <h3 className="text-xl sm:text-2xl font-black">
-              {isRu ? "Нужна партия от 10 до 100 рабочих под ключ?" : "Потрібна партія від 10 до 100 робітників під ключ?"}
+              {isRu ? "Нужна команда работников под вашу задачу?" : "Потрібна команда працівників під вашу задачу?"}
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
               {isRu
-                ? "Организуем выездной или видео-отбор на аккредитованных полигонах в Ташкенте, Дели и Катманду. Вы получаете индивидуальные видеоотчеты и договоры на прямое трудоустройство в штат вашего предприятия."
-                : "Організовуємо виїзний або відео-відбір на акредитованих полігонах в Ташкенті, Делі та Катманду. Ви отримуєте індивідуальні відеозвіти та договори на пряме працевлаштування в штат вашого підприємства."
+                ? "Подберем кандидатов по профессии и стране, покажем материалы отбора и подготовим расчет с составом расходов и сроками. Минимальное количество зависит от профессии и страны."
+                : "Підберемо кандидатів за професією та країною, покажемо матеріали відбору і підготуємо розрахунок зі складом витрат та строками. Мінімальна кількість залежить від професії та країни."
               }
             </p>
           </div>
@@ -585,7 +595,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
             onClick={() => setIsBookingOpen(true)}
             className="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm whitespace-nowrap shadow-lg transition-transform active:scale-95"
           >
-            {isRu ? "Заказать массовый подбор" : "Замовити масовий підбір"}
+            {isRu ? "Заказать подбор команды" : "Замовити підбір команди"}
           </button>
         </div>
 
@@ -629,15 +639,15 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div>
                     <span className="font-bold text-slate-900 block text-[11px]">Закордонний паспорт</span>
-                    <span className="text-[10px] text-slate-500">Верифіковано консульством</span>
+                    <span className="text-[10px] text-slate-500">Статус підтверджуємо під запит</span>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div>
-                    <span className="font-bold text-slate-900 block text-[11px]">Медогляд (0 обмежень)</span>
-                    <span className="text-[10px] text-slate-500">Флюорографія, аналізи</span>
+                    <span className="font-bold text-slate-900 block text-[11px]">Медичні документи</span>
+                    <span className="text-[10px] text-slate-500">Перелік залежить від країни</span>
                   </div>
                 </div>
 
@@ -645,7 +655,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div>
                     <span className="font-bold text-slate-900 block text-[11px]">Безпекова перевірка</span>
-                    <span className="text-[10px] text-slate-500">Довідка про несудимість</span>
+                    <span className="text-[10px] text-slate-500">Документи підтверджуємо під запит</span>
                   </div>
                 </div>
               </div>
@@ -665,7 +675,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-slate-900 flex items-center gap-1.5">
                     <Award className="w-4 h-4 text-emerald-600" />
-                    Результати Trade Test: <span className="text-emerald-700">{dossierWorker.tradeTestScore}</span>
+                    Практичний тест: <span className="text-emerald-700">пройдено</span>
                   </h4>
                   {dossierWorker.testVideoUrl && (
                     <button
@@ -681,19 +691,19 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200">
                   <div className="p-2 rounded bg-white border border-slate-100">
                     <span className="text-[10px] text-slate-400 block">Точність операцій</span>
-                    <span className="font-bold text-slate-900">9.8 / 10</span>
+                    <span className="font-bold text-slate-900">перевіряється у відео</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-100">
                     <span className="text-[10px] text-slate-400 block">Швидкість роботи</span>
-                    <span className="font-bold text-slate-900">9.6 / 10</span>
+                    <span className="font-bold text-slate-900">перевіряється у відео</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-100">
                     <span className="text-[10px] text-slate-400 block">Техніка безпеки</span>
-                    <span className="font-bold text-slate-900">10 / 10</span>
+                    <span className="font-bold text-slate-900">перевіряється у відео</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-100">
                     <span className="text-[10px] text-slate-400 block">Контроль геометрії</span>
-                    <span className="font-bold text-slate-900">9.7 / 10</span>
+                    <span className="font-bold text-slate-900">перевіряється у відео</span>
                   </div>
                 </div>
               </div>
@@ -730,7 +740,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 onClick={() => handleBook(dossierWorker)}
                 className="py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-2 transition-all active:scale-95"
               >
-                <span>{isRu ? "Забронировать работника" : "Забронювати працівника"}</span>
+                <span>{isRu ? "Запросить этого кандидата" : "Запросити цього кандидата"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -753,10 +763,11 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
               </button>
             </div>
             <div className="aspect-video bg-black flex items-center justify-center">
-              <video 
-                src={videoModalUrl} 
-                controls 
-                autoPlay 
+              <video
+                src={videoModalUrl}
+                controls
+                preload="none"
+                poster={dossierWorker?.photoUrl}
                 className="w-full h-full object-contain"
               />
             </div>
@@ -776,11 +787,16 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
       />
 
       {/* Booking Modal */}
-      <QuotaBookingModal 
-        isOpen={isBookingOpen} 
+      <QuotaBookingModal
+        isOpen={isBookingOpen}
         onClose={() => {
           setIsBookingOpen(false);
-        }} 
+          setBookingWorker(null);
+        }}
+        profession={bookingWorker?.specialty}
+        candidateName={bookingWorker?.name}
+        country={bookingWorker?.country}
+        source="candidate_catalog"
       />
     </section>
   );

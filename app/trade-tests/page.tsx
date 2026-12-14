@@ -16,16 +16,20 @@ export default function TradeTestsPage() {
   const videoItems = [
     {
       id: 'transfer-moldova',
+      poster: '/work-samples/photo_2026-08-24_15-37-22.jpg',
+      criteria: 'Перевірка документів і супровід групи',
       type: 'transfer',
       title: 'Супровід та спецтрансфер групи робітників: Кишинів ➔ Україна',
-      badge: 'Офіційний рейс',
+      badge: 'Супровід групи',
       location: 'Аеропорт Кишинів ➔ Кордон України',
       src: '/videos/transfer_moldova_ukraine.mp4',
       duration: '00:25 хв',
-      desc: 'Зустріч закордонних фахівців куратором Recruiter I Club, перевірка пакетів D-03 віз та безпечний автобусний трансфер через державний кордон.'
+      desc: 'Зустріч закордонних фахівців куратором Recruiter I Club, перевірка пакетів D-04 віз та безпечний автобусний трансфер через державний кордон.'
     },
     {
       id: 'arrival-ukraine',
+      poster: '/workers/builder_ilkhom_34.jpg',
+      criteria: 'Поселення та підготовка до першої зміни',
       type: 'transfer',
       title: 'Прибуття робітників на виробничий об\'єкт замовника в Україні',
       badge: 'Вже в Україні',
@@ -36,9 +40,11 @@ export default function TradeTestsPage() {
     },
     {
       id: 'transfer-logistics',
+      poster: '/workers/forklift_driver.jpg',
+      criteria: 'Координація маршруту та поселення',
       type: 'transfer',
       title: 'Логістичний контроль маршруту та координація поселення',
-      badge: 'Супровід 24/7',
+      badge: 'Супровід групи',
       location: 'Транзитний хаб ➔ Завод',
       src: '/videos/transfer_logistics_group.mp4',
       duration: '00:19 хв',
@@ -46,6 +52,8 @@ export default function TradeTestsPage() {
     },
     {
       id: 'welder-test-1',
+      poster: '/work-samples/photo_2026-08-24_15-37-22.jpg',
+      criteria: 'Зварювання товстостінної сталі, контроль шва',
       type: 'trade_test',
       title: 'Trade Test: Атестація напівавтоматичного зварювання (MIG / MAG)',
       badge: 'Відеоіспит',
@@ -56,6 +64,8 @@ export default function TradeTestsPage() {
     },
     {
       id: 'welder-test-2',
+      poster: '/work-samples/photo_2026-08-24_15-37-31.jpg',
+      criteria: 'Геометрія шва, відсутність пор і шлакових дефектів',
       type: 'trade_test',
       title: 'Trade Test: Контроль геометрії шва та механічні випробування',
       badge: 'Лабораторія ВТК',
@@ -66,6 +76,8 @@ export default function TradeTestsPage() {
     },
     {
       id: 'assembly-line-test',
+      poster: '/work-samples/photo_2026-08-24_15-37-39.jpg',
+      criteria: 'Точність збирання за кресленням і темп роботи',
       type: 'trade_test',
       title: 'Trade Test: Слюсарно-складальні операції та темп роботи',
       badge: 'Норматив швидкості',
@@ -105,13 +117,13 @@ export default function TradeTestsPage() {
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold uppercase tracking-wider">
           <Video className="w-4 h-4 text-blue-600" />
-          Реальний відеоархів рейсів та атестацій
+          Відео супроводу та практичних тестів
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-          Відеодокази Recruiter I Club: Рейси в Україну та Trade Test
+          Відео Recruiter I Club: супровід і Trade Test
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Ми не показуємо рекламні муляжі. Тут зібрані реальні відеозаписи трансферів через Молдову, прибуття робітників на об’єкти замовників в Україні та кваліфікаційні випробування у закордонних хабах.
+          Тут зібрані відеозаписи супроводу груп, прибуття працівників на об’єкти в Україні та практичні випробування. Відео завантажуються лише після натискання кнопки відтворення.
         </p>
       </div>
 
@@ -171,7 +183,9 @@ export default function TradeTestsPage() {
                 <video
                   src={item.src}
                   controls
-                  preload="metadata"
+                  preload="none"
+                  poster={item.poster}
+                  aria-label={item.title}
                   className="w-full h-full object-cover"
                 />
                 
@@ -193,8 +207,8 @@ export default function TradeTestsPage() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     {item.badge}
                   </span>
-                  <span className="text-slate-400 font-mono text-[11px]">
-                    Верифіковано 2026
+                  <span className="text-slate-500 font-mono text-[11px]">
+                    {item.duration}
                   </span>
                 </div>
 
@@ -204,6 +218,9 @@ export default function TradeTestsPage() {
 
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {item.desc}
+                </p>
+                <p className="text-xs text-slate-700">
+                  <strong>Що перевіряється:</strong> {item.criteria}
                 </p>
               </div>
             </div>

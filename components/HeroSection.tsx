@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import QuotaBookingModal from './QuotaBookingModal';
+import { CONTACTS } from '@/lib/siteFacts';
 
 export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -44,18 +45,18 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
               {/* Green Pill Badge */}
               <span className="inline-flex items-center gap-2 rounded-full uppercase tracking-wide bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-xs font-bold px-3.5 py-1.5 mb-5 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>{isRu ? 'Официальный завоз иностранцев и трудовых мигрантов в Украину' : 'Офіційний завіз іноземців та трудових мігрантів в Україну'}</span>
+                <span>{isRu ? 'Иностранные работники для предприятий Украины' : 'Іноземні працівники для підприємств України'}</span>
               </span>
 
               {/* Exact Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-slate-900 tracking-tight leading-[1.18] mb-5">
                 {isRu ? (
                   <>
-                    Подбор и завоз иностранцев на работу в Украину: трудовые мигранты из Азии <span className="inline-block text-emerald-800 bg-emerald-100/80 border border-emerald-300/80 px-3 py-0.5 rounded-xl whitespace-nowrap align-baseline shadow-xs">«под ключ»</span>
+                    Подбор иностранных работников в Украину: специалисты из Азии <span className="inline-block text-emerald-800 bg-emerald-100/80 border border-emerald-300/80 px-3 py-0.5 rounded-xl whitespace-nowrap align-baseline shadow-xs">«под ключ»</span>
                   </>
                 ) : (
                   <>
-                    Підбір та завіз іноземців на роботу в Україну: трудові мігранти з Азії <span className="inline-block text-emerald-800 bg-emerald-100/80 border border-emerald-300/80 px-3 py-0.5 rounded-xl whitespace-nowrap align-baseline shadow-xs">«під ключ»</span>
+                    Підбір іноземних працівників в Україну: фахівці з Азії <span className="inline-block text-emerald-800 bg-emerald-100/80 border border-emerald-300/80 px-3 py-0.5 rounded-xl whitespace-nowrap align-baseline shadow-xs">«під ключ»</span>
                   </>
                 )}
               </h1>
@@ -63,8 +64,8 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
               {/* Exact Subtitle */}
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium mb-6">
                 {isRu 
-                  ? 'Легальный завоз рабочих и трудоустройство иностранцев в штат вашего предприятия. Закрываем дефицит от 3 до 50+ специалистов (сварщики, ЧПУ, склады, агро) со 100% защитой от мобилизации по ст. 23 ЗУ.'
-                  : 'Легальне завезення робітників та працевлаштування іноземців у штат вашого підприємства. Закриваємо дефіцит від 3 до 50+ фахівців (зварювальники, ЧПК, склади, агро) зі 100% захистом від мобілізації за ст. 23 ЗУ.'
+                  ? 'Подбираем сварщиков, операторов ЧПУ, складских и аграрных работников, сопровождаем документы и приезд. Комиссия агентства от $500 за работника оплачивается после выхода на работу, сроки зависят от страны.'
+                  : 'Підбираємо зварювальників, операторів ЧПК, складських та аграрних працівників, супроводжуємо документи і приїзд. Комісія агенції від $500 за працівника сплачується після виходу на роботу, строки залежать від країни.'
                 }
               </p>
 
@@ -74,12 +75,12 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
                   <span className="text-lg mt-0.5">🔍</span>
                   <div>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold">
-                      {isRu ? 'Бесплатный аудит вашего запроса:' : 'Безкоштовний аудит вашого запиту:'}
+                      {isRu ? 'Сначала проверяем запрос:' : 'Спочатку перевіряємо запит:'}
                     </strong>
                     <p className="text-xs text-slate-600 mt-0.5 leading-normal">
                       {isRu 
-                        ? 'Сначала тщательно оцениваем вакансию и проверяем наличие людей в наших тестовых центрах. Если не сможем — честно говорим сразу до подписания договора.'
-                        : 'Спочатку ретельно оцінюємо вакансію та перевіряємо наявність людей у наших тестових центрах. Якщо не зможемо — чесно кажемо одразу до підписання договору.'
+                        ? 'Оцениваем вакансию и наличие кандидатов. Если не сможем закрыть запрос, говорим об этом до подписания договора.'
+                        : 'Оцінюємо вакансію та наявність кандидатів. Якщо не зможемо закрити запит, кажемо про це до підписання договору.'
                       }
                     </p>
                   </div>
@@ -89,12 +90,12 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
                   <span className="text-lg mt-0.5">🛡️</span>
                   <div>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold">
-                      {isRu ? 'Наперед — только прямые расходы на документы и логистику:' : 'Наперед — лише прямі витрати на документи та логістику:'}
+                      {isRu ? 'Прозрачная смета до договора:' : 'Прозорий кошторис до договору:'}
                     </strong>
                     <p className="text-xs text-slate-600 mt-0.5 leading-normal">
                       {isRu
-                        ? 'Вы покрываете только фактические расходы на официальное оформление. Комиссию агентства вы оплачиваете только тогда, когда работник уже прибыл на ваше производство.'
-                        : 'Ви покриваєте лише фактичні витрати на офіційне оформлення. Комісію агенції ви сплачуєте лише тоді, коли працівник вже прибув на ваше виробництво.'
+                        ? 'Показываем комиссию и прямые расходы отдельными строками. Комиссию оплачиваете после выхода работника на работу.'
+                        : 'Показуємо комісію та прямі витрати окремими рядками. Комісію сплачуєте після виходу працівника на роботу.'
                       }
                     </p>
                   </div>
@@ -104,12 +105,12 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
                   <span className="text-lg mt-0.5">🔄</span>
                   <div>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold">
-                      {isRu ? 'Гарантия бесплатной замены по договору:' : 'Гарантія безкоштовної заміни за договором:'}
+                      {isRu ? 'Замена по условиям договора:' : 'Заміна за умовами договору:'}
                     </strong>
                     <p className="text-xs text-slate-600 mt-0.5 leading-normal">
                       {isRu
-                        ? 'Если работник не подошел мастеру или заболел — оперативно предоставляем бесплатную замену без повторных комиссий агентства.'
-                        : 'Якщо працівник не підійшов майстру або захворів — оперативно надаємо безкоштовну заміну без повторних комісій агенції.'
+                        ? 'Гарантийный период и порядок замены фиксируем в договоре до подписания, без обещаний прибытия за фиксированные часы.'
+                        : 'Гарантійний період і порядок заміни фіксуємо в договорі до підписання, без обіцянок прибуття за фіксовані години.'
                       }
                     </p>
                   </div>
@@ -119,20 +120,25 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto">
                 <a 
-                  href="#audit" 
+                  href="/calculator" 
                   className="inline-flex items-center justify-center rounded-full font-bold text-sm px-7 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-900/15 transition-all hover:-translate-y-0.5 text-center cursor-pointer"
                 >
-                  {isRu ? 'Заказать бесплатный аудит запроса' : 'Замовити безкоштовний аудит запиту'}
+                  {isRu ? 'Рассчитать предварительную стоимость' : 'Розрахувати попередню вартість'}
                 </a>
                 <a 
-                  href="#chronicle" 
+                  href="#catalog" 
                   className="inline-flex items-center justify-center rounded-full font-bold text-sm px-6 py-3.5 bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 transition-all shadow-xs gap-2 text-center"
                 >
-                  <span>{isRu ? 'Как устроен процесс' : 'Як влаштований процес'}</span>
+                  <span>{isRu ? 'Смотреть кандидатов' : 'Дивитися кандидатів'}</span>
                   <span>➔</span>
                 </a>
               </div>
 
+              <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm font-bold">
+                <a href={CONTACTS.phoneHref} className="text-slate-900 hover:text-emerald-700">{CONTACTS.phoneDisplay}</a>
+                <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">WhatsApp</a>
+                <a href={CONTACTS.emailHref} className="text-slate-700 hover:text-emerald-700">{CONTACTS.email}</a>
+              </div>
             </div>
 
             {/* Right: 4-Profession Mosaic Cluster */}
@@ -145,7 +151,7 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
                   <div className="relative rounded-2xl overflow-hidden h-48 sm:h-60 group border border-slate-200 shadow-xs">
                     <Image 
                       src="/workers/welder_jasur_29.jpg" 
-                      alt={isRu ? 'Сварщики из Азии' : 'Зварювальники з Азії'} 
+                      alt={isRu ? 'Сварщик за работой' : 'Зварювальник за роботою'} 
                       fill
                       sizes="(max-width: 768px) 50vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -226,15 +232,11 @@ export default function HeroSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>
-                      {isRu ? (
-                        <>Пул отбора в Азии: <strong className="text-amber-400">120+ кандидатов</strong></>
-                      ) : (
-                        <>Пул відбору в Азії: <strong className="text-amber-400">120+ кандидатів</strong></>
-                      )}
+                      {isRu ? 'Сроки зависят от страны отбора' : 'Строки залежать від країни відбору'}
                     </span>
                   </div>
                   <span className="text-slate-400 text-[11px]">
-                    {isRu ? 'Обновлено сегодня' : 'Оновлено сьогодні'}
+                    {isRu ? 'Узбекистан от 20 дней' : 'Узбекистан від 20 днів'}
                   </span>
                 </div>
 

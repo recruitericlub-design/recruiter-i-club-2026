@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Send, Bot, User, Sparkles, Key, RefreshCw, Zap } from 'lucide-react';
+import { Send, Bot, User, Sparkles, RefreshCw, Zap } from 'lucide-react';
 import QuotaBookingModal from './QuotaBookingModal';
 
 interface Message {
@@ -15,29 +15,17 @@ export default function AiConsultantWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: '👋 Вітаю! Я Оксана Ковальчук, провідний B2B-координатор Recruiter I Club.\n\nПідкажу наявність бригад та строки виходу на зміну (ст. 23 ЗУ — 100% захист від мобілізації). На яку саме ділянку вам потрібні робітники і скільки людей?',
-      modelUsed: 'Smart Core Engine (Gemini Ready)',
+      content: 'Вітаю! Я AI-асистент Recruiter I Club, не співробітник компанії. Підкажу щодо професій, країн та етапів оформлення. Яка спеціальність потрібна вашому підприємству і скільки людей?',
+      
       quickReplies: ['🏭 Завод / Виробництво', '🏗 Будівництво', '🌾 Склад / Агро']
     }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [apiKey, setApiKey] = useState('');
-  const [showKeyInput, setShowKeyInput] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentModel, setCurrentModel] = useState('Gemini 2.5 Flash');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const savedKey = localStorage.getItem('recruiter_gemini_api_key');
-    if (savedKey) setApiKey(savedKey);
-  }, []);
-
-  const handleSaveKey = (key: string) => {
-    setApiKey(key);
-    localStorage.setItem('recruiter_gemini_api_key', key);
-    setShowKeyInput(false);
-  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -97,10 +85,10 @@ export default function AiConsultantWidget() {
   };
 
   const quickPrompts = [
-    '📊 Розрахувати вартість 15 пакувальників',
-    '⏱ Які строки доставки з Індії та Узбекистану?',
-    '🛡 Які гарантії заміни, якщо робітник не підійде?',
-    '✈️ Як влаштований транзитний коридор через Молдову?'
+    'Розрахувати попередню вартість',
+    'Які строки приїзду з Індії та Узбекистану?',
+    'Які умови заміни, якщо працівник не підійде?',
+    'Як влаштований приїзд через Молдову?'
   ];
 
   return (
@@ -114,12 +102,12 @@ export default function AiConsultantWidget() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-white tracking-wide">
-                Recruiter I Club AI Workforce Consultant
+                AI-асистент Recruiter I Club
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             </div>
             <div className="flex items-center gap-2 text-[10px] text-slate-400">
-              <span>Каскад Google Studio:</span>
+              <span>Автоматичні відповіді, умови підтверджує менеджер</span>
               <span className="font-mono text-amber-400/90 font-medium">
                 {currentModel}
               </span>
@@ -130,48 +118,14 @@ export default function AiConsultantWidget() {
         {/* API Key configuration toggle & Quota Button */}
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setShowKeyInput(!showKeyInput)}
-            title="Налаштувати Google Studio API Key"
-            className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-amber-400 transition-colors border border-white/[0.06]"
-          >
-            <Key className="w-3.5 h-3.5" />
-          </button>
-          <button
             onClick={() => setIsModalOpen(true)}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-amber-500/20"
           >
             <Zap className="w-3 h-3" />
-            <span>Бронювання</span>
+            <span>Заявка</span>
           </button>
         </div>
       </div>
-
-      {/* Optional Google AI Studio Key Drawer */}
-      {showKeyInput && (
-        <div className="px-5 py-3 bg-slate-900 border-b border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div className="text-slate-300 w-full sm:w-auto">
-            <span className="font-semibold text-amber-400">Google AI Studio Key:</span>
-            <span className="text-[11px] text-slate-400 block sm:inline sm:ml-2">
-              (опціонально, система має вбудований роутер)
-            </span>
-          </div>
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <input
-              type="password"
-              placeholder="AIzaSy..."
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400 w-full sm:w-56"
-            />
-            <button
-              onClick={() => handleSaveKey(apiKey)}
-              className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs shrink-0"
-            >
-              Зберегти
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Messages Area */}
       <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
@@ -199,13 +153,13 @@ export default function AiConsultantWidget() {
                 <div className="mt-2.5 pt-2 border-t border-white/[0.06] text-[10px] text-slate-400 flex items-center justify-between">
                   <span className="flex items-center gap-1 text-amber-400/80">
                     <Sparkles className="w-3 h-3" />
-                    Маршрут: {m.modelUsed}
+                    AI-відповідь
                   </span>
                   <button
                     onClick={() => setIsModalOpen(true)}
                     className="underline hover:text-amber-300 font-semibold"
                   >
-                    Зафіксувати квоту ➔
+                    Надіслати заявку
                   </button>
                 </div>
               )}
@@ -226,7 +180,7 @@ export default function AiConsultantWidget() {
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce"></span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:0.2s]"></span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:0.4s]"></span>
-              <span className="ml-1">Розумний роутинг аналізує запит...</span>
+              <span className="ml-1">AI-асистент готує відповідь...</span>
             </div>
           </div>
         )}

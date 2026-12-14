@@ -74,7 +74,7 @@ export default function AboutPage() {
       role: 'Співзасновник & Директор з логістики',
       photo: '/team/stanislav_lukhmenko_studio.jpg',
       exp: '10 років в оперативній транскордонній логістиці та координації міграційних процесів',
-      bio: 'Керує роботою закордонних відбіркових хабів в Азії (Ташкент, Делі, Катманду), формуванням пакетів на візи D-03 та безпечним логістичним коридором трансферу через аеропорт Кишинів безпосередньо до гуртожитку замовника.',
+      bio: 'Керує роботою закордонних відбіркових хабів в Азії (Ташкент, Делі, Катманду), формуванням пакетів на візи D-04 та безпечним логістичним коридором трансферу через аеропорт Кишинів безпосередньо до гуртожитку замовника.',
       quote: '«Ми особисто контролюємо кожен рейс та перетин державного кордону. Замовник отримує повний відеозвіт і бачить робітників ще до того, як вони сіли в літак».'
     }
   ];
@@ -85,7 +85,7 @@ export default function AboutPage() {
       role: 'Керівник юридичного департаменту',
       photo: '/team/olena_kravchenko_legal.jpg',
       exp: '12 років практики у сфері міграційного та господарського права',
-      desc: 'Особисто супроводжує отримання дозволів Держпраці, акредитацію іноземців у Державній міграційній службі України та забезпечує 100% захист підприємства від штрафів і претензій перевіряючих органів.'
+      desc: 'Особисто супроводжує отримання дозволів Держпраці, акредитацію іноземців у Державній міграційній службі України та допомагає підприємству пройти оформлення за процедурою та зменшити ризик штрафів.'
     },
     {
       name: 'Алішер Карімов',
@@ -238,7 +238,7 @@ export default function AboutPage() {
             Ключові експерти напрямів
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Фахівці, які щоденно забезпечують юридичну чистоту, практичний контроль кваліфікації та безпечну доставку персоналу.
+            Фахівці, які щоденно забезпечують юридичну чистоту, практичний контроль кваліфікації та супровід працівників до підприємства.
           </p>
         </div>
 
@@ -274,7 +274,7 @@ export default function AboutPage() {
 
               <div className="p-4 pt-0 border-t border-slate-100 text-[11px] text-slate-500 font-semibold flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Офіційний фахівець клубу</span>
+                <span>Фахівець Recruiter I Club</span>
               </div>
             </div>
           ))}
@@ -298,9 +298,9 @@ export default function AboutPage() {
               <Image src="/images/booth_signing.jpg" alt="Підписання партнерства" fill className="object-cover" />
             </div>
             <div className="p-5">
-              <h3 className="font-bold text-sm text-slate-900 mb-1">Підписання міжурядових квот</h3>
+              <h3 className="font-bold text-sm text-slate-900 mb-1">Відбір кандидатів за професіями</h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Офіційні протоколи відбору кандидатів з урахуванням специфіки українського промислового сектора.
+                Критерії відбору узгоджуємо під професію та вимоги вашого виробництва.
               </p>
             </div>
           </div>
@@ -336,11 +336,11 @@ export default function AboutPage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
           <div>
             <span className="text-emerald-600 font-bold text-xs uppercase tracking-wider block">Юридична прозорість & E-E-A-T</span>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Офіційні реквізити суб&apos;єкта господарювання</h2>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Реквізити та документи</h2>
           </div>
           <span className="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            100% Верифікований суб&apos;єкт
+            Документи надаємо до підписання
           </span>
         </div>
 
@@ -383,7 +383,7 @@ export default function AboutPage() {
       {/* Official Corporate Inquiries Callout */}
       <div className="p-8 sm:p-10 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="space-y-1 text-center md:text-left">
-          <span className="text-amber-400 font-bold text-xs uppercase tracking-wider block">Офіційний зв&apos;язок з керівництвом</span>
+          <span className="text-amber-400 font-bold text-xs uppercase tracking-wider block">Зв&apos;язок з командою</span>
           <h3 className="text-xl sm:text-2xl font-black">Бажаєте провести B2B переговори з керівництвом?</h3>
           <p className="text-xs sm:text-sm text-slate-300">Приймальня керівництва: вул. Узбекистанська, 1, кв. 11, Запоріжжя.</p>
         </div>

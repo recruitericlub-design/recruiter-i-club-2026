@@ -18,7 +18,7 @@ import AuditSection from '@/components/AuditSection';
 
 export const metadata: Metadata = {
   title: 'Оформлення дозволу на застосування праці іноземців в Україні (ДЦЗ) — Держмито, терміни під ключ',
-  description: 'Офіційне отримання дозволу на роботу іноземця в Державному центрі зайнятості (ДЦЗ). Держмито 2026 року, строки 7 робочих днів, 100% гарантія відсутності відмов. Захист роботодавця від штрафів Держпраці.',
+  description: 'Офіційне отримання дозволу на роботу іноземця в Державному центрі зайнятості (ДЦЗ). Держмито 2026 року, строки 7 робочих днів, Етапи, строки та державний збір. Документи компанії надаємо до підписання договору.',
   keywords: [
     'дозвіл на роботу іноземця україна',
     'дозвіл на застосування праці іноземців дцз',
@@ -152,7 +152,7 @@ export default function WorkPermitPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">
-            Отримайте офіційний дозвіл регіонального центру зайнятості (ДЦЗ) за <strong className="text-white font-semibold">7 робочих днів</strong>. Гарантуємо 100% юридичну чистоту договору, відсутність повернень на доопрацювання та повний захист вашого бізнесу від штрафів Держпраці.
+            Отримайте офіційний дозвіл регіонального центру зайнятості (ДЦЗ) за <strong className="text-white font-semibold">7 робочих днів</strong>. Пояснюємо етапи та перелік документів, умови супроводу фіксуємо в договорі до підписання.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl pt-4 border-t border-slate-800/80">
@@ -169,8 +169,8 @@ export default function WorkPermitPage() {
               <div className="text-xs text-slate-400">Вартість супроводу для клієнтів клубу</div>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1">100%</div>
-              <div className="text-xs text-slate-400">Гарантія погодження без штрафів</div>
+              <div className="text-2xl sm:text-3xl font-black text-white mb-1">Договір</div>
+              <div className="text-xs text-slate-400">Умови та відповідальність фіксуємо до підписання</div>
             </div>
           </div>
         </div>
@@ -230,7 +230,7 @@ export default function WorkPermitPage() {
                 <div className="text-3xl font-extrabold text-emerald-400 mb-1">
                   5 прожиткових мінімумів
                 </div>
-                <div className="text-xs text-slate-500 mb-6">Фіксація квоти та безперервний стаж</div>
+                <div className="text-xs text-slate-500 mb-6">Строк дозволу та посвідки на проживання</div>
               </div>
               <ul className="space-y-2.5 text-xs text-slate-300 pt-4 border-t border-slate-800">
                 <li className="flex items-center gap-2">
@@ -239,7 +239,7 @@ export default function WorkPermitPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  100% захист від зміни персоналу
+                  Умови заміни фіксуємо в договорі
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -386,7 +386,7 @@ export default function WorkPermitPage() {
                 </p>
                 <div className="flex flex-wrap gap-4 text-xs text-slate-400 font-medium">
                   <span className="flex items-center gap-1.5 text-emerald-400">
-                    <CheckCircle2 className="w-4 h-4" /> Юристи клубу гарантують 100% комплаєнс
+                    <CheckCircle2 className="w-4 h-4" /> Етапи та документи пояснюємо до підписання договору
                   </span>
                   <span className="flex items-center gap-1.5 text-emerald-400">
                     <CheckCircle2 className="w-4 h-4" /> Прямий трудовий договір або аутстафінг

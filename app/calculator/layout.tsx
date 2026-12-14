@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 import React from 'react';
 
 export const metadata: Metadata = {
-  title: 'Калькулятор вартості найму та окупності (ROI) персоналу з Азії',
-  description: 'Розрахуйте бюджет на залучення іноземних фахівців: зарплатний фонд, економія від простою цехів, терміни окупності та фіксація квоти.',
+  title: 'Калькулятор попередньої вартості найму іноземних працівників',
+  description: 'Попередній розрахунок: комісія агенції від $500 за працівника і державний збір за дозвіл на роботу окремими сумами, плюс перелік витрат для індивідуального кошторису.',
   keywords: [
     'калькулятор найму робітників',
     'вартість робітників з азії',
     'розрахунок рекрутингу україна',
     'зарплата зварювальника з узбекистану',
-    'roi імпорту персоналу'
+    'державний збір дозвіл на роботу'
   ],
   alternates: {
     canonical: 'https://www.recruiter-i.club/calculator',
   },
   openGraph: {
-    title: 'Калькулятор вартості та ROI іноземних працівників | Recruiter I Club',
-    description: 'Миттєвий розрахунок витрат та економічної ефективності залучення іноземних робітників на виробництво.',
+    title: 'Калькулятор попередньої вартості найму | Recruiter I Club',
+    description: 'Комісія агенції та державний збір окремими сумами, строки за країною і чесний перелік витрат, які підтверджуються в кошторисі.',
     url: 'https://www.recruiter-i.club/calculator',
     siteName: 'Recruiter I Club',
     locale: 'uk_UA',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Калькулятор вартості найму іноземного персоналу — Recruiter I Club',
-    description: 'Розрахуйте витрати на персонал та терміни прибуття бригади за 1 хвилину.',
+    description: 'Попередня оцінка комісії та державного збору, строки за країною відбору.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
 };
@@ -62,7 +62,7 @@ export default function CalculatorLayout({
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Калькулятор окупності",
+                "name": "Калькулятор вартості",
                 "item": "https://www.recruiter-i.club/calculator"
               }
             ]

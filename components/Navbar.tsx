@@ -3,110 +3,79 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShieldCheck, ChevronRight, Menu, X, UserCheck, Phone, CheckCircle2 } from 'lucide-react';
+import { ChevronRight, Menu, X, UserCheck, Phone, MessageSquare, Mail } from 'lucide-react';
 import QuotaBookingModal from './QuotaBookingModal';
 import BrandLogo from './BrandLogo';
-import SlavaUkrainiBadge from './SlavaUkrainiBadge';
+import { CONTACTS } from '@/lib/siteFacts';
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const pathname = usePathname();
-
   const isRu = pathname?.startsWith('/ru');
 
   const navLinks = isRu
     ? [
-        { name: 'Главная', href: '/ru' },
-        { name: 'Калькулятор', href: '/calculator' },
         { name: 'Профессии', href: '/professions' },
         { name: 'Страны', href: '/countries' },
-        { name: 'Trade-Tests', href: '/trade-tests' },
-        { name: 'Гарантии', href: '/ru#guarantees' },
-        { name: 'База знаний', href: '/blog' },
-        { name: 'О нас', href: '/about' },
+        { name: 'Стоимость', href: '/calculator' },
+        { name: 'Процесс и документы', href: '/documents/work-permit' },
+        { name: 'Команда', href: '/about' },
       ]
     : [
-        { name: 'Головна', href: '/' },
-        { name: 'Калькулятор', href: '/calculator' },
         { name: 'Професії', href: '/professions' },
         { name: 'Країни', href: '/countries' },
-        { name: 'Trade-Tests', href: '/trade-tests' },
-        { name: 'Каталог', href: '/#catalog' },
-        { name: 'Гарантії', href: '/#guarantees' },
-        { name: 'База знань', href: '/blog' },
+        { name: 'Вартість', href: '/calculator' },
+        { name: 'Процес і документи', href: '/documents/work-permit' },
         { name: 'Команда', href: '/about' },
       ];
 
-  if (pathname?.startsWith('/portal')) {
-    return null;
-  }
+  if (pathname?.startsWith('/portal')) return null;
 
   return (
     <>
-      {/* Top Telemetry & National Standards Ribbon */}
       <div className="bg-slate-900 border-b border-slate-800 text-[11px] text-slate-300 py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-amber-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              {isRu ? 'Официальный партнер работодателей Украины' : 'Офіційний партнер роботодавців України'}
-            </span>
-            <span className="hidden sm:inline-block text-slate-600">|</span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-200">
-              <span className="inline-block w-4 h-2.5 rounded-sm overflow-hidden bg-blue-600 relative border border-white/20">
-                <span className="absolute bottom-0 left-0 right-0 h-1/2 bg-yellow-400"></span>
-              </span>
-              {isRu 
-                ? 'Лицензия Минсоцполитики №1428 · 100% защита от мобилизации (ст. 23 ЗУ)'
-                : 'Ліцензія Мінсоцполітики №1428 · 100% захист від мобілізації (ст. 23 ЗУ)'
-              }
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a 
-              href="tel:+380739475324"
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-semibold transition-colors"
-            >
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span className="hidden md:inline text-slate-300">
+            {isRu
+              ? 'Подбор иностранных работников для предприятий Украины. Документы компании предоставляем до подписания договора.'
+              : 'Підбір іноземних працівників для підприємств України. Документи компанії надаємо до підписання договору.'}
+          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={CONTACTS.phoneHref} className="inline-flex items-center gap-1.5 text-slate-100 hover:text-white font-semibold">
               <Phone className="w-3.5 h-3.5 text-amber-400" />
-              <span>+380 (73) 947-53-24</span>
+              {CONTACTS.phoneDisplay}
             </a>
-            <span className="text-slate-600 hidden sm:inline">|</span>
-            <Link 
-              href="/portal"
-              className="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-semibold transition-colors"
-            >
+            <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold">
+              <MessageSquare className="w-3.5 h-3.5" />
+              WhatsApp
+            </a>
+            <a href={CONTACTS.emailHref} className="hidden sm:inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-semibold">
+              <Mail className="w-3.5 h-3.5 text-amber-400" />
+              {CONTACTS.email}
+            </a>
+            <Link href="/portal" className="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-semibold">
               <UserCheck className="w-3.5 h-3.5" />
-              <span>{isRu ? 'Кабинет заказчика (CRM)' : 'Кабінет замовника (CRM)'}</span>
+              {isRu ? 'Кабинет работодателя' : 'Кабінет роботодавця'}
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Main Corporate Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Bespoke Logo with Ukrainian Trident & Slava Ukraini Emblem */}
-            <div className="flex items-center gap-3 sm:gap-4">
-              <BrandLogo variant="dark" />
-              <div className="hidden sm:block h-8 w-px bg-slate-200"></div>
-              <SlavaUkrainiBadge size="md" className="hidden sm:inline-flex" />
-            </div>
+          <div className="flex items-center justify-between h-20 gap-3">
+            <BrandLogo variant="dark" />
 
-            {/* Desktop Navigation */}
-            <nav className="hidden xl:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1" aria-label={isRu ? 'Основная навигация' : 'Основна навігація'}>
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
                   <Link
-                    key={link.name}
+                    key={link.href}
                     href={link.href}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold tracking-tight transition-all ${
-                      isActive
-                        ? 'text-blue-700 bg-blue-50 font-bold'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    className={`px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all ${
+                      isActive ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
                     {link.name}
@@ -115,47 +84,38 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Action Buttons */}
             <div className="hidden lg:flex items-center gap-3">
-              <div className="flex flex-col text-right pr-2">
-                <span className="text-[11px] text-slate-500 font-medium">{isRu ? 'Стоимость найма' : 'Вартість найму'}</span>
-                <span className="text-xs font-bold text-slate-900">{isRu ? 'от $500 / рабочий' : 'від $500 / працівник'}</span>
-              </div>
-
+              <Link
+                href="/calculator"
+                className="px-4 py-2.5 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-bold text-xs whitespace-nowrap transition"
+              >
+                {isRu ? 'Рассчитать стоимость' : 'Розрахувати вартість'}
+              </Link>
               <button
                 onClick={() => setIsModalOpen(true)}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md shadow-emerald-600/20 transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
-                <span>{isRu ? 'Отправить заявку' : 'Відправити заявку'}</span>
+                <span>{isRu ? 'Отправить заявку' : 'Надіслати заявку'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
-
               <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
-                <Link
-                  href="/"
-                  className={`px-2.5 py-1 rounded-lg transition ${!isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}
-                >
+                <Link href="/" className={`px-2.5 py-1 rounded-lg transition ${!isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}>
                   UA
                 </Link>
-                <Link
-                  href="/ru"
-                  className={`px-2.5 py-1 rounded-lg transition ${isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}
-                >
+                <Link href="/ru" className={`px-2.5 py-1 rounded-lg transition ${isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}>
                   RU
                 </Link>
               </div>
             </div>
 
-            {/* Mobile Menu Button */}
-            <div className="flex xl:hidden items-center gap-2">
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="px-3.5 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs"
-              >
+            <div className="flex lg:hidden items-center gap-2">
+              <button onClick={() => setIsModalOpen(true)} className="px-3.5 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">
                 {isRu ? 'Заявка' : 'Заявка'}
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isRu ? 'Меню' : 'Меню'}
+                aria-expanded={isMobileMenuOpen}
                 className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
               >
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -164,12 +124,11 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1 shadow-xl">
+          <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1 shadow-xl">
             {navLinks.map((link) => (
               <Link
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600"
@@ -178,23 +137,16 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-              <div className="flex items-center justify-between px-2 py-1">
-                <span className="text-xs font-bold text-slate-600">Мова / Язык:</span>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 px-4 py-1 text-sm font-semibold">
+                <a href={CONTACTS.phoneHref} className="text-slate-800">{CONTACTS.phoneDisplay}</a>
+                <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="text-emerald-700">WhatsApp</a>
+                <a href={CONTACTS.emailHref} className="text-slate-800">{CONTACTS.email}</a>
+              </div>
+              <div className="flex items-center justify-between px-4 py-1">
+                <span className="text-xs font-bold text-slate-600">{isRu ? 'Язык:' : 'Мова:'}</span>
                 <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
-                  <Link
-                    href="/"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`px-3 py-1 rounded-md transition ${!isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500'}`}
-                  >
-                    UA
-                  </Link>
-                  <Link
-                    href="/ru"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`px-3 py-1 rounded-md transition ${isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500'}`}
-                  >
-                    RU
-                  </Link>
+                  <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className={`px-3 py-1 rounded-md ${!isRu ? 'bg-white text-blue-700 font-black' : 'text-slate-500'}`}>UA</Link>
+                  <Link href="/ru" onClick={() => setIsMobileMenuOpen(false)} className={`px-3 py-1 rounded-md ${isRu ? 'bg-white text-blue-700 font-black' : 'text-slate-500'}`}>RU</Link>
                 </div>
               </div>
               <button
@@ -202,37 +154,16 @@ export default function Navbar() {
                   setIsMobileMenuOpen(false);
                   setIsModalOpen(true);
                 }}
-                className="flex items-center justify-between px-4 py-2.5 bg-emerald-50 text-emerald-800 rounded-lg text-xs font-bold"
-              >
-                <span>Прийом заявок онлайн:</span>
-                <span className="underline">Заповнити форму ➔</span>
-              </button>
-              <Link
-                href="/portal"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50"
-              >
-                <UserCheck className="w-4 h-4 text-blue-600" />
-                {isRu ? 'Кабинет заказчика (CRM)' : 'Особистий кабінет (CRM)'}
-              </Link>
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  setIsModalOpen(true);
-                }}
                 className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md cursor-pointer"
               >
-                {isRu ? 'Отправить заявку на персонал' : 'Відправити заявку на персонал'}
+                {isRu ? 'Отправить заявку' : 'Надіслати заявку'}
               </button>
-              <div className="pt-2 flex justify-center">
-                <SlavaUkrainiBadge size="md" />
-              </div>
             </div>
           </div>
         )}
       </header>
 
-      <QuotaBookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <QuotaBookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} source="header" />
     </>
   );
 }

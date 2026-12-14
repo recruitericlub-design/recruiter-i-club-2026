@@ -17,7 +17,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'UZB-9102',
           flag: '🇺🇿',
           code: 'UZB-9102',
-          score: 'Trade-Test 9.8/10',
+          score: 'Trade-Test підтверджено',
           name: 'Ильхом Бабаев',
           role: 'Бригадир арматурщиков (34 г.)',
           statusText: 'Приказ Гоструда утвержден',
@@ -27,7 +27,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'IND-8492',
           flag: '🇮🇳',
           code: 'IND-8492',
-          score: 'Trade-Test 9.9/10',
+          score: 'Trade-Test підтверджено',
           name: 'Раджеш Кумар',
           role: 'Сварщик MIG/MAG (29 л.)',
           statusText: 'Виза D-04 получена (Транзит)',
@@ -37,7 +37,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'UZB-6104',
           flag: '🇺🇿',
           code: 'UZB-6104',
-          score: 'Trade-Test 9.6/10',
+          score: 'Trade-Test підтверджено',
           name: 'Хасан Махмудов',
           role: 'Оператор станков ЧПУ (31 г.)',
           statusText: 'Видео trade-теста верифицировано',
@@ -47,7 +47,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'IND-4421',
           flag: '🇮🇳',
           code: 'IND-4421',
-          score: 'Trade-Test 9.9/10',
+          score: 'Trade-Test підтверджено',
           name: 'Сунил Шарма',
           role: 'Водитель погрузчика / WMS (28 л.)',
           statusText: 'Прибытие на предприятие через 4 дня',
@@ -59,7 +59,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'UZB-9102',
           flag: '🇺🇿',
           code: 'UZB-9102',
-          score: 'Trade-Test 9.8/10',
+          score: 'Trade-Test підтверджено',
           name: 'Ільхом Бабаєв',
           role: 'Бригадир арматурників (34 р.)',
           statusText: 'Наказ Держпраці затверджено',
@@ -69,7 +69,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'IND-8492',
           flag: '🇮🇳',
           code: 'IND-8492',
-          score: 'Trade-Test 9.9/10',
+          score: 'Trade-Test підтверджено',
           name: 'Раджеш Кумар',
           role: 'Зварювальник MIG/MAG (29 р.)',
           statusText: 'Віза D-04 отримана (Транзит)',
@@ -79,7 +79,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'UZB-6104',
           flag: '🇺🇿',
           code: 'UZB-6104',
-          score: 'Trade-Test 9.6/10',
+          score: 'Trade-Test підтверджено',
           name: 'Хасан Махмудов',
           role: 'Оператор верстатів ЧПК (31 р.)',
           statusText: 'Відео trade-тесту верифіковано',
@@ -89,7 +89,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           id: 'IND-4421',
           flag: '🇮🇳',
           code: 'IND-4421',
-          score: 'Trade-Test 9.9/10',
+          score: 'Trade-Test підтверджено',
           name: 'Суніл Шарма',
           role: 'Водій навантажувача / WMS (28 р.)',
           statusText: 'Прибуття на підприємство через 4 дні',
@@ -146,11 +146,11 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
                 </div>
               </div>
               <div className="flex items-center gap-3 text-xs font-mono text-slate-300">
-                <span>{isRu ? 'В БАЗЕ:' : 'В БАЗІ:'} <strong className="text-sky-400">120+ кандидатов</strong></span>
+                <span>{isRu ? 'КАНДИДАТЫ:' : 'КАНДИДАТИ:'} <strong className="text-sky-400">{isRu ? 'профили и видео тестов' : 'профілі та відео тестів'}</strong></span>
                 <span>|</span>
-                <span>{isRu ? 'ПРИКАЗЫ ГОСТРУДА:' : 'НАКАЗИ ДЕРЖПРАЦІ:'} <strong className="text-emerald-400">100% согласование</strong></span>
+                <span>{isRu ? 'ДОКУМЕНТЫ:' : 'ДОКУМЕНТИ:'} <strong className="text-emerald-400">{isRu ? 'статусы по этапам' : 'статуси за етапами'}</strong></span>
                 <span>|</span>
-                <span className="hidden sm:inline">{isRu ? 'ДЕЖУРНЫЙ КУРАТОР:' : 'ЧЕРГОВИЙ КУРАТОР:'} <strong className="text-amber-400">Оксана Ковальчук</strong></span>
+                <span className="hidden sm:inline">{isRu ? 'ПОДДЕРЖКА:' : 'ПІДТРИМКА:'} <strong className="text-amber-400">{isRu ? 'менеджер проекта' : 'менеджер проєкту'}</strong></span>
               </div>
             </div>
 
