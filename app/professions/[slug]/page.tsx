@@ -159,7 +159,7 @@ export default function ProfessionDetailPage({ params }: Props) {
                 
                 <div className="text-xs text-slate-300 space-y-2 mb-6 border-t border-slate-800 pt-3">
                   <div>Країни: <strong className="text-white">{item.countries.join(', ')}</strong></div>
-                  <div>Комісія: <strong className="text-emerald-400">від $500, після виходу на роботу</strong></div>
+                  <div>Пакет під ключ: <strong className="text-emerald-400">від $500 з усіма документами, фінальний розрахунок після приїзду і виходу на роботу</strong></div>
                   <div>Заміна: <strong className="text-white">порядок фіксується в договорі</strong></div>
                   <div className="text-[11px] text-slate-400 leading-relaxed">{SALARY_BASIS_NOTE_UK}</div>
                 </div>
@@ -243,7 +243,7 @@ export default function ProfessionDetailPage({ params }: Props) {
               </ul>
               <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                <span>Мінімальний вхід запускає замовлення і пошук. Нашу комісію сплачуєте лише після виходу працівника на зміну, точні етапи фіксуємо в договорі.</span>
+                <span>Мінімальний вхід запускає замовлення і пошук. Пакет під ключ від $500 з усіма документами оплачується етапами за процесом, фінальний розрахунок після приїзду і виходу працівника на зміну, точні етапи фіксуємо в договорі.</span>
               </div>
             </div>
           </div>

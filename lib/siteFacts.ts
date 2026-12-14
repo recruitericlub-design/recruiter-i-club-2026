@@ -9,7 +9,15 @@ export const CONTACTS = {
   emailHref: 'mailto:b2b@recruiter-i.club',
 };
 
-export const AGENCY_COMMISSION_FROM_USD = 500;
+// Public price is a turnkey package per worker with all documents.
+// It is not agency commission: the company's own margin is only what
+// remains after expenses and is never labelled publicly. State fees
+// and document costs are inside the package, never added on top.
+export const TURNKEY_PACKAGE_FROM_USD = 500;
+export const TURNKEY_NOTE_UK =
+  'Пакет під ключ від $500 за працівника з усіма документами. Невеликий вхід запускає замовлення і пошук, далі етапи за процесом, фінальний розрахунок після приїзду і виходу людини на роботу. Точний пакет після анкети і консультації.';
+export const TURNKEY_NOTE_RU =
+  'Пакет под ключ от $500 за работника со всеми документами. Небольшой вход запускает заказ и поиск, дальше этапы по процессу, финальный расчет после приезда и выхода человека на работу. Точный пакет после анкеты и консультации.';
 export const SITE_UPDATED_ISO = '2026-12-14';
 
 // Work-permit state fee by permit term. The exact amount depends on the

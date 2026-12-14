@@ -6,7 +6,7 @@ import { ArrowRight, Calculator, Info, ShieldCheck } from 'lucide-react';
 import QuotaBookingModal from '@/components/QuotaBookingModal';
 import { PROFESSIONS_DATA } from '@/lib/professionsData';
 import {
-  AGENCY_COMMISSION_FROM_USD,
+  TURNKEY_PACKAGE_FROM_USD,
   COUNTRY_FACTS,
   MINIMUM_NOTE_UK,
   SALARY_BASIS_NOTE_UK,
@@ -14,11 +14,8 @@ import {
 } from '@/lib/siteFacts';
 
 const WHO_PAYS = [
-  ['Комісія агенції', 'Роботодавець', 'Від $500, наша комісія тільки після приїзду і виходу на роботу. Точна ціна після анкети'],
-  ['Державний збір за дозвіл', 'Роботодавець', 'За строком дозволу, окремо в гривні'],
-  ['Віза D-04 і консульські платежі', 'Підтверджуємо в кошторисі', 'Якщо віза потрібна за маршрутом'],
-  ['Посвідка, переклади, апостилі', 'Підтверджуємо в кошторисі', 'Залежить від країни і документів'],
-  ['Медичні огляди і страхування', 'Підтверджуємо в кошторисі', 'Залежить від маршруту і вимог підприємства'],
+  ['Пакет під ключ з усіма документами', 'Роботодавець', 'Від $500 за працівника. Невеликий вхід запускає замовлення, далі етапи за процесом, фінальний розрахунок після приїзду і виходу на роботу. Точний пакет після анкети'],
+  ['Державний збір, віза D-04, посвідка, переклади', 'Всередині пакета', 'Уже включено в пакет під ключ, зверху не додаємо'],
   ['Дорога і трансфер', 'Фіксуємо до договору', 'Хто платить, показуємо окремим рядком'],
   ['Житло, харчування, транспорт', 'За умовами підприємства', 'Введіть свої місячні суми нижче'],
   ['Зарплата і податки', 'Роботодавець', 'Gross, net і ЄСВ рахуємо окремо'],
@@ -61,12 +58,13 @@ export default function CalculatorPage() {
   const payrollUsd = grossUsd * 1.22;
   const monthlyPerWorkerUsd = payrollUsd + housingUsd + foodTransportUsd;
   const monthlyGroupUsd = monthlyPerWorkerUsd * workersCount;
-  const commissionFromUsd = workersCount * AGENCY_COMMISSION_FROM_USD;
+  const packageFromUsd = workersCount * TURNKEY_PACKAGE_FROM_USD;
   const otherOneOffGroupUsd = workersCount * otherOneOffUsd;
-  const oneOffUsd = commissionFromUsd + otherOneOffGroupUsd;
+  // Turnkey package counted once. The permit state fee is inside it,
+  // so it is shown for reference only and never added on top.
+  const oneOffUsd = packageFromUsd + otherOneOffGroupUsd;
   const permitTotalUah = workersCount * permit.feeUah;
   const amortisedMonthlyUsd = monthlyGroupUsd + oneOffUsd / retentionMonths;
-  const amortisedPermitMonthlyUah = permitTotalUah / retentionMonths;
 
   const summary = useMemo(
     () =>
@@ -74,11 +72,10 @@ export default function CalculatorPage() {
       `Строк: ${country.timing}. Очікуваний дохід: ${moneyUsd(expectedIncomeUsd)} як ${salaryBasis === 'net' ? 'net сценарій' : 'gross сценарій'}, ` +
       `gross близько ${moneyUsd(grossUsd)}, net близько ${moneyUsd(netUsd)}, фонд оплати з ЄСВ близько ${moneyUsd(payrollUsd)} на працівника. ` +
       `Житло ${moneyUsd(housingUsd)}, харчування і транспорт ${moneyUsd(foodTransportUsd)} на працівника щомісяця. ` +
-      `Комісія агенції від ${moneyUsd(commissionFromUsd)}, інші разові витрати введено ${moneyUsd(otherOneOffGroupUsd)}, ` +
-      `державний збір ${permitTotalUah.toLocaleString('uk-UA')} грн (${permit.label.toLowerCase()}). ` +
-      `Середня місячна вартість групи при утриманні ${retentionMonths} міс.: близько ${moneyUsd(amortisedMonthlyUsd)} плюс ${Math.round(amortisedPermitMonthlyUah).toLocaleString('uk-UA')} грн державного збору в перерахунку на місяць. ` +
+      `Пакет під ключ з усіма документами від ${moneyUsd(packageFromUsd)} (державний збір ${permitTotalUah.toLocaleString('uk-UA')} грн за ${permit.label.toLowerCase()} уже всередині пакета, зверху не додається), інші разові витрати введено ${moneyUsd(otherOneOffGroupUsd)}. ` +
+      `Середня місячна вартість групи при утриманні ${retentionMonths} міс.: близько ${moneyUsd(amortisedMonthlyUsd)}, пакет під ключ пораховано один раз. ` +
       'Точний маршрут, gross/net, години, житло і хто платить дорогу підтверджує менеджер.',
-    [workersCount, profession, country, expectedIncomeUsd, salaryBasis, grossUsd, netUsd, payrollUsd, housingUsd, foodTransportUsd, commissionFromUsd, otherOneOffGroupUsd, permitTotalUah, permit, retentionMonths, amortisedMonthlyUsd, amortisedPermitMonthlyUah]
+    [workersCount, profession, country, expectedIncomeUsd, salaryBasis, grossUsd, netUsd, payrollUsd, housingUsd, foodTransportUsd, packageFromUsd, otherOneOffGroupUsd, permitTotalUah, permit, retentionMonths, amortisedMonthlyUsd]
   );
 
   const numberInput = (
@@ -112,8 +109,8 @@ export default function CalculatorPage() {
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">Калькулятор вартості іноземного працівника</h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Рахуйте рік закритої вакансії, а не тільки комісію. Показуємо зарплату gross і net, ЄСВ, житло, харчування, транспорт,
-          державний збір, разові витрати і середню вартість при утриманні 6, 12 або 24 місяці.
+          Рахуйте рік закритої вакансії, а не тільки пакет під ключ. Показуємо зарплату gross і net, ЄСВ, житло, харчування, транспорт,
+          пакет під ключ з усіма документами, разові витрати і середню вартість при утриманні 6, 12 або 24 місяці. Державний збір уже всередині пакета, зверху його не додаємо.
           Порівнюйте з постійним пошуком, текучкою, навчанням нових людей і простоєм. Суми в доларах і гривні не змішуємо без курсу.
         </p>
         <p className="text-xs text-slate-500 leading-relaxed">{SALARY_BASIS_NOTE_UK}</p>
@@ -144,7 +141,7 @@ export default function CalculatorPage() {
               <select id="permit-term" value={permitFeeId} onChange={(event) => setPermitFeeId(event.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
                 {WORK_PERMIT_FEES.map((item) => <option key={item.id} value={item.id}>{item.label}: {item.feeUah.toLocaleString('uk-UA')} грн</option>)}
               </select>
-              <p className="text-xs text-slate-500">Точну суму підтверджуємо перед договором. Деталі: <Link href="/documents/work-permit" className="underline font-semibold text-blue-700">дозвіл на роботу іноземцю</Link>.</p>
+              <p className="text-xs text-slate-500">Державний збір уже всередині пакета під ключ і зверху не додається, сума тут тільки для довідки. Точний пакет підтверджуємо перед договором. Деталі: <Link href="/documents/work-permit" className="underline font-semibold text-blue-700">дозвіл на роботу іноземцю</Link>.</p>
             </div>
           </div>
 
@@ -195,7 +192,7 @@ export default function CalculatorPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {numberInput('Інші разові витрати, $ на працівника', otherOneOffUsd, setOtherOneOffUsd, 'Віза, посвідка, переклади, медицина, страхування і дорога, якщо їх платить роботодавець. Точні суми даємо в кошторисі.', 0, 10000)}
+            {numberInput('Інші разові витрати, $ на працівника', otherOneOffUsd, setOtherOneOffUsd, 'Тільки те, що поза пакетом під ключ: наприклад дорога, якщо її платить роботодавець. Віза, посвідка і переклади вже всередині пакета.', 0, 10000)}
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-900 block">Утримання для середньої вартості</label>
               <div className="grid grid-cols-3 gap-2">
@@ -223,10 +220,10 @@ export default function CalculatorPage() {
               ['Житло, харчування, транспорт', moneyUsd(housingUsd + foodTransportUsd), 'введені вами суми'],
               ['Місячна вартість працівника', moneyUsd(monthlyPerWorkerUsd), 'без разових витрат'],
               ['Місячна вартість групи', moneyUsd(monthlyGroupUsd), 'без разових витрат'],
-              ['Комісія агенції', `від ${moneyUsd(commissionFromUsd)}`, 'після виходу на роботу'],
+              ['Пакет під ключ з усіма документами', `від ${moneyUsd(packageFromUsd)}`, 'етапами, фінальний розрахунок після приїзду і виходу на роботу'],
               ['Інші разові витрати', moneyUsd(otherOneOffGroupUsd), 'введена вами сума'],
-              ['Державний збір', `${permitTotalUah.toLocaleString('uk-UA')} грн`, permit.label],
-              [`Середня вартість групи при ${retentionMonths} міс.`, `близько ${moneyUsd(amortisedMonthlyUsd)}`, `плюс ${Math.round(amortisedPermitMonthlyUah).toLocaleString('uk-UA')} грн збору на місяць у перерахунку`],
+              ['Державний збір (довідково)', `${permitTotalUah.toLocaleString('uk-UA')} грн`, `${permit.label}, уже всередині пакета, зверху не додається`],
+              [`Середня вартість групи при ${retentionMonths} міс.`, `близько ${moneyUsd(amortisedMonthlyUsd)}`, 'пакет під ключ пораховано один раз, без подвійного рахунку збору'],
             ].map(([label, value, note]) => (
               <div key={label} className="flex items-start justify-between gap-4 pb-3 border-b border-white/10">
                 <span className="text-slate-300">{label}<span className="block text-xs text-slate-500">{note}</span></span>

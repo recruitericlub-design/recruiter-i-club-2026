@@ -33,7 +33,7 @@ export default function ChronicleSection({ locale = 'uk' }: { locale?: 'uk' | 'r
         {
           day: 'ДЕНЬ 21 · ОБЪЕКТ',
           title: 'Выход на смену',
-          desc: 'Денис Кравченко расселяет людей. В 08:00 бригада приступает к работе. Оплата комиссии — строго по факту выхода.',
+          desc: 'Денис Кравченко расселяет людей. В 08:00 бригада приступает к работе. Финальный расчет за пакетом под ключ после приезда и выхода на работу.',
           img: '/workers/builder_ilkhom_34.jpg',
           highlight: true
         }
@@ -66,7 +66,7 @@ export default function ChronicleSection({ locale = 'uk' }: { locale?: 'uk' | 'r
         {
           day: 'ДЕНЬ 21 · ОБ’ЄКТ',
           title: 'Вихід на зміну',
-          desc: 'Денис Кравченко поселяє людей. О 08:00 бригада стає до роботи. Оплата комісії агенції — строго за фактом виходу.',
+          desc: 'Денис Кравченко поселяє людей. О 08:00 бригада стає до роботи. Фінальний розрахунок за пакетом під ключ після приїзду і виходу на роботу.',
           img: '/workers/builder_ilkhom_34.jpg',
           highlight: true
         }
@@ -122,7 +122,7 @@ export default function ChronicleSection({ locale = 'uk' }: { locale?: 'uk' | 'r
               {step.highlight && (
                 <div className="mt-3 pt-2 border-t border-emerald-300 text-[11px] font-bold text-emerald-800 flex items-center gap-1">
                   <span>✓</span>
-                  <span>{isRu ? 'Оплата комиссии по факту' : 'Оплата комісії за фактом'}</span>
+                  <span>{isRu ? 'Финальный расчет после выхода' : 'Фінальний розрахунок після виходу'}</span>
                 </div>
               )}
             </div>
