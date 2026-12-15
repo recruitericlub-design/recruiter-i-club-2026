@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm';
 import { ArrowLeft, Clock, ShieldCheck, User, ArrowRight, BookOpen, ChevronRight, Share2 } from 'lucide-react';
 import { articlesData } from '@/lib/articlesData';
 import { parseUkDate, toIsoDateOnly } from '@/lib/ukDate';
+import { hreflangAlternates } from '@/lib/languagePairs';
 
 interface Props {
   params: { slug: string };
@@ -41,6 +42,7 @@ export function generateMetadata({ params }: Props): Metadata {
     keywords: keywords,
     alternates: {
       canonical: `https://www.recruiter-i.club/blog/${params.slug}`,
+      languages: hreflangAlternates(`/blog/${params.slug}`),
     },
     openGraph: {
       title: article.title,
@@ -176,6 +178,7 @@ export default function ArticleDetailPage({ params }: Props) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
+            a: ({ node, ...props }) => <a className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900" {...props} />,
             h1: ({ node, ...props }) => <h2 className="text-2xl font-black text-slate-900 mt-8 mb-4" {...props} />,
             h2: ({ node, ...props }) => <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200" {...props} />,
             h3: ({ node, ...props }) => <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} />,

@@ -4,6 +4,7 @@ import { PROFESSIONS_DATA } from '@/lib/professionsData';
 import { articlesData } from '@/lib/articlesData';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import { RU_PAGES } from '@/lib/ruPages';
+import { ruArticlesData } from '@/lib/ruArticlesData';
 import { parseUkDate } from '@/lib/ukDate';
 import { LANGUAGE_PAIRS } from '@/lib/languagePairs';
 
@@ -13,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (matches the newest article date), articles use their own dates.
   // The old `new Date()` made every page look "updated today", which
   // crawlers learn to ignore.
-  const siteUpdated = new Date('2026-12-14T00:00:00+02:00');
+  const siteUpdated = new Date('2026-12-15T00:00:00+02:00');
   const now = siteUpdated;
 
   const staticPages = [
@@ -70,14 +71,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.88,
   }));
 
-  const ruPages = RU_PAGES.map((page) => ({
+  const ruArticlePages = ruArticlesData.map((article) => ({
+    url: baseUrl + '/ru/blog/' + article.slug,
+    lastModified: parseUkDate(article.updated || article.date, siteUpdated),
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
+
+  const ruPages = RU_PAGES.filter((page) => page.slug !== 'blog').map((page) => ({
     url: baseUrl + '/ru/' + page.slug,
     lastModified: now,
     changeFrequency: 'weekly' as const,
     priority: 0.86,
   }));
 
-  const all = [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages];
+  const all = [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages, ...ruArticlePages];
   const pairByPath = new Map<string, [string, string]>();
   for (const pair of LANGUAGE_PAIRS) { pairByPath.set(pair[0], pair); pairByPath.set(pair[1], pair); }
   return all.map((entry) => {
