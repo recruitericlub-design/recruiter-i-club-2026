@@ -30,6 +30,7 @@ export const LANGUAGE_PAIRS: [string, string][] = [
   ['/privacy', '/ru/konfidencialnost'],
   ['/blog', '/ru/blog'],
   ['/blog/krytychnist-20-hrudnia-plan-b-personal-vyrobnytstvo-sklady', '/ru/blog/kritichnost-20-dekabrya-plan-b-personal-proizvodstvo-sklady'],
+  ['/blog/dozvil-na-robotu-inozemtsiu-piv-roku-vartist-2026', '/ru/blog/razreshenie-na-rabotu-inostrantsu-polgoda-stoimost-2026'],
   ['/trade-tests', '/ru/trade-testy'],
   ['/industries/vyrobnytstvo', '/ru/proizvodstvo'],
   ['/industries/lohistyka', '/ru/logistika'],
