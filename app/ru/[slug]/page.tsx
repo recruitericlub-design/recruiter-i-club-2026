@@ -18,7 +18,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!page) return { title: 'Страница не найдена' };
   const url = `https://www.recruiter-i.club/ru/${page.slug}`;
   return {
-    title: `${page.title} | Recruiter I Club`,
+    title: page.title,
     description: page.description,
     keywords: page.keywords,
     alternates: {
@@ -36,6 +36,11 @@ export function generateMetadata({ params }: Props): Metadata {
       siteName: 'Recruiter I Club',
       locale: 'ru_UA',
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${page.title} | Recruiter I Club`,
+      description: page.description,
     },
   };
 }

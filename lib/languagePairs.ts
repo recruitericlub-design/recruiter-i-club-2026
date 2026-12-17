@@ -42,8 +42,11 @@ const RU_TO_UK = new Map(LANGUAGE_PAIRS.map(([uk, ru]) => [ru, uk]));
 
 export function equivalentPath(pathname: string | null, target: 'uk' | 'ru'): string {
   const path = (pathname || '/').replace(/\/$/, '') || '/';
-  if (target === 'ru') return UK_TO_RU.get(path) || '/ru';
-  return RU_TO_UK.get(path) || '/';
+  const isRu = path === '/ru' || path.startsWith('/ru/');
+  // Already in the target language: stay on the same page instead of
+  // falling back to the home page (the switcher bug on /calculator).
+  if (target === 'ru') return isRu ? path : UK_TO_RU.get(path) || '/ru';
+  return isRu ? RU_TO_UK.get(path) || '/' : path;
 }
 
 export function hreflangAlternates(ukPath: string) {
