@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<rect width="1600" height="900" fill="#0b1f3a"/>
+<rect x="0" y="0" width="1600" height="14" fill="#c9a227"/>
+<text x="800" y="128" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#ffffff">УЗБЕКИСТАН ЧИ ІНДІЯ?</text>
+<text x="800" y="212" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" fill="#e8c766">300 $ НА МІСЯЦЬ ЗА МОВУ</text>
+<rect x="90" y="290" width="640" height="390" rx="28" fill="#12325e" stroke="#c9a227" stroke-width="3"/>
+<rect x="870" y="290" width="640" height="390" rx="28" fill="#0e3a2e" stroke="#2fbf8f" stroke-width="3"/>
+<text x="410" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="800" fill="#ffffff">УЗБЕКИСТАН</text>
+<text x="410" y="492" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="800" fill="#e8c766">від 900 $</text>
+<text x="410" y="578" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#dbe7f5">російська мова</text>
+<text x="410" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#dbe7f5">без перекладача</text>
+<text x="1190" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="800" fill="#ffffff">ІНДІЯ</text>
+<text x="1190" y="492" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="800" fill="#5ee0b8">550-600 $</text>
+<text x="1190" y="578" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#d9f2e7">англійська мова</text>
+<text x="1190" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#d9f2e7">куратор на групу</text>
+<circle cx="800" cy="485" r="58" fill="#c9a227"/>
+<text x="800" y="503" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#0b1f3a">VS</text>
+<text x="800" y="772" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#ffffff">Робота руками чи робота язиком? Від відповіді залежить країна.</text>
+<text x="800" y="842" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#e8c766">Recruiter I Club · recruiter-i.club</text>
+</svg>
