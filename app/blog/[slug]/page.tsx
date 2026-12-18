@@ -178,6 +178,7 @@ export default function ArticleDetailPage({ params }: Props) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
+            img: ({ node, ...props }) => <img className="w-full h-auto rounded-2xl border border-slate-200 my-6" loading="lazy" {...props} />,
             a: ({ node, ...props }) => <a className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900" {...props} />,
             h1: ({ node, ...props }) => <h2 className="text-2xl font-black text-slate-900 mt-8 mb-4" {...props} />,
             h2: ({ node, ...props }) => <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200" {...props} />,
