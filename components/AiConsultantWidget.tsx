@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, Bot, User, Sparkles, RefreshCw, Zap } from 'lucide-react';
 import QuotaBookingModal from './QuotaBookingModal';
+import { usePathname } from 'next/navigation';
 
 interface Message {
   role: 'assistant' | 'user';
@@ -31,12 +32,14 @@ function playReplySoundOnce() {
 }
 
 export default function AiConsultantWidget() {
+  const pathname = usePathname();
+  const isRu = pathname?.startsWith('/ru');
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: 'Вітаю! Я AI-асистент Recruiter I Club, не співробітник компанії. Підкажу щодо професій, країн та етапів оформлення. Яка спеціальність потрібна вашому підприємству і скільки людей?',
+      content: isRu ? 'Здравствуйте! Я AI-ассистент Recruiter I Club, не сотрудник компании. Подскажу по профессиям, странам и этапам оформления. Какая специальность нужна вашему предприятию и сколько людей?' : 'Вітаю! Я AI-асистент Recruiter I Club, не співробітник компанії. Підкажу щодо професій, країн та етапів оформлення. Яка спеціальність потрібна вашому підприємству і скільки людей?',
       
-      quickReplies: ['🏭 Завод / Виробництво', '🏗 Будівництво', '🌾 Склад / Агро']
+      quickReplies: isRu ? ['Завод / Производство', 'Строительство', 'Склад / Агро'] : ['🏭 Завод / Виробництво', '🏗 Будівництво', '🌾 Склад / Агро']
     }
   ]);
   const [input, setInput] = useState('');
@@ -72,6 +75,8 @@ export default function AiConsultantWidget() {
           message: query,
           sessionId: typeof window !== 'undefined' ? (stableSessionId()) : undefined,
           history: newMessages.slice(-10),
+          locale: isRu ? 'ru' : 'uk',
+          page: pathname || '',
         })
       });
 
@@ -87,25 +92,31 @@ export default function AiConsultantWidget() {
       } else {
         setMessages([
           ...newMessages,
-          { role: 'assistant', content: 'Вибачте, виникла помилка під час обробки. Спробуйте ще раз.', modelUsed: 'Failover Engine' }
+          { role: 'assistant', content: isRu ? 'Извините, возникла ошибка при обработке. Попробуйте еще раз.' : 'Вибачте, виникла помилка під час обробки. Спробуйте ще раз.', modelUsed: 'Failover Engine' }
         ]);
       }
     } catch (err) {
       setMessages([
         ...newMessages,
-        { role: 'assistant', content: 'Мережева помилка зв\'язку з AI-сервером. Зверніться до чергового консультанта телефоном.', modelUsed: 'Offline Engine' }
+        { role: 'assistant', content: isRu ? 'Сетевая ошибка связи с AI-сервером. Обратитесь к дежурному консультанту по телефону.' : 'Мережева помилка зв\'язку з AI-сервером. Зверніться до чергового консультанта телефоном.', modelUsed: 'Offline Engine' }
       ]);
     } finally {
       setLoading(false);
     }
   };
 
-  const quickPrompts = [
+  const quickPrompts = isRu ? [
+    'Рассчитать предварительную стоимость',
+    'Какие сроки приезда из Индии и Узбекистана?',
+    'Какие условия замены, если работник не подойдет?',
+    'Как устроен приезд через Молдову?'
+  ] : [
     'Розрахувати попередню вартість',
     'Які строки приїзду з Індії та Узбекистану?',
     'Які умови заміни, якщо працівник не підійде?',
     'Як влаштований приїзд через Молдову?'
   ];
+  void quickPrompts;
 
   return (
     <div className="w-full rounded-2xl bg-[#090e18] border border-amber-500/25 shadow-2xl shadow-black/60 overflow-hidden flex flex-col h-[580px]">
@@ -118,12 +129,12 @@ export default function AiConsultantWidget() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-white tracking-wide">
-                AI-асистент Recruiter I Club
+                {isRu ? 'AI-ассистент Recruiter I Club' : 'AI-асистент Recruiter I Club'}
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             </div>
             <div className="flex items-center gap-2 text-[10px] text-slate-400">
-              <span>Автоматичні відповіді, умови підтверджує менеджер</span>
+              <span>{isRu ? 'Автоматические ответы, условия подтверждает менеджер' : 'Автоматичні відповіді, умови підтверджує менеджер'}</span>
               <span className="font-mono text-amber-400/90 font-medium">
                 {currentModel}
               </span>
@@ -135,18 +146,18 @@ export default function AiConsultantWidget() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => { const next = !soundMuted; setSoundMuted(next); if (next) sessionStorage.setItem('riclub_sound_muted', '1'); else sessionStorage.removeItem('riclub_sound_muted'); }}
-            aria-label="Звук відповіді: увімкнути або вимкнути"
-            title="Один м’який сигнал при першій відповіді. Натисніть, щоб вимкнути звук."
-            className="px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-[11px] font-bold transition"
+            aria-label={isRu ? 'Звук ответа: включить или выключить' : 'Звук відповіді: увімкнути або вимкнути'}
+            title={isRu ? 'Один мягкий сигнал при первом ответе. Нажмите, чтобы выключить звук.' : 'Один м’який сигнал при першій відповіді. Натисніть, щоб вимкнути звук.'}
+            className="px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-[11px] font-bold transition whitespace-nowrap shrink-0"
           >
-            {soundMuted ? 'Звук вимк' : 'Звук увімк'}
+            {soundMuted ? (isRu ? 'Звук выкл' : 'Звук вимк') : (isRu ? 'Звук вкл' : 'Звук увімк')}
           </button>
           <button
             onClick={() => setIsModalOpen(true)}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-amber-500/20"
           >
             <Zap className="w-3 h-3" />
-            <span>Заявка</span>
+            <span>{isRu ? 'Заявка' : 'Заявка'}</span>
           </button>
         </div>
       </div>
@@ -177,13 +188,13 @@ export default function AiConsultantWidget() {
                 <div className="mt-2.5 pt-2 border-t border-white/[0.06] text-[10px] text-slate-400 flex items-center justify-between">
                   <span className="flex items-center gap-1 text-amber-400/80">
                     <Sparkles className="w-3 h-3" />
-                    AI-відповідь
+                    {isRu ? 'AI-ответ' : 'AI-відповідь'}
                   </span>
                   <button
                     onClick={() => setIsModalOpen(true)}
                     className="underline hover:text-amber-300 font-semibold"
                   >
-                    Надіслати заявку
+                    {isRu ? 'Отправить заявку' : 'Надіслати заявку'}
                   </button>
                 </div>
               )}
@@ -204,7 +215,7 @@ export default function AiConsultantWidget() {
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce"></span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:0.2s]"></span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:0.4s]"></span>
-              <span className="ml-1">AI-асистент готує відповідь...</span>
+              <span className="ml-1">{isRu ? 'AI-ассистент готовит ответ...' : 'AI-асистент готує відповідь...'}</span>
             </div>
           </div>
         )}
@@ -222,7 +233,7 @@ export default function AiConsultantWidget() {
         >
           <input
             type="text"
-            placeholder="Задайте питання про персонал, ціни, дозвіл чи строки..."
+            placeholder={isRu ? 'Задайте вопрос о персонале, ценах, разрешении или сроках...' : 'Задайте питання про персонал, ціни, дозвіл чи строки...'}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="flex-1 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 placeholder:text-slate-500"

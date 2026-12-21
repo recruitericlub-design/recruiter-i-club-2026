@@ -64,6 +64,7 @@ export default function Footer() {
               <li><Link href={isRu ? '/ru/strany' : '/countries'} className="hover:text-white transition-colors">{isRu ? 'Страны отбора' : 'Країни відбору'}</Link></li>
               <li><Link href={isRu ? '/ru/o-kompanii' : '/about'} className="hover:text-white transition-colors">{isRu ? 'Команда и Основатели' : 'Команда та Засновники'}</Link></li>
               <li><Link href={isRu ? '/ru/trade-testy' : '/trade-tests'} className="hover:text-white transition-colors">Trade Tests ({isRu ? 'Видео' : 'Відео'})</Link></li>
+              <li><Link href={isRu ? '/ru/kontakty' : '/contacts'} className="hover:text-white transition-colors">{isRu ? 'Контакты' : 'Контакти'}</Link></li>
               <li><Link href={isRu ? '/ru/blog' : '/blog'} className="hover:text-white transition-colors">{isRu ? 'Блог & База знаний' : 'Блог & База знань'}</Link></li>
             </ul>
           </div>

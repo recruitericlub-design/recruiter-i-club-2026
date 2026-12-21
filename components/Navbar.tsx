@@ -22,6 +22,7 @@ export default function Navbar() {
         { name: 'Стоимость', href: '/ru/stoimost' },
         { name: 'Процесс и документы', href: '/ru/razreshenie-na-rabotu-inostrantsu' },
         { name: 'Команда', href: '/ru/o-kompanii' },
+        { name: 'Контакты', href: '/ru/kontakty' },
       ]
     : [
         { name: 'Професії', href: '/professions' },
@@ -29,6 +30,7 @@ export default function Navbar() {
         { name: 'Вартість', href: '/calculator' },
         { name: 'Процес і документи', href: '/documents/work-permit' },
         { name: 'Команда', href: '/about' },
+        { name: 'Контакти', href: '/contacts' },
       ];
 
   if (pathname?.startsWith('/portal')) return null;

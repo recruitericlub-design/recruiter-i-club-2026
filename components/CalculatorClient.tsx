@@ -72,15 +72,15 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
   const summary = useMemo(() => {
     if (isCheckRoute) {
       return isRu
-        ? `Запрос проверки маршрута: ${workersCount} работников, ${profession.title}, страна интереса: ${country.name}. Автоматическую смету по этой стране не считаем: маршрут не является активным, менеджер проверит его и предложит проверенную альтернативу со сроком и сметой.`
-        : `Запит перевірки маршруту: ${workersCount} працівників, ${profession.title}, країна інтересу: ${country.name}. Автоматичний кошторис по цій країні не рахуємо: маршрут не є активним, менеджер перевірить його і запропонує перевірену альтернативу зі строком і кошторисом.`;
+        ? `Запрос проверки маршрута: ${workersCount} работников, ${(isRu ? profession.titleRu : profession.title)}, страна интереса: ${(isRu ? country.nameRu : country.name)}. Автоматическую смету по этой стране не считаем: маршрут не является активным, менеджер проверит его и предложит проверенную альтернативу со сроком и сметой.`
+        : `Запит перевірки маршруту: ${workersCount} працівників, ${(isRu ? profession.titleRu : profession.title)}, країна інтересу: ${(isRu ? country.nameRu : country.name)}. Автоматичний кошторис по цій країні не рахуємо: маршрут не є активним, менеджер перевірить його і запропонує перевірену альтернативу зі строком і кошторисом.`;
     }
     const unknown = unknownLabels.length
       ? (isRu ? ` Не указано и не посчитано как ноль: ${unknownLabels.join(', ')}. Уточним на консультации.` : ` Не вказано і не пораховано як нуль: ${unknownLabels.join(', ')}. Уточнимо на консультації.`)
       : '';
     return isRu
-      ? `Предварительный расчет: ${workersCount} работников, ${profession.title}, страна: ${country.name}. Срок: ${country.timing}. Ожидаемый доход ${money(expectedIncomeUsd)} (${salaryBasis}), gross около ${money(grossUsd)}, net около ${money(netUsd)}, фонд оплаты с ЕСВ около ${money(payrollUsd)} на работника. Пакет под ключ со всеми документами от ${money(packageFromUsd)} (госсбор ${permitTotalUah.toLocaleString('uk-UA')} грн уже внутри пакета, сверху не добавляется). Средняя месячная стоимость группы при удержании ${retentionMonths} мес.: около ${money(amortisedMonthlyUsd)} по известным расходам.${unknown} Точный маршрут, gross/net, часы, жилье и кто платит дорогу подтверждает менеджер.`
-      : `Попередній розрахунок: ${workersCount} працівників, ${profession.title}, країна: ${country.name}. Строк: ${country.timing}. Очікуваний дохід ${money(expectedIncomeUsd)} (${salaryBasis}), gross близько ${money(grossUsd)}, net близько ${money(netUsd)}, фонд оплати з ЄСВ близько ${money(payrollUsd)} на працівника. Пакет під ключ з усіма документами від ${money(packageFromUsd)} (держзбір ${permitTotalUah.toLocaleString('uk-UA')} грн уже всередині пакета, зверху не додається). Середня місячна вартість групи при утриманні ${retentionMonths} міс.: близько ${money(amortisedMonthlyUsd)} за відомими витратами.${unknown} Точний маршрут, gross/net, години, житло і хто платить дорогу підтверджує менеджер.`;
+      ? `Предварительный расчет: ${workersCount} работников, ${(isRu ? profession.titleRu : profession.title)}, страна: ${(isRu ? country.nameRu : country.name)}. Срок: ${(isRu ? country.timingRu : country.timing)}. Ожидаемый доход ${money(expectedIncomeUsd)} (${salaryBasis}), gross около ${money(grossUsd)}, net около ${money(netUsd)}, фонд оплаты с ЕСВ около ${money(payrollUsd)} на работника. Пакет под ключ со всеми документами от ${money(packageFromUsd)} (госсбор ${permitTotalUah.toLocaleString('uk-UA')} грн уже внутри пакета, сверху не добавляется). Средняя месячная стоимость группы при удержании ${retentionMonths} мес.: около ${money(amortisedMonthlyUsd)} по известным расходам.${unknown} Точный маршрут, gross/net, часы, жилье и кто платит дорогу подтверждает менеджер.`
+      : `Попередній розрахунок: ${workersCount} працівників, ${(isRu ? profession.titleRu : profession.title)}, країна: ${(isRu ? country.nameRu : country.name)}. Строк: ${(isRu ? country.timingRu : country.timing)}. Очікуваний дохід ${money(expectedIncomeUsd)} (${salaryBasis}), gross близько ${money(grossUsd)}, net близько ${money(netUsd)}, фонд оплати з ЄСВ близько ${money(payrollUsd)} на працівника. Пакет під ключ з усіма документами від ${money(packageFromUsd)} (держзбір ${permitTotalUah.toLocaleString('uk-UA')} грн уже всередині пакета, зверху не додається). Середня місячна вартість групи при утриманні ${retentionMonths} міс.: близько ${money(amortisedMonthlyUsd)} за відомими витратами.${unknown} Точний маршрут, gross/net, години, житло і хто платить дорогу підтверджує менеджер.`;
   }, [isCheckRoute, isRu, workersCount, profession, country, expectedIncomeUsd, salaryBasis, grossUsd, netUsd, payrollUsd, packageFromUsd, permitTotalUah, retentionMonths, amortisedMonthlyUsd, unknownLabels]);
 
   const pickCountry = (slug: string) => { setCountrySlug(slug); setExpectedIncomeUsd(salaryDefault(slug, professionSlug)); };
@@ -135,15 +135,15 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-2">
               <label htmlFor="profession" className="text-sm font-bold text-slate-900 block">{isRu ? 'Профессия' : 'Професія'}</label>
-              <select id="profession" value={professionSlug} onChange={(e) => pickProfession(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                {professions.map((i) => <option key={i.slug} value={i.slug}>{i.title}</option>)}
+              <select id="profession" value={professionSlug} onChange={(e) => pickProfession(e.target.value)} className="w-full min-w-0 px-3 pr-9 py-3 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                {professions.map((i) => <option key={i.slug} value={i.slug}>{isRu ? i.titleRu : i.title}</option>)}
               </select>
-              <p className="text-xs text-slate-500">{isRu ? 'Ориентир на сайте' : 'Орієнтир на сайті'}: <strong className="text-slate-800">{profession.salaryRange}</strong>. {profession.timelineDays}.</p>
+              <p className="text-xs text-slate-500">{isRu ? 'Ориентир на сайте' : 'Орієнтир на сайті'}: <strong className="text-slate-800">{isRu ? profession.salaryRangeRu : profession.salaryRange}</strong>. {isRu ? profession.timelineRu : profession.timelineDays}.</p>
             </div>
             <div className="space-y-2">
               <label htmlFor="permit-term" className="text-sm font-bold text-slate-900 block">{isRu ? 'Срок разрешения на работу' : 'Строк дозволу на роботу'}</label>
-              <select id="permit-term" value={permitFeeId} onChange={(e) => setPermitFeeId(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                {WORK_PERMIT_FEES.map((i) => <option key={i.id} value={i.id}>{i.label}: {i.feeUah.toLocaleString('uk-UA')} грн</option>)}
+              <select id="permit-term" value={permitFeeId} onChange={(e) => setPermitFeeId(e.target.value)} className="w-full min-w-0 px-3 pr-9 py-3 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                {WORK_PERMIT_FEES.map((i) => <option key={i.id} value={i.id}>{isRu ? i.labelRu : i.label}: {i.feeUah.toLocaleString('uk-UA')} грн</option>)}
               </select>
               <p className="text-xs text-slate-500">{isRu ? 'Госсбор уже внутри пакета под ключ и сверху не добавляется, сумма здесь только для справки.' : 'Державний збір уже всередині пакета під ключ і зверху не додається, сума тут тільки для довідки.'}</p>
             </div>
@@ -154,10 +154,10 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
               {COUNTRY_FACTS.map((i) => (
                 <button key={i.slug} type="button" onClick={() => pickCountry(i.slug)} aria-pressed={countrySlug === i.slug}
                   className={`p-4 rounded-xl border text-left transition-all ${countrySlug === i.slug ? 'bg-blue-50 border-blue-500 shadow-sm' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`}>
-                  <div className="font-bold text-sm text-slate-900">{i.flag} {i.name}</div>
-                  <div className="text-xs font-bold mt-1 text-emerald-700">{i.statusLabel}</div>
-                  <div className="text-xs text-slate-600 mt-1">{isRu ? 'Срок' : 'Строк'}: <strong>{i.timing}</strong></div>
-                  <div className="text-xs text-slate-600">{isRu ? 'Ожидаемый доход' : 'Очікуваний дохід'}: <strong>{i.salaryRange}</strong></div>
+                  <div className="font-bold text-sm text-slate-900">{i.flag} {isRu ? i.nameRu : i.name}</div>
+                  <div className="text-xs font-bold mt-1 text-emerald-700">{isRu ? i.statusLabelRu : i.statusLabel}</div>
+                  <div className="text-xs text-slate-600 mt-1">{isRu ? 'Срок' : 'Строк'}: <strong>{isRu ? i.timingRu : i.timing}</strong></div>
+                  <div className="text-xs text-slate-600">{isRu ? 'Ожидаемый доход' : 'Очікуваний дохід'}: <strong>{isRu ? i.salaryRangeRu : i.salaryRange}</strong></div>
                 </button>
               ))}
             </div>
@@ -205,8 +205,8 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
         <aside className="lg:col-span-5 bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl space-y-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">{isCheckRoute ? (isRu ? 'Проверка маршрута без автоматической сметы' : 'Перевірка маршруту без автоматичного кошторису') : (isRu ? `Предварительный расчет для ${workersCount} работников` : `Попередній розрахунок для ${workersCount} працівників`)}</span>
-            <h2 className="text-2xl font-black mt-2">{country.name}. {profession.title}</h2>
-            <p className="text-xs text-slate-400 mt-2">{country.statusLabel}. {isRu ? 'Срок' : 'Строк'}: {country.timing}.</p>
+            <h2 className="text-2xl font-black mt-2">{(isRu ? country.nameRu : country.name)}. {(isRu ? profession.titleRu : profession.title)}</h2>
+            <p className="text-xs text-slate-400 mt-2">{isRu ? country.statusLabelRu : country.statusLabel}. {isRu ? 'Срок' : 'Строк'}: {(isRu ? country.timingRu : country.timing)}.</p>
           </div>
           {isCheckRoute ? (
             <p className="text-sm text-slate-200 leading-relaxed">{isRu ? 'Цифровую смету по этой стране не показываем, чтобы не продавать непроверенный маршрут как готовый. Заявка сохранит ваш интерес, менеджер проверит легальный выезд именно на работу в Украину и предложит ближайшую проверенную альтернативу со сроком и сметой.' : 'Цифровий кошторис по цій країні не показуємо, щоб не продавати неперевірений маршрут як готовий. Заявка збереже ваш інтерес, менеджер перевірить легальний виїзд саме на роботу в Україну і запропонує найближчу перевірену альтернативу зі строком і кошторисом.'}</p>
@@ -230,7 +230,7 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
           </button>
         </aside>
       </div>
-      <QuotaBookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} profession={profession.title} country={country.name} workersCount={workersCount} calculatorSummary={summary} source={isRu ? 'calculator_ru' : 'calculator_full_cost'} />
+      <QuotaBookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} profession={(isRu ? profession.titleRu : profession.title)} country={(isRu ? country.nameRu : country.name)} workersCount={workersCount} calculatorSummary={summary} source={isRu ? 'calculator_ru' : 'calculator_full_cost'} />
     </div>
   );
 }

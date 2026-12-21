@@ -28,13 +28,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md
     <Link 
       href={isRu ? '/ru' : '/'} 
       className={`relative flex items-center gap-2.5 sm:gap-3 shrink-0 group select-none transition-all duration-300 min-h-[44px] ${className}`} 
-      title="Recruiter I Club — Міжнародний B2B Рекрутинг"
-      aria-label="Recruiter I Club — Головна сторінка"
+      title={isRu ? 'Recruiter I Club, международный B2B рекрутинг' : 'Recruiter I Club, міжнародний B2B рекрутинг'}
+      aria-label={isRu ? 'Recruiter I Club, главная страница' : 'Recruiter I Club, головна сторінка'}
     >
       <div className={`relative ${actualSize} shrink-0 drop-shadow-[0_2px_8px_rgba(217,119,6,0.3)] transition-transform duration-300 group-hover:scale-105`}>
         <Image
           src="/images/logo/riclub_gold_seal_3d.png"
-          alt="Recruiter I Club"
+          alt={isRu ? 'Логотип Recruiter I Club' : 'Логотип Recruiter I Club'}
           width={48}
           height={48}
           priority

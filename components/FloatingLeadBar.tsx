@@ -75,6 +75,8 @@ export default function FloatingLeadBar() {
               ? stableSessionId()
               : undefined,
           history: newMsgs.slice(-8),
+          locale: isRu ? 'ru' : 'uk',
+          page: pathname || '',
         }),
       });
       const data = await res.json();
@@ -120,7 +122,7 @@ export default function FloatingLeadBar() {
           </a>
         </div>
       )}
-      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 max-w-[390px] w-[calc(100%-2rem)]">
+      <div className={`fixed right-4 sm:bottom-5 sm:right-5 z-50 max-w-[390px] ${isOpen ? 'bottom-20 sm:bottom-5 w-[calc(100%-2rem)]' : 'bottom-20 sm:bottom-5 w-auto'} ${isModalOpen ? 'hidden' : ''}`}>
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
@@ -162,7 +164,7 @@ export default function FloatingLeadBar() {
                   onClick={() => { const next = !soundMuted; setSoundMuted(next); if (next) sessionStorage.setItem('riclub_sound_muted', '1'); else sessionStorage.removeItem('riclub_sound_muted'); }}
                   aria-label={isRu ? 'Звук ответа: включить или выключить' : 'Звук відповіді: увімкнути або вимкнути'}
                   title={isRu ? 'Один мягкий сигнал при первом ответе. Нажмите, чтобы выключить звук.' : 'Один м’який сигнал при першій відповіді. Натисніть, щоб вимкнути звук.'}
-                  className="px-2 py-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-[11px] font-bold transition cursor-pointer"
+                  className="px-2 py-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-[11px] font-bold transition cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {soundMuted ? (isRu ? 'Звук выкл' : 'Звук вимк') : (isRu ? 'Звук вкл' : 'Звук увімк')}
                 </button>

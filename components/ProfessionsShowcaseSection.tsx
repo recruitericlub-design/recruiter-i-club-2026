@@ -26,7 +26,7 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
       cat: 'Складская логистика',
       req: 'Требования и Trade-Test'
     },
-    'operator-chpu': {
+    'operatory-verstativ-chpk': {
       title: 'Операторы и наладчики станков с ЧПУ',
       desc: 'Квалифицированные станочники для машиностроительных и приборостроительных производств с высокими допусками.',
       cat: 'ЧПУ металлообработка',
@@ -74,7 +74,7 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
 
           <div>
             <Link 
-              href="/professions" 
+              href={isRu ? '/ru/professii' : '/professions'} 
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group whitespace-nowrap"
             >
               <span>{isRu ? 'Все специальности' : 'Всі спеціальності'}</span>
@@ -116,21 +116,21 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs mb-5">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500">{isRu ? 'Страны отбора:' : 'Країни відбору:'}</span>
-                      <strong className="text-slate-900">{prof.countries.join(', ')}</strong>
+                      <strong className="text-slate-900">{(isRu ? prof.countriesRu : prof.countries).join(', ')}</strong>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500">{isRu ? 'Ориентир. оклад:' : 'Орієнтовний оклад:'}</span>
-                      <strong className="text-emerald-700 font-bold">{prof.salaryRange}</strong>
+                      <strong className="text-emerald-700 font-bold">{isRu ? prof.salaryRangeRu : prof.salaryRange}</strong>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-slate-500">{isRu ? 'Ориентировочный срок:' : 'Орієнтовний строк:'}</span>
-                      <strong className="text-slate-900">{prof.timelineDays}</strong>
+                      <strong className="text-slate-900">{isRu ? prof.timelineRu : prof.timelineDays}</strong>
                     </div>
                   </div>
 
                   {/* Skills tags */}
                   <div className="flex flex-wrap gap-1.5 mb-6">
-                    {prof.skills.slice(0, 3).map((sk, idx) => (
+                    {(isRu ? prof.skillsRu : prof.skills).slice(0, 3).map((sk, idx) => (
                       <span key={idx} className="text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70 px-2 py-0.5 rounded-md">
                         {sk}
                       </span>
@@ -139,7 +139,7 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
                 </div>
 
                 <Link 
-                  href={`/professions/${prof.slug}`}
+                  href={isRu ? '/ru/professii' : `/professions/${prof.slug}`}
                   className="w-full py-3 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 group-hover:shadow-md"
                 >
                   <span>{isRu ? 'Требования и Trade-Test' : 'Вимоги та Trade-Test'}</span>
@@ -167,7 +167,7 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
             </div>
           </div>
           <Link 
-            href="/professions" 
+            href={isRu ? '/ru/professii' : '/professions'} 
             className="shrink-0 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition flex items-center gap-1"
           >
             <span>{isRu ? 'Перейти в полный каталог' : 'Перейти до повного каталогу'}</span>

@@ -1,4 +1,6 @@
+'use client';
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 
 interface SlavaUkrainiBadgeProps {
@@ -12,6 +14,7 @@ export const SlavaUkrainiBadge: React.FC<SlavaUkrainiBadgeProps> = ({
   className = '',
   withGlow = false,
 }) => {
+  const isRu = usePathname()?.startsWith('/ru');
   const sizeClasses = {
     sm: 'h-6 sm:h-7 w-auto',
     md: 'h-8 sm:h-9 w-auto',
@@ -21,7 +24,7 @@ export const SlavaUkrainiBadge: React.FC<SlavaUkrainiBadgeProps> = ({
   return (
     <div
       className={`inline-flex items-center select-none transition-transform duration-300 hover:scale-105 group ${className}`}
-      title="Слава Україні!"
+      title={isRu ? 'Слава Украине!' : 'Слава Україні!'}
     >
       <div
         className={`relative flex items-center justify-center ${
@@ -30,7 +33,7 @@ export const SlavaUkrainiBadge: React.FC<SlavaUkrainiBadgeProps> = ({
       >
         <Image
           src="/images/slava_ukraini_transparent.png"
-          alt="Слава Україні — Державний Герб та Гасло"
+          alt={isRu ? 'Слава Украине, государственный герб и девиз' : 'Слава Україні, державний герб та гасло'}
           width={188}
           height={70}
           priority

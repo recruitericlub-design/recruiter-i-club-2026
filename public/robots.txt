@@ -40,3 +40,5 @@ Disallow: /portal/
 
 # Sitemap
 Sitemap: https://www.recruiter-i.club/sitemap.xml
+Sitemap: https://www.recruiter-i.club/sitemap-ua.xml
+Sitemap: https://www.recruiter-i.club/sitemap-ru.xml

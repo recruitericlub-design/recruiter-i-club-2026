@@ -12,7 +12,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           year: '2026 ГОД',
           title: 'Завоз иностранцев и трудовые мигранты в Украину 2026: пошаговый алгоритм для работодателей',
           desc: 'Подбор, разрешения, визы D-04 и этапы оформления. Пакет под ключ от $500 за работника со всеми документами, зарплату и месячные расходы показываем отдельно.',
-          href: '/blog/zaviz-inozemtsiv-trudovi-mihranty-v-ukrainu-2026',
+          href: '/ru/blog',
           time: '8 мин чтения'
         },
         {
@@ -20,7 +20,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           year: 'СМЕТА ОНЛАЙН',
           title: 'Калькулятор предварительной стоимости найма',
           desc: 'Пакет под ключ от $500 со всеми документами, государственный сбор уже внутри пакета, плюс честный список расходов, которые подтверждаются в смете.',
-          href: '/calculator',
+          href: '/ru/kalkulyator',
           time: '2 мин расчет'
         },
         {
@@ -28,7 +28,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           year: 'ПРАКТИКА ЦЕХА',
           title: 'Как преодолеть языковой барьер с рабочими из Азии: модель «Управление 360»',
           desc: 'Руководство для мастеров цеха: двуязычные бригадиры, визуальный менеджмент 5S, аудио-переводчики и отсутствие брака.',
-          href: '/blog/adaptation-overcoming-language-barrier-on-production',
+          href: '/ru/blog/yazykovoy-barer-uzbekistan-ili-indiya-zarplata',
           time: '6 мин чтения'
         }
       ]
@@ -79,7 +79,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
           </div>
           <div>
             <Link 
-              href="/blog" 
+              href={isRu ? '/ru/blog' : '/blog'} 
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group"
             >
               <span>{isRu ? `Все статьи (${articlesData.length})` : `Всі статті (${articlesData.length})`}</span>
@@ -129,7 +129,7 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
               </p>
             </div>
             <Link
-              href="/calculator"
+              href={isRu ? '/ru/kalkulyator' : '/calculator'}
               className="text-xs font-bold px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors self-start sm:self-auto shrink-0 shadow-sm"
             >
               {isRu ? 'Онлайн-калькулятор сметы ➔' : 'Онлайн-калькулятор кошторису ➔'}
@@ -138,50 +138,50 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
             <Link 
-              href="/documents/work-permit" 
+              href={isRu ? '/ru/razreshenie-na-rabotu-inostrantsu' : '/documents/work-permit'} 
               className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/60 transition-colors flex flex-col font-medium"
             >
-              <span className="text-[10px] text-slate-400 font-mono">ДЕРЖПРАЦІ</span>
+              <span className="text-[10px] text-slate-400 font-mono">{isRu ? 'ГОСТРУД' : 'ДЕРЖПРАЦІ'}</span>
               <span className="font-bold text-slate-900 mt-1">{isRu ? 'Разрешение ГЦЗ' : 'Дозвіл ДЦЗ'}</span>
             </Link>
 
             <Link 
-              href="/documents/visa-d" 
+              href={isRu ? '/ru/viza-d04' : '/documents/visa-d'} 
               className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/60 transition-colors flex flex-col font-medium"
             >
-              <span className="text-[10px] text-slate-400 font-mono">МЗС УКРАЇНИ</span>
+              <span className="text-[10px] text-slate-400 font-mono">{isRu ? 'МИД УКРАИНЫ' : 'МЗС УКРАЇНИ'}</span>
               <span className="font-bold text-slate-900 mt-1">{isRu ? 'Рабочая виза D-04' : 'Робоча віза D-04'}</span>
             </Link>
 
             <Link 
-              href="/documents/vnzh" 
+              href={isRu ? '/ru/vid-na-zhitelstvo' : '/documents/vnzh'} 
               className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/60 transition-colors flex flex-col font-medium"
             >
-              <span className="text-[10px] text-slate-400 font-mono">ДМС УКРАЇНИ</span>
-              <span className="font-bold text-slate-900 mt-1">{isRu ? 'Посвідка ВНЖ' : 'Посвідка ВНЖ'}</span>
+              <span className="text-[10px] text-slate-400 font-mono">{isRu ? 'ГМС УКРАИНЫ' : 'ДМС УКРАЇНИ'}</span>
+              <span className="font-bold text-slate-900 mt-1">{isRu ? 'Вид на жительство' : 'Посвідка ВНЖ'}</span>
             </Link>
 
             <Link 
-              href="/industries/vyrobnytstvo" 
+              href={isRu ? '/ru/proizvodstvo' : '/industries/vyrobnytstvo'} 
               className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/60 transition-colors flex flex-col font-medium"
             >
-              <span className="text-[10px] text-slate-400 font-mono">ГАЛУЗЬ №1</span>
+              <span className="text-[10px] text-slate-400 font-mono">{isRu ? 'ОТРАСЛЬ №1' : 'ГАЛУЗЬ №1'}</span>
               <span className="font-bold text-slate-900 mt-1">{isRu ? 'Производство' : 'Виробництво'}</span>
             </Link>
 
             <Link 
-              href="/industries/lohistyka" 
+              href={isRu ? '/ru/logistika' : '/industries/lohistyka'} 
               className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/60 transition-colors flex flex-col font-medium"
             >
-              <span className="text-[10px] text-slate-400 font-mono">ГАЛУЗЬ №2</span>
+              <span className="text-[10px] text-slate-400 font-mono">{isRu ? 'ОТРАСЛЬ №2' : 'ГАЛУЗЬ №2'}</span>
               <span className="font-bold text-slate-900 mt-1">{isRu ? 'Склады / Логистика' : 'Склади / Логістика'}</span>
             </Link>
 
             <Link 
-              href="/industries/budivnytstvo" 
+              href={isRu ? '/ru/stroitelstvo' : '/industries/budivnytstvo'} 
               className="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200/60 transition-colors flex flex-col font-medium"
             >
-              <span className="text-[10px] text-slate-400 font-mono">ГАЛУЗЬ №3</span>
+              <span className="text-[10px] text-slate-400 font-mono">{isRu ? 'ОТРАСЛЬ №3' : 'ГАЛУЗЬ №3'}</span>
               <span className="font-bold text-slate-900 mt-1">{isRu ? 'Строительство' : 'Будівництво'}</span>
             </Link>
           </div>
