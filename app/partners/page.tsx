@@ -14,12 +14,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Recruitment Partner Ukraine | Recruiter I Club',
-    description: 'Licensed partner agencies send workers to Ukraine legally: Uzbekistan from $900, India $550-600, Azerbaijan test direction.',
+    description: 'Licensed partner agencies send workers to Ukraine legally: Uzbekistan, India and Azerbaijan test direction. Conditions discussed individually after licence check.',
     url: 'https://www.recruiter-i.club/partners',
     siteName: 'Recruiter I Club',
     locale: 'en_US',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', title: 'Recruitment Partner Ukraine | Recruiter I Club', description: 'Licensed partner agencies send workers to Ukraine legally. Conditions discussed individually after licence check.' },
 };
 
 export default function PartnersPage() {

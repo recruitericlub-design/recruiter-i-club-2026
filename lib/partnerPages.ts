@@ -6,7 +6,7 @@ export interface PartnerCountry {
   ruSlug: string;
   name: Record<PartnerLocale, string>;
   status: Record<PartnerLocale, string>;
-  salary: Record<PartnerLocale, string>;
+  conditions: Record<PartnerLocale, string>;
   timing: Record<PartnerLocale, string>;
   intro: Record<PartnerLocale, string>;
   points: Record<PartnerLocale, string[]>;
@@ -19,22 +19,22 @@ export const PARTNER_COUNTRIES: PartnerCountry[] = [
     ruSlug: 'uzbekistan',
     name: { en: 'Uzbekistan', ru: 'Узбекистан' },
     status: { en: 'Active route, first priority', ru: 'Активный маршрут, первый приоритет' },
-    salary: { en: 'from $900 per month', ru: 'от $900 в месяц' },
+    conditions: { en: 'Discussed individually after licence check', ru: 'Обсуждаются индивидуально после проверки лицензии' },
     timing: { en: '20-45 days for a standard order', ru: '20-45 дней на обычный заказ' },
     intro: {
-      en: 'Uzbek builders and general workers are our strongest route into Ukraine. Shared working language with Ukrainian foremen, familiar construction norms and ready brigades make adaptation faster. We are looking for licensed agencies that test skills properly and tell candidates the truth about Ukraine, salary, region and housing before anyone travels.',
-      ru: 'Строители и разнорабочие из Узбекистана наш самый сильный маршрут в Украину. Общая рабочая мова с украинскими мастерами, похожие строительные нормы и готовые бригады ускоряют адаптацию. Ищем лицензированные агентства, которые честно тестируют навыки и до выезда говорят кандидату правду про Украину, зарплату, регион и жилье.',
+      en: 'Uzbek builders and general workers are our strongest route into Ukraine. Shared working language with Ukrainian foremen, familiar construction norms and ready brigades make adaptation faster. We are looking for licensed agencies that test skills properly and tell candidates the truth about Ukraine, the specific job, region and housing before anyone travels.',
+      ru: 'Строители и разнорабочие из Узбекистана наш самый сильный маршрут в Украину. Общая рабочая мова с украинскими мастерами, похожие строительные нормы и готовые бригады ускоряют адаптацию. Ищем лицензированные агентства, которые честно тестируют навыки и до выезда говорят кандидату правду про Украину, конкретную работу, регион и жилье.',
     },
     points: {
       en: [
-        'Salary expectation from $900 per month. Below that, a good Uzbek worker will choose another country.',
+        'Conditions are discussed individually after the licence check and a specific employer request.',
         'Standard timing is 20-45 days. A 21 day case happened under ideal conditions, it is not a promise for every order.',
         'Skills are tested and interviewed in the candidate native language before the employer sees the person.',
         'Our own person meets the group in Chisinau, Moldova, and helps with the onward route to Ukraine.',
         'Housing standard is maximum four people per room, with kitchen, shower and toilet.',
       ],
       ru: [
-        'Ожидаемый доход от $900 в месяц. Дешевле хороший узбекский работник выберет другую страну.',
+        'Условия обсуждаются индивидуально после проверки лицензии и конкретного запроса работодателя.',
         'Обычный срок 20-45 дней. Кейс за 21 день был при идеальных условиях, это не обещание на каждый заказ.',
         'Навыки тестируем и собеседование ведем на родном языке кандидата до показа работодателю.',
         'Свой человек встречает группу в Кишиневе и помогает с дальнейшим маршрутом в Украину.',
@@ -42,8 +42,8 @@ export const PARTNER_COUNTRIES: PartnerCountry[] = [
       ],
     },
     licence: {
-      en: 'We check the agency licence in the Uzbekistan Migration Agency registry: name, address, director and status must match. No licence shown, no money discussion.',
-      ru: 'Проверяем лицензию агентства по реестру Миграционного агентства Узбекистана: название, адрес, директор и статус должны совпадать. Без показанной лицензии разговоров о деньгах нет.',
+      en: 'We check the agency licence in the Uzbekistan Migration Agency registry: name, address, director and status must match. No licence shown, no partnership discussion.',
+      ru: 'Проверяем лицензию агентства по реестру Миграционного агентства Узбекистана: название, адрес, директор и статус должны совпадать. Без показанной лицензии разговора о партнерстве нет.',
     },
   },
   {
@@ -51,24 +51,24 @@ export const PARTNER_COUNTRIES: PartnerCountry[] = [
     ruSlug: 'indiya',
     name: { en: 'India', ru: 'Индия' },
     status: { en: 'Active route', ru: 'Активный маршрут' },
-    salary: { en: '$550-600 per month for general work', ru: '$550-600 в месяц за общие работы' },
+    conditions: { en: 'Discussed individually after licence check', ru: 'Обсуждаются индивидуально после проверки лицензии' },
     timing: { en: '8-13 weeks for a standard order', ru: '8-13 недель на обычный заказ' },
     intro: {
-      en: 'Indian workers fit Ukrainian production, warehouses and packing lines well when the group has an English-speaking senior who helps the foreman. We work only with properly registered recruiting agents and candidates who agree to a specific job, salary, region and housing before we propose them to an employer.',
-      ru: 'Работники из Индии хорошо заходят на украинское производство, склады и упаковку, когда в группе есть англоязычный старший для связи с мастером. Работаем только с правильно зарегистрированными рекрутинговыми агентами и кандидатами, которые согласились на конкретную работу, зарплату, регион и жилье до предложения работодателю.',
+      en: 'Indian workers fit Ukrainian production, warehouses and packing lines well when the group has an English-speaking senior who helps the foreman. We work only with properly registered recruiting agents and candidates who agree to a specific job, region, housing and conditions before we propose them to an employer.',
+      ru: 'Работники из Индии хорошо заходят на украинское производство, склады и упаковку, когда в группе есть англоязычный старший для связи с мастером. Работаем только с правильно зарегистрированными рекрутинговыми агентами и кандидатами, которые согласились на конкретную работу, регион, жилье и условия до предложения работодателю.',
     },
     points: {
       en: [
-        'General work starts around $550-600 per month. Skilled trades are priced by profession, not by the general rate.',
+        'Conditions are discussed individually after the licence check and a specific employer request.',
         'Standard timing is 8-13 weeks, including the work permit and the D-04 work visa stage.',
-        'One English-speaking senior in the group is cheaper and calmer than paying a language premium for every worker.',
+        'One English-speaking senior in the group is calmer for the foreman and the group.',
         'Warning from practice: a three-month work permit can expire before the visa appointment. We normally start with a six-month permit.',
         'No tourist visa instead of a work visa. The candidate knows it is Ukraine, not Europe instead of Ukraine.',
       ],
       ru: [
-        'Общие работы от $550-600 в месяц. Квалифицированные профессии считаем по профессии, а не по общей ставке.',
+        'Условия обсуждаются индивидуально после проверки лицензии и конкретного запроса работодателя.',
         'Обычный срок 8-13 недель, включая разрешение на работу и этап рабочей визы D-04.',
-        'Один англоязычный старший в группе дешевле и спокойнее, чем переплата за язык каждому работнику.',
+        'Один англоязычный старший в группе спокойнее для мастера и группы.',
         'Предупреждение из практики: разрешение на три месяца может истечь раньше записи в визовый центр. Обычно начинаем с разрешения на шесть месяцев.',
         'Никакой туристической визы вместо рабочей. Кандидат знает, что едет в Украину, а не в Европу вместо Украины.',
       ],
@@ -83,31 +83,31 @@ export const PARTNER_COUNTRIES: PartnerCountry[] = [
     ruSlug: 'azerbaydzhan',
     name: { en: 'Azerbaijan', ru: 'Азербайджан' },
     status: { en: 'Test direction, no mass flow promise', ru: 'Тестовое направление, без обещания массового потока' },
-    salary: { en: 'builder $900-1000, qualified $1100-1300 per month', ru: 'строитель $900-1000, квалифицированный $1100-1300 в месяц' },
+    conditions: { en: 'Discussed individually for a test group', ru: 'Обсуждаются индивидуально по тестовой группе' },
     timing: { en: 'Timing confirmed per test group', ru: 'Срок подтверждаем по тестовой группе' },
     intro: {
-      en: 'Azerbaijan is a test direction for us, and we say it plainly. Salaries at home are higher than in India, and workers usually choose Russia or Turkey. Ukraine can work only with a clearly higher salary, legal direct employment, housing and a safe region. We start with a small test group and honest numbers.',
-      ru: 'Азербайджан для нас тестовое направление, говорим прямо. Зарплаты дома выше индийских, а работники привыкли выбирать Россию и Турцию. Украина сработает только при заметно большей зарплате, легальном прямом оформлении, жилье и безопасном регионе. Начинаем с небольшой тестовой группы и честных цифр.',
+      en: 'Azerbaijan is a test direction for us, and we say it plainly. Workers usually choose familiar routes. Ukraine can work only with legal direct employment, housing, a safe region and conditions agreed for a specific employer request. We start with a small test group.',
+      ru: 'Азербайджан для нас тестовое направление, говорим прямо. Работники привыкли выбирать знакомые маршруты. Украина сработает только при легальном прямом оформлении, жилье, безопасном регионе и условиях под конкретный запрос работодателя. Начинаем с небольшой тестовой группы.',
     },
     points: {
       en: [
-        'Test salary level: general worker and builder $900-1000, qualified welder, monolith worker, tiler or electrician $1100-1300 per month.',
-        'Below $900 we do not sell Azerbaijan as a mass route. That level does not beat the home market plus the war risk.',
+        'Conditions are discussed individually after registration check and a specific employer request.',
+        'We do not sell Azerbaijan as a mass route. The test group comes first, then real retention and employer feedback.',
         'Strong fits: construction and finishing, welders, electricians, drivers, cooks, logistics and production.',
         'Safe regions only. We refuse dangerous and frontline orders, for every country.',
         'No mass flow promise. First a test order from three people, then we look at real retention and employer feedback.',
       ],
       ru: [
-        'Тестовый уровень зарплаты: разнорабочий и строитель $900-1000, квалифицированный сварщик, монолитчик, плиточник или электрик $1100-1300 в месяц.',
-        'Ниже $900 Азербайджан как массовый маршрут не продаем. Этот уровень не перекрывает домашний рынок и военный риск.',
+        'Условия обсуждаются индивидуально после проверки регистрации и конкретного запроса работодателя.',
+        'Азербайджан как массовый маршрут не продаем. Сначала тестовая группа, потом реальное удержание и отзыв работодателя.',
         'Сильные профессии: строительство и отделка, сварщики, электрики, водители, повара, логистика и производство.',
         'Только безопасные регионы. Опасные и прифронтовые заказы отказываем по всем странам.',
         'Массовый поток не обещаем. Сначала тестовый заказ от трех человек, потом смотрим реальное удержание и отзыв работодателя.',
       ],
     },
     licence: {
-      en: 'We check agency registration, who pays and at what stage, and whether candidates are real. Agencies selling a Europe promise instead of Ukraine are not our partners.',
-      ru: 'Проверяем регистрацию агентства, кто платит и на каком этапе, и реальные ли кандидаты. Агентства, продающие обещание Европы вместо Украины, не наши партнеры.',
+      en: 'We check agency registration and whether candidates are real. Agencies selling a Europe promise instead of Ukraine are not our partners.',
+      ru: 'Проверяем регистрацию агентства и реальные ли кандидаты. Агентства, продающие обещание Европы вместо Украины, не наши партнеры.',
     },
   },
 ];

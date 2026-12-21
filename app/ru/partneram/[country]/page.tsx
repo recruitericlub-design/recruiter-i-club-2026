@@ -15,9 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ country: 
   const enUrl = `https://www.recruiter-i.club${partnerCountryPath(country, 'en')}`;
   return {
     title: `Партнерство кадровое агентство Украина: ${country.name.ru} | Работники в Украину`,
-    description: `Агентствам ${country.name.ru}: зарплата ${country.salary.ru}, срок ${country.timing.ru}. Прямое оформление в Украине, разрешение на шесть месяцев, жилье максимум четверо в комнате, тестовый заказ от трех.`,
+    description: `Агентствам ${country.name.ru}: условия обсуждаются индивидуально, срок ${country.timing.ru}. Прямое оформление в Украине, разрешение на шесть месяцев, жилье максимум четверо в комнате, тестовый заказ от трех.`,
     alternates: { canonical: url, languages: { en: enUrl, 'ru-UA': url, 'x-default': enUrl } },
-    openGraph: { title: `Партнерство для агентств: ${country.name.ru}`, description: `Зарплата ${country.salary.ru}. Срок ${country.timing.ru}.`, url, siteName: 'Recruiter I Club', locale: 'ru_UA', type: 'website' },
+twitter: { card: 'summary_large_image', title: `Партнерство для агентств: ${country.name.ru}`, description: 'Условия обсуждаются индивидуально после проверки лицензии.' },
+    openGraph: { title: `Партнерство для агентств: ${country.name.ru}`, description: `Условия обсуждаются индивидуально. Срок ${country.timing.ru}.`, url, siteName: 'Recruiter I Club', locale: 'ru_UA', type: 'website' },
   };
 }
 

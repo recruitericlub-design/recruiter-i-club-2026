@@ -9,8 +9,8 @@ import { parseUkDate } from '@/lib/ukDate';
 import { LANGUAGE_PAIRS } from '@/lib/languagePairs';
 import { PARTNER_PAIRS } from '@/lib/partnerPages';
 
-// Single source for sitemap.xml, sitemap-ua.xml and sitemap-ru.xml.
-export function getSitemapEntries(locale?: 'uk' | 'ru'): MetadataRoute.Sitemap {
+// Single source for sitemap.xml, sitemap-ua.xml, sitemap-ru.xml and sitemap-en.xml.
+export function getSitemapEntries(locale?: 'uk' | 'ru' | 'en'): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.recruiter-i.club';
   // Honest lastmod: static pages use the last known content refresh
   // (matches the newest article date), articles use their own dates.
@@ -113,7 +113,9 @@ export function getSitemapEntries(locale?: 'uk' | 'ru'): MetadataRoute.Sitemap {
   return entries.filter((entry) => {
     const path = entry.url.replace(baseUrl, '') || '/';
     const isRu = path === '/ru' || path.startsWith('/ru/');
-    return locale === 'ru' ? isRu : !isRu;
+    const isEnPartner = path === '/partners' || path.startsWith('/partners/');
+    if (locale === 'en') return isEnPartner;
+    return locale === 'ru' ? isRu : !isRu && !isEnPartner;
   });
 }
 
@@ -121,7 +123,7 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-export function renderSitemapXml(locale?: 'uk' | 'ru'): string {
+export function renderSitemapXml(locale?: 'uk' | 'ru' | 'en'): string {
   const urls = getSitemapEntries(locale).map((entry) => {
     const lastmod = entry.lastModified instanceof Date ? entry.lastModified.toISOString() : entry.lastModified;
     const alternates = entry.alternates?.languages

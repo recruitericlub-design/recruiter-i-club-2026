@@ -3,7 +3,7 @@ import PartnerPage from '@/components/PartnerPage';
 
 export const metadata: Metadata = {
   title: 'Партнерство для агентств | Работники в Украину для агентств',
-  description: 'Партнерство кадровых агентств с Recruiter I Club: Узбекистан от $900 и 20-45 дней, Индия $550-600 и 8-13 недель, Азербайджан тестовое направление. Прямое оформление, разрешение на шесть месяцев, тестовый заказ от трех.',
+  description: 'Партнерство кадровых агентств с Recruiter I Club: Узбекистан 20-45 дней, Индия 8-13 недель, Азербайджан тестовое направление. Условия обсуждаются индивидуально после проверки лицензии.',
   alternates: {
     canonical: 'https://www.recruiter-i.club/ru/partneram',
     languages: {
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     locale: 'ru_UA',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image', title: 'Партнерство для агентств | Recruiter I Club', description: 'Кадровые агентства: работники в Украину легально. Условия обсуждаются индивидуально после проверки лицензии.' },
 };
 
 export default function RuPartnersPage() {
