@@ -15,8 +15,8 @@ import { RU_PAGES } from '@/lib/ruPages';
 import ReliabilitySection from '@/components/ReliabilitySection';
 
 export const metadata: Metadata = {
-  title: 'Подбор и завоз иностранцев на работу в Украину — Трудовые мигранты под ключ',
-  description: 'Подбор иностранных работников в Украину из Узбекистана, Индии и Бангладеш для производств, строек и складов. Непал и Филиппины проверяем под запрос. Сроки: Узбекистан 4–7 недель, Индия 8–12 недель, Бангладеш 8–14 недель.',
+  title: 'Подбор и завоз иностранцев на работу в Украину: Трудовые мигранты под ключ',
+  description: 'Подбор иностранных работников в Украину из Узбекистана, Индии и Бангладеш для производств, строек и складов. Непал и Филиппины проверяем под запрос. Сроки: Узбекистан 20–45 дней, Индия 8–13 недель, Бангладеш 8–14 недель.',
   keywords: 'подбор иностранцев на работу в украину, завоз иностранцев, завоз трудовых мигрантов, трудоустройство иностранцев в украине, импорт рабочей силы в украину, рабочие из узбекистана, сварщики mig mag из индии, разрешение на работу для иностранцев украина, статья 23 зу мобилизация, recruiter i club',
   alternates: {
     canonical: 'https://www.recruiter-i.club/ru',
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
         url: 'https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012',
         width: 1200,
         height: 630,
-        alt: 'Recruiter I Club — Подбор и завоз персонала из Азии под ключ',
+        alt: 'Recruiter I Club: Подбор и завоз персонала из Азии под ключ',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Подбор и завоз персонала из Азии в Украину — Recruiter I Club',
+    title: 'Подбор и завоз персонала из Азии в Украину: Recruiter I Club',
     description: 'Подбор работников из Узбекистана, Индии и Бангладеш для производств, строек и складов. Непал и Филиппины проверяем под запрос. иностранные граждане не являются военнообязанными по ст. 23 закона. Пакет под ключ от $500 со всеми документами, финальный расчет после приезда и выхода работника на работу.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012'],
   },
@@ -94,6 +94,7 @@ export default function RussianHomePage() {
         <HeroSection locale="ru" />
         <TrustStatsStrip locale="ru" />
         <ReliabilitySection locale="ru" />
+        <ChronicleSection locale="ru" />
 
         {/* 2. Candidate Catalog & Live Trade Tests */}
         <div id="catalog">
@@ -103,14 +104,10 @@ export default function RussianHomePage() {
         {/* 2.5. Professions & Specializations Programmatic Showcase */}
         <ProfessionsShowcaseSection locale="ru" />
 
-        {/* 3. CRM Employer Portal Simulator */}
-        <PortalPreviewSection locale="ru" />
-
-        {/* 4. Guarantees & Article 23 Legal Immunity */}
         <GuaranteesSection locale="ru" />
 
-        {/* 5. 21-Day Turnkey Chronicle & Process */}
-        <ChronicleSection locale="ru" />
+        {/* 3. CRM Employer Portal Simulator */}
+        <PortalPreviewSection locale="ru" />
 
         {/* 6. Executive Founders & International Testing Hubs */}
         <TeamSection locale="ru" />

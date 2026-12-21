@@ -37,13 +37,13 @@ export const metadata: Metadata = {
         url: 'https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012',
         width: 1200,
         height: 630,
-        alt: 'Recruiter I Club — Підбір та завіз персоналу з Азії під ключ',
+        alt: 'Recruiter I Club: Підбір та завіз персоналу з Азії під ключ',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Підбір та завіз персоналу з Азії в Україну — Recruiter I Club',
+    title: 'Підбір та завіз персоналу з Азії в Україну: Recruiter I Club',
     description: 'Підбір працівників з Узбекистану, Індії та Бангладеш для виробництв, складів і будівництва. Непал і Філіппіни перевіряємо під запит. Пакет під ключ від $500 з усіма документами, фінальний розрахунок після приїзду і виходу працівника на роботу.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012'],
   },
@@ -122,7 +122,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://www.recruiter-i.club/#website',
       'url': 'https://www.recruiter-i.club/',
-      'name': 'Recruiter I Club — Платформа підбору робітничої сили з Азії',
+      'name': 'Recruiter I Club: Платформа підбору робітничої сили з Азії',
       'inLanguage': 'uk-UA',
     },
     {
@@ -171,10 +171,13 @@ export default function HomePage() {
         {/* 1. Hero Pitch & Profession Cluster */}
         <HeroSection />
 
-        {/* 1.5. Trust stats strip — key proof points above the fold */}
+        {/* 1.5. Trust stats strip: key proof points above the fold */}
         <TrustStatsStrip />
 
         <ReliabilitySection />
+
+        {/* Case first: 21-day example beside the ordinary range */}
+        <ChronicleSection />
 
         {/* 2. Candidate Catalog & Live Trade Tests */}
         <div id="catalog">
@@ -184,16 +187,13 @@ export default function HomePage() {
         {/* 2.5. Professions & Specializations Programmatic Showcase */}
         <ProfessionsShowcaseSection />
 
+        {/* Guarantees and free replacement before the lead block */}
+        <GuaranteesSection />
+
         <SeoLeadSection />
 
         {/* 3. CRM Employer Portal Simulator */}
         <PortalPreviewSection />
-
-        {/* 4. Guarantees & Article 23 Legal Immunity */}
-        <GuaranteesSection />
-
-        {/* 5. 21-Day Turnkey Chronicle & Process */}
-        <ChronicleSection />
 
         {/* 6. Executive Founders & International Testing Hubs */}
         <TeamSection />

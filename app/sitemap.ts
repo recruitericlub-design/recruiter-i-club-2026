@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (matches the newest article date), articles use their own dates.
   // The old `new Date()` made every page look "updated today", which
   // crawlers learn to ignore.
-  const siteUpdated = new Date('2026-12-18T00:00:00+02:00');
+  const siteUpdated = new Date('2026-12-21T00:00:00+02:00');
   const now = siteUpdated;
 
   const staticPages = [

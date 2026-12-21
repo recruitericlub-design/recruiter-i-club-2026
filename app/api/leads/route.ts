@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     const data = await request.json();
 
     // Honeypot anti-spam: the hidden "website" field is invisible to humans.
-    // Bots fill it — silently return success without touching the CRM so
+    // Bots fill it: silently return success without touching the CRM so
     // attackers can't tell they were filtered.
     if (data.website && String(data.website).trim() !== '') {
       return NextResponse.json({ success: true });
@@ -36,7 +36,12 @@ export async function POST(request: NextRequest) {
       source: data.source || 'ai_workforce_audit',
       ip: request.headers.get('x-forwarded-for') || '127.0.0.1',
       createdAt: new Date().toISOString(),
-      status: 'NEW_UNPROCESSED'
+      status: data.stage === 2 ? 'READY_DETAILED' : 'NEW_STAGE1_SAVED',
+      stage: data.stage === 2 ? 2 : 1,
+      salaryOffer: data.salaryOffer || '',
+      housing: data.housing || '',
+      peoplePerRoom: data.peoplePerRoom || '',
+      schedule: data.schedule || ''
     };
 
     const parsedHeadcount = parseInt(String(data.headcount || data.workersNeeded || '').replace(/\D/g, '')) || 0;
@@ -96,11 +101,21 @@ export async function POST(request: NextRequest) {
 
       const responsible = await dbQuery(`SELECT id FROM "User" WHERE "isDeleted" = false LIMIT 1`);
       const responsibleId = responsible.rows[0]?.id;
+      let savedDealId: string | null = null;
+      const incomingDealId = String(data.dealId || data.leadId || '');
+      if (leadRecord.stage === 2 && /^[0-9a-f-]{36}$/i.test(incomingDealId)) {
+        const existing = await dbQuery(`SELECT "customFields" FROM "Deal" WHERE id = $1 LIMIT 1`, [incomingDealId]);
+        if (existing.rows.length > 0) {
+          const prev = typeof existing.rows[0].customFields === 'object' && existing.rows[0].customFields ? existing.rows[0].customFields : {};
+          await dbQuery(`UPDATE "Deal" SET "customFields" = $2, "updatedAt" = NOW() WHERE id = $1`, [incomingDealId, JSON.stringify({ ...prev, stage: 2, readiness: 'READY_DETAILED', salaryOffer: leadRecord.salaryOffer, housing: leadRecord.housing, peoplePerRoom: leadRecord.peoplePerRoom, schedule: leadRecord.schedule, desiredStart: leadRecord.desiredStart })]);
+          savedDealId = incomingDealId;
+        }
+      }
 
-      if (pipeId && stageId) {
-        await dbQuery(
+      if (!savedDealId && pipeId && stageId) {
+        const dealRes = await dbQuery(
           `INSERT INTO "Deal" (id, title, budget, "pipelineId", "stageId", "companyId", "contactId", "responsibleId", "createdAt", "updatedAt", "isDeleted", "customFields")
-           VALUES (gen_random_uuid(), $1, 0, $2, $3, $4, $5, $6, NOW(), NOW(), false, $7)`,
+           VALUES (gen_random_uuid(), $1, 0, $2, $3, $4, $5, $6, NOW(), NOW(), false, $7) RETURNING id`,
           [
             `Заявка з сайту: ${leadRecord.name} (${leadRecord.company}) [${leadRecord.workersNeeded} робітників]`,
             pipeId,
@@ -121,11 +136,19 @@ export async function POST(request: NextRequest) {
               calculatorSummary: leadRecord.calculatorSummary,
               consent: leadRecord.consent,
               page: leadRecord.page,
-              ip: leadRecord.ip
+              ip: leadRecord.ip,
+              stage: leadRecord.stage,
+              readiness: leadRecord.status,
+              salaryOffer: leadRecord.salaryOffer,
+              housing: leadRecord.housing,
+              peoplePerRoom: leadRecord.peoplePerRoom,
+              schedule: leadRecord.schedule
             })
           ]
         );
+        savedDealId = dealRes.rows[0]?.id || null;
       }
+      (leadRecord as unknown as { dealId?: string }).dealId = savedDealId || undefined;
       console.log(`[Neon DB Lead Persisted] ID: ${leadRecord.id} | Phone: ${cleanPhone}`);
     } catch (dbErr) {
       console.warn('[Neon DB Lead Save Warning]:', dbErr);
@@ -154,6 +177,7 @@ export async function POST(request: NextRequest) {
             leadRecord.messenger ? `Зручний зв'язок: ${leadRecord.messenger}` : '',
             leadRecord.candidateName ? `Кандидат: ${leadRecord.candidateName}` : '',
             leadRecord.calculatorSummary || '',
+            leadRecord.stage === 2 ? `Етап 2: зарплата ${leadRecord.salaryOffer || 'не вказано'}, житло ${leadRecord.housing || 'не вказано'}, людей у кімнаті ${leadRecord.peoplePerRoom || 'не вказано'}, графік ${leadRecord.schedule || 'не вказано'}` : 'Етап 1 збережено, деталі другого кроку ще не заповнені',
             `Джерело: ${leadRecord.source}`,
           ].filter(Boolean).join('. '),
           utm_source: data.utm_source || 'Next.js API Gateway',
@@ -168,6 +192,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       leadId: leadRecord.id,
+      dealId: (leadRecord as unknown as { dealId?: string }).dealId || '',
+      stage: leadRecord.stage,
+      readiness: leadRecord.status,
       message: 'Заявку успішно збережено в системі Recruiter I Club',
       founderAssigned: 'Роман Яновський & Станіслав Лухменко',
       telegramLink: `https://t.me/RecruiterIClub?text=${encodeURIComponent(`Доброго дня! Я щойно зробив запит для компанії ${leadRecord.company || ''} (${leadRecord.workersNeeded} працівників). Номер заявки: ${leadRecord.id}`)}`,

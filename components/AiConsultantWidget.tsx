@@ -11,6 +11,25 @@ interface Message {
   quickReplies?: string[];
 }
 
+
+function stableSessionId() {
+  let id = sessionStorage.getItem('riclub_portal_session_id');
+  if (!id) { id = 'portal_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sessionStorage.setItem('riclub_portal_session_id', id); }
+  return id;
+}
+function playReplySoundOnce() {
+  // One soft WhatsApp signal per session, only after the visitor interacted,
+  // never while the lead form is open, and never if sound was muted.
+  try {
+    if (sessionStorage.getItem('riclub_sound_played') || sessionStorage.getItem('riclub_sound_muted')) return;
+    if ((window as unknown as { __riclubLeadFormOpen?: boolean }).__riclubLeadFormOpen) return;
+    sessionStorage.setItem('riclub_sound_played', '1');
+    const snd = new Audio('/audio/whatsapp_notification.mp3');
+    snd.volume = 0.5;
+    snd.play().catch(() => {});
+  } catch { /* sound is optional */ }
+}
+
 export default function AiConsultantWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -22,6 +41,7 @@ export default function AiConsultantWidget() {
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(() => typeof window !== 'undefined' && !!sessionStorage.getItem('riclub_sound_muted'));
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentModel, setCurrentModel] = useState('Gemini 2.5 Flash');
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -50,18 +70,14 @@ export default function AiConsultantWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: query,
-          sessionId: typeof window !== 'undefined' ? (sessionStorage.getItem('riclub_portal_session_id') || 'portal_' + Date.now()) : undefined,
+          sessionId: typeof window !== 'undefined' ? (stableSessionId()) : undefined,
           history: newMessages.slice(-10),
         })
       });
 
       const data = await res.json();
       if (data.reply) {
-        try {
-          const snd = new Audio('/audio/whatsapp_notification.mp3');
-          snd.volume = 0.95;
-          snd.play().catch(() => {});
-        } catch (e) {}
+        playReplySoundOnce();
 
         setMessages([
           ...newMessages,
@@ -117,6 +133,14 @@ export default function AiConsultantWidget() {
 
         {/* API Key configuration toggle & Quota Button */}
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => { const next = !soundMuted; setSoundMuted(next); if (next) sessionStorage.setItem('riclub_sound_muted', '1'); else sessionStorage.removeItem('riclub_sound_muted'); }}
+            aria-label="Звук відповіді: увімкнути або вимкнути"
+            title="Один м’який сигнал при першій відповіді. Натисніть, щоб вимкнути звук."
+            className="px-2 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 text-[11px] font-bold transition"
+          >
+            {soundMuted ? 'Звук вимк' : 'Звук увімк'}
+          </button>
           <button
             onClick={() => setIsModalOpen(true)}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-amber-500/20"
