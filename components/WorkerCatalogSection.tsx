@@ -270,8 +270,23 @@ const CANDIDATES: WorkerCandidate[] = [
   },
 ];
 
+
+const RU_CANDIDATES: Record<string, Partial<WorkerCandidate>> = {
+  'w-01': { country: 'Индия', specialty: 'Сварщик MIG / MAG / 6G TIG', experience: '7 лет на металлоконструкциях', tradeTestScore: '9.8 / 10 (одобрено лабораторией)', salaryExpectation: '$750 – $900 / мес', arrivalDays: '8–13 недель', skills: ['Трубы высокого давления', 'MIG/MAG полуавтомат', 'Чтение чертежей', 'Без вредных привычек'], bio: 'Опытный мастер дуговой и полуавтоматической сварки. Работал на промышленных объектах L&T Heavy Engineering. Прошел аттестацию лабораторией неразрушающего контроля.' },
+  'w-02': { specialty: 'Оператор-наладчик токарных ЧПУ', experience: '8 лет (стойки HAAS, Siemens Sinumerik)', tradeTestScore: '9.6 / 10 (допуск по микрометру)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['HAAS SL/ST', 'Коррекция кода G/M', 'Контроль допусков 0.01 мм', 'Свободная разговорная речь'], bio: 'Специалист по серийному точению деталей сложной геометрии. Свободное владение измерительным инструментом Mitutoyo, чтение сложных чертежей.' },
+  'w-03': { specialty: 'Комплектовщик / складской оператор WMS', experience: '4 года (распределительный логистический центр)', tradeTestScore: '9.5 / 10 (терминал Zebra/WMS)', salaryExpectation: 'подтверждаем под вакансию', arrivalDays: '8–14 недель', skills: ['Сканирование штрих-кодов', 'Сортировка по WMS', 'Работа со сканером', 'Физическая выносливость'], bio: 'Быстрая и безошибочная комплектация интернет-заказов и паллетного груза. Отличная выносливость при 12-часовых сменах.' },
+  'w-04': { specialty: 'Мастер сварки промышленных балок', experience: '11 лет на производстве тяжелых металлоконструкций', tradeTestScore: '9.9 / 10 (УЗ контроль шва)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Аттестация 6G', 'Толстостенный прокат', 'Бригадирский опыт', 'Свободное общение'], bio: 'Бригадир сварочного участка. Доскональное знание технологии сварки мостовых и ангарных балок под постоянным рентгеновским контролем.' },
+  'w-05': { country: 'Индия', specialty: 'Слесарь-сборщик конвейерных линий', experience: '5 лет в сборке механических узлов', tradeTestScore: '9.4 / 10 (сборочный норматив)', salaryExpectation: '$650 – $800 / мес', arrivalDays: '8–13 недель', skills: ['Пневматический инструмент', 'Электросхемы', 'Слесарная подгонка', 'Высокая производительность'], bio: 'Работал на автосборочном заводе Maruti Suzuki. Быстрый монтаж редукторов, приводных механизмов и электрогидравлических узлов.' },
+  'w-06': { specialty: 'Механизатор / тракторист агрокомплекса', experience: '9 лет (тракторы John Deere, МТЗ)', tradeTestScore: '9.7 / 10 (полевой регламент)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Права категории A, B, C, D', 'Техническое обслуживание', 'Полевые работы в две смены', 'Без замечаний'], bio: 'Опыт полевых и посевных работ на импортной широкозахватной технике. Самостоятельный ремонт гидравлических систем и замена узлов.' },
+  'w-07': { specialty: 'Строитель-арматурщик / монолитчик', experience: '6 лет на высотном и промышленном строительстве', tradeTestScore: '9.5 / 10 (вязка арматуры по времени)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Вязка крючком и пистолетом', 'Монтаж опалубки', 'Бетонирование', 'Строгая субординация'], bio: 'Участие в возведении промышленных цехов и логистических терминалов. Чтение арматурных карт, соблюдение защитного слоя бетона.' },
+  'w-08': { specialty: 'Оператор вилочного погрузчика / ричтрака', experience: '5 лет в логистических терминалах', tradeTestScore: '9.6 / 10 (высотный ярус 8 метров)', salaryExpectation: 'подтверждаем под вакансию', arrivalDays: '8–14 недель', skills: ['Электро- и дизельные погрузчики', 'Работа в узких проездах', 'Безопасность труда', 'Опыт 3PL'], bio: 'Аккуратное перемещение хрупких и крупногабаритных грузов на стеллажи до 8.5 метров. Сертификат международного водителя погрузчика.' },
+  'w-09': { specialty: 'Оператор автоматизированной конвейерной линии', experience: '6 лет на пищевом и фасовочном производстве', tradeTestScore: '9.5 / 10 (непрерывный цикл)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Фасовка и маркировка', 'Контроль брака', 'Санитарные нормы HACCP', 'Разговорная речь'], bio: 'Опыт обслуживания фасовочно-упаковочных автоматов. Строгое соблюдение санитарных регламентов пищевого производства.' },
+  'w-10': { country: 'Индия', specialty: 'Электромонтажник промышленного оборудования', experience: '7 лет (шкафы автоматики, ПЛК, кабельные трассы)', tradeTestScore: '9.7 / 10 (монтаж шкафа управления)', salaryExpectation: '$700 – $850 / мес', arrivalDays: '8–13 недель', skills: ['Сборка шкафов управления', 'Чтение принципиальных схем', 'Группа электробезопасности IV', 'Английский язык'], bio: 'Монтаж распределительных щитов, датчиков автоматизации и кабельных линий на металлургических комбинатах. Высокая аккуратность маркировки.' },
+};
+
 export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
+  const candidates = isRu ? CANDIDATES.map((c) => ({ ...c, ...(RU_CANDIDATES[c.id] || {}) })) : CANDIDATES;
   const [activeCategory, setActiveCategory] = useState<'all' | 'welding' | 'cnc' | 'logistics' | 'agro_construction'>('all');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -288,7 +303,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
 
   // Filter candidates dynamically
   const filteredCandidates = useMemo(() => {
-    return CANDIDATES.filter((c) => {
+    return candidates.filter((c) => {
       const matchCategory = activeCategory === 'all' || c.category === activeCategory;
       const matchCountry = selectedCountry === 'all' || c.countryCode === selectedCountry;
       const matchSearch = searchQuery.trim() === '' || 
@@ -298,7 +313,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
 
       return matchCategory && matchCountry && matchSearch;
     });
-  }, [activeCategory, selectedCountry, searchQuery]);
+  }, [activeCategory, selectedCountry, searchQuery, candidates]);
 
   const [bookingWorker, setBookingWorker] = useState<WorkerCandidate | null>(null);
   const handleBook = (worker: WorkerCandidate) => {
@@ -618,7 +633,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                     <h3 className="text-lg font-black text-white">{dossierWorker.name}</h3>
                   </div>
                   <p className="text-xs text-amber-400 font-medium mt-0.5">{dossierWorker.specialty}</p>
-                  <span className="text-[11px] text-slate-400 font-mono">ID: {dossierWorker.id.toUpperCase()} · Вік: {dossierWorker.age} роки</span>
+                  <span className="text-[11px] text-slate-400 font-mono">ID: {dossierWorker.id.toUpperCase()} · {isRu ? 'Возраст' : 'Вік'}: {dossierWorker.age} {isRu ? 'лет' : 'роки'}</span>
                 </div>
               </div>
 
@@ -638,24 +653,24 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div>
-                    <span className="font-bold text-slate-900 block text-[11px]">Закордонний паспорт</span>
-                    <span className="text-[10px] text-slate-500">Статус підтверджуємо під запит</span>
+                    <span className="font-bold text-slate-900 block text-[11px]">{isRu ? 'Заграничный паспорт' : 'Закордонний паспорт'}</span>
+                    <span className="text-[10px] text-slate-500">{isRu ? 'Статус подтверждаем под запрос' : 'Статус підтверджуємо під запит'}</span>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div>
-                    <span className="font-bold text-slate-900 block text-[11px]">Медичні документи</span>
-                    <span className="text-[10px] text-slate-500">Перелік залежить від країни</span>
+                    <span className="font-bold text-slate-900 block text-[11px]">{isRu ? 'Медицинские документы' : 'Медичні документи'}</span>
+                    <span className="text-[10px] text-slate-500">{isRu ? 'Перечень зависит от страны' : 'Перелік залежить від країни'}</span>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <div>
-                    <span className="font-bold text-slate-900 block text-[11px]">Безпекова перевірка</span>
-                    <span className="text-[10px] text-slate-500">Документи підтверджуємо під запит</span>
+                    <span className="font-bold text-slate-900 block text-[11px]">{isRu ? 'Проверка безопасности' : 'Безпекова перевірка'}</span>
+                    <span className="text-[10px] text-slate-500">{isRu ? 'Документы подтверждаем под запрос' : 'Документи підтверджуємо під запит'}</span>
                   </div>
                 </div>
               </div>
@@ -663,7 +678,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
               {/* Bio & Experience */}
               <div className="space-y-2">
                 <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
-                  Професійне резюме
+                  {isRu ? 'Профессиональное резюме' : 'Професійне резюме'}
                 </h4>
                 <p className="text-slate-600 leading-relaxed text-xs">
                   {dossierWorker.bio}
@@ -675,7 +690,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-slate-900 flex items-center gap-1.5">
                     <Award className="w-4 h-4 text-emerald-600" />
-                    Практичний тест: <span className="text-emerald-700">пройдено</span>
+                    {isRu ? 'Практический тест:' : 'Практичний тест:'} <span className="text-emerald-700">{isRu ? 'пройден' : 'пройдено'}</span>
                   </h4>
                   {dossierWorker.testVideoUrl && (
                     <button
@@ -683,27 +698,27 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                       className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700"
                     >
                       <Play className="w-3 h-3 fill-blue-600" />
-                      <span>Дивитися відео тесту</span>
+                      <span>{isRu ? 'Смотреть видео теста' : 'Дивитися відео тесту'}</span>
                     </button>
                   )}
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200">
                   <div className="p-2 rounded bg-white border border-slate-100">
-                    <span className="text-[10px] text-slate-400 block">Точність операцій</span>
-                    <span className="font-bold text-slate-900">перевіряється у відео</span>
+                    <span className="text-[10px] text-slate-400 block">{isRu ? 'Точность операций' : 'Точність операцій'}</span>
+                    <span className="font-bold text-slate-900">{isRu ? 'проверяется в видео' : 'перевіряється у відео'}</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-100">
-                    <span className="text-[10px] text-slate-400 block">Швидкість роботи</span>
-                    <span className="font-bold text-slate-900">перевіряється у відео</span>
+                    <span className="text-[10px] text-slate-400 block">{isRu ? 'Скорость работы' : 'Швидкість роботи'}</span>
+                    <span className="font-bold text-slate-900">{isRu ? 'проверяется в видео' : 'перевіряється у відео'}</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-100">
-                    <span className="text-[10px] text-slate-400 block">Техніка безпеки</span>
-                    <span className="font-bold text-slate-900">перевіряється у відео</span>
+                    <span className="text-[10px] text-slate-400 block">{isRu ? 'Техника безопасности' : 'Техніка безпеки'}</span>
+                    <span className="font-bold text-slate-900">{isRu ? 'проверяется в видео' : 'перевіряється у відео'}</span>
                   </div>
                   <div className="p-2 rounded bg-white border border-slate-100">
-                    <span className="text-[10px] text-slate-400 block">Контроль геометрії</span>
-                    <span className="font-bold text-slate-900">перевіряється у відео</span>
+                    <span className="text-[10px] text-slate-400 block">{isRu ? 'Контроль геометрии' : 'Контроль геометрії'}</span>
+                    <span className="font-bold text-slate-900">{isRu ? 'проверяется в видео' : 'перевіряється у відео'}</span>
                   </div>
                 </div>
               </div>
@@ -711,14 +726,14 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
               {/* Conditions */}
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-                  <span className="text-slate-500 block mb-1">Очікуваний оклад:</span>
+                  <span className="text-slate-500 block mb-1">{isRu ? 'Ожидаемый оклад:' : 'Очікуваний оклад:'}</span>
                   <span className="text-base font-black text-slate-900">{dossierWorker.salaryExpectation}</span>
-                  <span className="text-[10px] text-slate-400 block mt-0.5">Виплачується роботодавцем помісячно</span>
+                  <span className="text-[10px] text-slate-400 block mt-0.5">{isRu ? 'Выплачивается работодателем ежемесячно' : 'Виплачується роботодавцем помісячно'}</span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-                  <span className="text-slate-500 block mb-1">Термін прибуття на зміну:</span>
+                  <span className="text-slate-500 block mb-1">{isRu ? 'Срок прибытия на смену:' : 'Термін прибуття на зміну:'}</span>
                   <span className="text-base font-black text-blue-700">{dossierWorker.arrivalDays}</span>
-                  <span className="text-[10px] text-slate-400 block mt-0.5">Включаючи дозвіл Держпраці та візу</span>
+                  <span className="text-[10px] text-slate-400 block mt-0.5">{isRu ? 'Включая разрешение на работу и визу' : 'Включаючи дозвіл на роботу та візу'}</span>
                 </div>
               </div>
 
@@ -728,12 +743,12 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
             <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
               <button
                 onClick={() => {
-                  alert(`Запит на завантаження повного PDF-резюме кандидата ${dossierWorker.name} передано менеджеру.`);
+                  alert(isRu ? `Запрос на скачивание полного PDF-резюме кандидата ${dossierWorker.name} передан менеджеру.` : `Запит на завантаження повного PDF-резюме кандидата ${dossierWorker.name} передано менеджеру.`);
                 }}
                 className="py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-white text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Завантажити резюме (PDF)</span>
+                <span>{isRu ? 'Скачать резюме (PDF)' : 'Завантажити резюме (PDF)'}</span>
               </button>
 
               <button
@@ -754,7 +769,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
           <div className="relative w-full max-w-3xl bg-slate-950 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
             <div className="flex items-center justify-between px-4 py-3 bg-slate-900 text-white text-xs font-bold">
-              <span>Відеозапис практичного тесту (Trade Test)</span>
+              <span>{isRu ? 'Видеозапись практического теста (Trade Test)' : 'Відеозапис практичного тесту (Trade Test)'}</span>
               <button 
                 onClick={() => setVideoModalUrl(null)}
                 className="text-slate-400 hover:text-white text-base font-bold px-2"

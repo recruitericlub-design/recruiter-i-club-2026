@@ -237,7 +237,7 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
                   <select value={formData.category} onChange={(e) => set({ category: e.target.value })} className={inputClass}>
                     <option value="">{isRu ? 'Выберите профессию' : 'Оберіть професію'}</option>
                     {Object.values(PROFESSIONS_DATA).map((p) => (
-                      <option key={p.slug} value={p.title}>{p.title}</option>
+                      <option key={p.slug} value={isRu ? p.titleRu : p.title}>{isRu ? p.titleRu : p.title}</option>
                     ))}
                     <option value={isRu ? 'Другая специальность' : 'Інша спеціальність'}>
                       {isRu ? 'Другая специальность' : 'Інша спеціальність'}
@@ -261,7 +261,7 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
                   <select value={formData.country} onChange={(e) => set({ country: e.target.value })} className={inputClass}>
                     <option value="">{isRu ? 'Подскажите лучший вариант' : 'Підкажіть найкращий варіант'}</option>
                     {COUNTRY_FACTS.map((c) => (
-                      <option key={c.slug} value={c.name}>{c.flag} {c.name}</option>
+                      <option key={c.slug} value={isRu ? c.nameRu : c.name}>{c.flag} {isRu ? c.nameRu : c.name}</option>
                     ))}
                   </select>
                 </div>

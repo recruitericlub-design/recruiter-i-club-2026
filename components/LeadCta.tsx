@@ -15,6 +15,7 @@ interface LeadCtaProps {
   text?: string;
   dark?: boolean;
   locale?: 'uk' | 'ru';
+  hideCalculator?: boolean;
 }
 
 export default function LeadCta({
@@ -27,6 +28,7 @@ export default function LeadCta({
   text = 'Залиште заявку. Менеджер підтвердить поточний маршрут, зарплату, строки, склад витрат і наступні кроки під ваше підприємство.',
   dark = false,
   locale = 'uk',
+  hideCalculator = false,
 }: LeadCtaProps) {
   const isRu = locale === 'ru';
   const [isOpen, setIsOpen] = useState(false);
@@ -42,12 +44,12 @@ export default function LeadCta({
         >
           {isRu ? 'Оставить заявку' : 'Залишити заявку'}
         </button>
-        <Link
+        {!hideCalculator && <Link
           href={isRu ? '/ru/stoimost' : '/calculator'}
           className={dark ? 'inline-flex items-center justify-center rounded-full bg-white text-slate-900 font-bold text-sm px-6 py-3.5 hover:bg-slate-100 transition' : 'inline-flex items-center justify-center rounded-full bg-white border border-slate-300 text-slate-900 font-bold text-sm px-6 py-3.5 hover:bg-slate-50 transition'}
         >
           {isRu ? 'Рассчитать стоимость' : 'Розрахувати вартість'}
-        </Link>
+        </Link>}
         <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#128c4a] hover:bg-[#0f7a3f] text-white font-bold text-sm px-6 py-3.5 transition">
           WhatsApp
         </a>

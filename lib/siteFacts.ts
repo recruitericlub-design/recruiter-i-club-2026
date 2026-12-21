@@ -23,9 +23,9 @@ export const SITE_UPDATED_ISO = '2026-12-21';
 // Work-permit state fee by permit term. The exact amount depends on the
 // subsistence minimum on the filing date and is confirmed before signing.
 export const WORK_PERMIT_FEES = [
-  { id: 'up-to-6-months', label: 'Дозвіл до 6 місяців', feeUah: 9984 },
-  { id: '6-to-12-months', label: 'Дозвіл від 6 місяців до 1 року', feeUah: 16640 },
-  { id: '1-to-2-years', label: 'Дозвіл від 1 до 2 років', feeUah: 26624 },
+  { id: 'up-to-6-months', label: 'Дозвіл до 6 місяців', labelRu: 'Разрешение до 6 месяцев', feeUah: 9984 },
+  { id: '6-to-12-months', label: 'Дозвіл від 6 місяців до 1 року', labelRu: 'Разрешение 6 мес. до 1 года', feeUah: 16640 },
+  { id: '1-to-2-years', label: 'Дозвіл від 1 до 2 років', labelRu: 'Разрешение от 1 до 2 лет', feeUah: 26624 },
 ] as const;
 
 export type CountryRouteStatus = 'active' | 'check';
@@ -40,6 +40,10 @@ export interface CountryFact {
   salaryRange: string;
   salaryNote: string;
   routeNote: string;
+  nameRu: string;
+  statusLabelRu: string;
+  timingRu: string;
+  salaryRangeRu: string;
 }
 
 // Active routes use contract-to-first-shift planning ranges. Nepal and
@@ -56,6 +60,10 @@ export const COUNTRY_FACTS: CountryFact[] = [
     salaryRange: 'від $900',
     salaryNote: 'Очікуваний дохід працівника. Gross, net, графік і житло підтверджуємо в кошторисі.',
     routeNote: 'Безвізовий в’їзд не дає права працювати. Потрібні дозвіл на роботу і посвідка на тимчасове проживання.',
+    nameRu: 'Узбекистан',
+    statusLabelRu: 'Активный маршрут',
+    timingRu: '20–45 дней',
+    salaryRangeRu: 'от $900',
   },
   {
     slug: 'india',
@@ -67,6 +75,10 @@ export const COUNTRY_FACTS: CountryFact[] = [
     salaryRange: 'від $550–$600',
     salaryNote: 'Практичний поріг очікуваного доходу. Точну суму, графік, переробки і житло підтверджуємо під вакансію.',
     routeNote: 'Після дозволу на роботу кандидат подається на робочу візу D-04. Консульський строк не контролює агенція.',
+    nameRu: 'Индия',
+    statusLabelRu: 'Активный маршрут',
+    timingRu: '8–13 недель',
+    salaryRangeRu: 'от $550–$600',
   },
   {
     slug: 'bangladesh',
@@ -78,6 +90,10 @@ export const COUNTRY_FACTS: CountryFact[] = [
     salaryRange: 'підтверджуємо під вакансію',
     salaryNote: 'Очікуваний дохід залежить від професії, графіка, житла і маршруту. Точну цифру даємо в кошторисі.',
     routeNote: 'Візовий маршрут із транзитом. Плануйте групу заздалегідь, а не під дату, яка вже горить.',
+    nameRu: 'Бангладеш',
+    statusLabelRu: 'Активный маршрут',
+    timingRu: '8–14 недель',
+    salaryRangeRu: 'подтверждаем под вакансию',
   },
   {
     slug: 'nepal',
@@ -89,6 +105,10 @@ export const COUNTRY_FACTS: CountryFact[] = [
     salaryRange: 'підтверджуємо після перевірки маршруту',
     salaryNote: 'Не обіцяємо зарплату і строк до перевірки легального виїзду саме на роботу в Україну.',
     routeNote: 'Залиште заявку. Перевіримо поточний маршрут і запропонуємо найближчу доступну країну, строк і кошторис.',
+    nameRu: 'Непал',
+    statusLabelRu: 'Маршрут проверяем под запрос',
+    timingRu: 'подтверждаем после проверки маршрута',
+    salaryRangeRu: 'подтверждаем после проверки маршрута',
   },
   {
     slug: 'philippines',
@@ -100,6 +120,10 @@ export const COUNTRY_FACTS: CountryFact[] = [
     salaryRange: 'підтверджуємо після перевірки маршруту',
     salaryNote: 'Не обіцяємо зарплату і строк до юридичної перевірки легального виїзду саме на роботу в Україну.',
     routeNote: 'Залиште заявку. Перевіримо поточний маршрут і запропонуємо найближчу доступну країну, строк і кошторис.',
+    nameRu: 'Филиппины',
+    statusLabelRu: 'Маршрут проверяем под запрос',
+    timingRu: 'подтверждаем после проверки маршрута',
+    salaryRangeRu: 'подтверждаем после проверки маршрута',
   },
 ];
 
