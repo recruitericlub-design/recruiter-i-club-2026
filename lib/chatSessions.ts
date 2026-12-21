@@ -194,6 +194,8 @@ export class ChatSessionService {
       p.trade = 'Складський персонал / Водії навантажувачів';
     } else if (lower.includes('агро') || lower.includes('ферм') || lower.includes('трактор')) {
       p.trade = 'Агросектор / Теплиці / Трактористи';
+    } else if (lower.includes('виробницт') || lower.includes('производств') || lower.includes('завод')) {
+      p.trade = 'Виробництво';
     } else if (lower.includes('швач') || lower.includes('шве')) {
       p.trade = 'Швачки / Текстиль';
     }

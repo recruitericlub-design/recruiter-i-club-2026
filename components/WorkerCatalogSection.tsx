@@ -62,7 +62,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.8 / 10 (Схвалено лабораторією)',
     testVideoUrl: '/work-samples/welder_trade_test_1.mp4',
     salaryExpectation: '$750 – $900 / міс',
-    arrivalDays: '8–12 тижнів',
+    arrivalDays: '8–13 тижнів',
     skills: ['Труби високого тиску', 'MIG/MAG напівавтомат', 'Читання креслень', 'Без шкідливих звичок'],
     status: 'available',
     passportVerified: true,
@@ -84,7 +84,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.6 / 10 (Допуск за мікрометром)',
     testVideoUrl: '/work-samples/assembly_line_test.mp4',
     salaryExpectation: 'від $900 / міс',
-    arrivalDays: '4–7 тижнів',
+    arrivalDays: '20–45 днів',
     skills: ['HAAS SL/ST', 'Корекція коду G/M', 'Контроль допусків 0.01 мм', 'Вільна розмовна мова'],
     status: 'available',
     passportVerified: true,
@@ -128,7 +128,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.9 / 10 (УЗД контроль шва)',
     testVideoUrl: '/work-samples/welder_trade_test_2.mp4',
     salaryExpectation: 'від $900 / міс',
-    arrivalDays: '4–7 тижнів',
+    arrivalDays: '20–45 днів',
     skills: ['Атестація 6G', 'Товстостінний прокат', 'Бригадирський досвід', 'Вільне спілкування'],
     status: 'available',
     passportVerified: true,
@@ -150,7 +150,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.4 / 10 (Складальний норматив)',
     testVideoUrl: '/work-samples/assembly_line_test.mp4',
     salaryExpectation: '$650 – $800 / міс',
-    arrivalDays: '8–12 тижнів',
+    arrivalDays: '8–13 тижнів',
     skills: ['Пневматичний інструмент', 'Електросхеми', 'Слюсарна підгонка', 'Висока продуктивність'],
     status: 'available',
     passportVerified: true,
@@ -172,7 +172,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.7 / 10 (Польовий регламент)',
     testVideoUrl: '/videos/transfer_logistics_group.mp4',
     salaryExpectation: 'від $900 / міс',
-    arrivalDays: '4–7 тижнів',
+    arrivalDays: '20–45 днів',
     skills: ['Права категорії A, B, C, D', 'Технічне обслуговування', 'Польові роботи в дві зміни', 'Без зауважень'],
     status: 'available',
     passportVerified: true,
@@ -194,7 +194,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.5 / 10 (В\'язка арматури за часом)',
     testVideoUrl: '/videos/arrival_in_ukraine.mp4',
     salaryExpectation: 'від $900 / міс',
-    arrivalDays: '4–7 тижнів',
+    arrivalDays: '20–45 днів',
     skills: ['В\'язка гачком та пістолетом', 'Монтаж опалубки', 'Бетонування', 'Сувора субординація'],
     status: 'available',
     passportVerified: true,
@@ -238,7 +238,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.5 / 10 (Безперервний цикл)',
     testVideoUrl: '/work-samples/assembly_line_test.mp4',
     salaryExpectation: 'від $900 / міс',
-    arrivalDays: '4–7 тижнів',
+    arrivalDays: '20–45 днів',
     skills: ['Фасування та маркування', 'Контроль браку', 'Санітарні норми НАССР', 'Розмовна мова'],
     status: 'available',
     passportVerified: true,
@@ -260,7 +260,7 @@ const CANDIDATES: WorkerCandidate[] = [
     tradeTestScore: '9.7 / 10 (Монтаж шафи керування)',
     testVideoUrl: '/work-samples/welder_trade_test_1.mp4',
     salaryExpectation: '$700 – $850 / міс',
-    arrivalDays: '8–12 тижнів',
+    arrivalDays: '8–13 тижнів',
     skills: ['Збирання шаф керування', 'Читання принципових схем', 'Група електробезпеки IV', 'Англійська мова'],
     status: 'available',
     passportVerified: true,
@@ -568,7 +568,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                     }}
                     className="w-full py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs shadow transition-all duration-200 flex items-center justify-center gap-1 group-hover:bg-emerald-600"
                   >
-                    <span>{isRu ? "Запросить кандидата" : "Запросити кандидата"}</span>
+                    <span>{isRu ? "Подобрать работника с такими навыками" : "Підібрати працівника з такими навичками"}</span>
                     <ArrowRight className="w-3 h-3" />
                   </button>
                 </div>
@@ -586,8 +586,8 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
               {isRu
-                ? "Подберем кандидатов по профессии и стране, покажем материалы отбора и подготовим расчет с составом расходов и сроками. Минимальное количество зависит от профессии и страны."
-                : "Підберемо кандидатів за професією та країною, покажемо матеріали відбору і підготуємо розрахунок зі складом витрат та строками. Мінімальна кількість залежить від професії та країни."
+                ? "Подберем кандидатов по профессии и стране, покажем материалы отбора и подготовим расчет с составом расходов и сроками. Тестовый заказ от 3 работников, первые заказы обычно 3–8 человек."
+                : "Підберемо кандидатів за професією та країною, покажемо матеріали відбору і підготуємо розрахунок зі складом витрат та строками. Тестове замовлення від 3 працівників, перші замовлення зазвичай 3–8 людей."
               }
             </p>
           </div>
@@ -740,7 +740,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 onClick={() => handleBook(dossierWorker)}
                 className="py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-2 transition-all active:scale-95"
               >
-                <span>{isRu ? "Запросить этого кандидата" : "Запросити цього кандидата"}</span>
+                <span>{isRu ? "Подобрать работника с такими навыками" : "Підібрати працівника з такими навичками"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
