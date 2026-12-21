@@ -10,7 +10,8 @@ export default function HtmlLangSync() {
   const pathname = usePathname();
   useEffect(() => {
     const isRu = pathname === '/ru' || (pathname || '').startsWith('/ru/');
-    document.documentElement.lang = isRu ? 'ru' : 'uk';
+    const isEn = pathname === '/partners' || (pathname || '').startsWith('/partners/');
+    document.documentElement.lang = isEn ? 'en' : isRu ? 'ru' : 'uk';
   }, [pathname]);
   return null;
 }

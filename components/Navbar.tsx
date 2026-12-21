@@ -14,8 +14,25 @@ export default function Navbar() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const pathname = usePathname();
   const isRu = pathname?.startsWith('/ru');
+  const isEn = pathname === '/partners' || pathname?.startsWith('/partners/');
+  const isPartner = isEn || pathname?.startsWith('/ru/partneram');
 
-  const navLinks = isRu
+  const navLinks = isEn
+    ? [
+        { name: 'Partners', href: '/partners' },
+        { name: 'Uzbekistan', href: '/partners/uzbekistan' },
+        { name: 'India', href: '/partners/india' },
+        { name: 'Azerbaijan', href: '/partners/azerbaijan' },
+      ]
+    : pathname?.startsWith('/ru/partneram')
+    ? [
+        { name: 'Партнерам', href: '/ru/partneram' },
+        { name: 'Узбекистан', href: '/ru/partneram/uzbekistan' },
+        { name: 'Индия', href: '/ru/partneram/indiya' },
+        { name: 'Азербайджан', href: '/ru/partneram/azerbaydzhan' },
+        { name: 'Контакты', href: '/ru/kontakty' },
+      ]
+    : isRu
     ? [
         { name: 'Профессии', href: '/ru/professii' },
         { name: 'Страны', href: '/ru/strany' },
@@ -40,7 +57,9 @@ export default function Navbar() {
       <div className="bg-slate-900 border-b border-slate-800 text-[11px] text-slate-300 py-2 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <span className="hidden md:inline text-slate-300">
-            {isRu
+            {isEn
+              ? 'For licensed partner agencies: workers to Ukraine legally, direct employment, test order from three.'
+              : isRu
               ? 'Подбор иностранных работников для предприятий Украины. Документы компании предоставляем до подписания договора.'
               : 'Підбір іноземних працівників для підприємств України. Документи компанії надаємо до підписання договору.'}
           </span>
@@ -89,32 +108,36 @@ export default function Navbar() {
 
             <div className="hidden lg:flex items-center gap-3">
               <Link
-                href={isRu ? '/ru/kalkulyator' : '/calculator'}
+                href={isPartner ? '#partner-form' : isRu ? '/ru/kalkulyator' : '/calculator'}
                 className="px-4 py-2.5 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-bold text-xs whitespace-nowrap transition"
               >
-                {isRu ? 'Рассчитать стоимость' : 'Розрахувати вартість'}
+                {isEn ? 'Apply as partner' : pathname?.startsWith('/ru/partneram') ? 'Заявка агентства' : isRu ? 'Рассчитать стоимость' : 'Розрахувати вартість'}
               </Link>
               <button
                 onClick={() => setIsModalOpen(true)}
                 className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
-                <span>{isRu ? 'Отправить заявку' : 'Надіслати заявку'}</span>
+                <span>{isEn ? 'WhatsApp us' : isRu ? 'Отправить заявку' : 'Надіслати заявку'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
               <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
-                <Link href={equivalentPath(pathname, 'uk')} hrefLang="uk-UA" className={`px-2.5 py-1 rounded-lg transition ${!isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}>
-                  UA
+                <Link href={isPartner ? '/partners' : equivalentPath(pathname, 'uk')} hrefLang={isPartner ? 'en' : 'uk-UA'} className={`px-2.5 py-1 rounded-lg transition ${isEn || (!isPartner && !isRu) ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}>
+                  {isPartner ? 'EN' : 'UA'}
                 </Link>
-                <Link href={equivalentPath(pathname, 'ru')} hrefLang="ru-UA" className={`px-2.5 py-1 rounded-lg transition ${isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}>
+                <Link href={isPartner ? '/ru/partneram' : equivalentPath(pathname, 'ru')} hrefLang="ru-UA" className={`px-2.5 py-1 rounded-lg transition ${isRu ? 'bg-white shadow-xs text-blue-700 font-black' : 'text-slate-500 hover:text-slate-900'}`}>
                   RU
                 </Link>
               </div>
             </div>
 
             <div className="flex lg:hidden items-center gap-2">
-              <button onClick={() => setIsModalOpen(true)} className="px-3.5 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">
-                {isRu ? 'Заявка' : 'Заявка'}
-              </button>
+              {isPartner ? (
+                <a href="#partner-form" className="px-3.5 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">{isEn ? 'Apply' : 'Заявка'}</a>
+              ) : (
+                <button onClick={() => setIsModalOpen(true)} className="px-3.5 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">
+                  {isRu ? 'Заявка' : 'Заявка'}
+                </button>
+              )}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label={isRu ? 'Меню' : 'Меню'}

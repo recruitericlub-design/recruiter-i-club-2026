@@ -142,8 +142,8 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
             </div>
             <div className="space-y-2">
               <label htmlFor="permit-term" className="text-sm font-bold text-slate-900 block">{isRu ? 'Срок разрешения на работу' : 'Строк дозволу на роботу'}</label>
-              <select id="permit-term" value={permitFeeId} onChange={(e) => setPermitFeeId(e.target.value)} className="w-full min-w-0 px-3 pr-9 py-3 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                {WORK_PERMIT_FEES.map((i) => <option key={i.id} value={i.id}>{isRu ? i.labelRu : i.label}: {i.feeUah.toLocaleString('uk-UA')} грн</option>)}
+              <select id="permit-term" value={permitFeeId} onChange={(e) => setPermitFeeId(e.target.value)} className="w-full min-w-0 px-2 pr-7 py-3 rounded-xl border border-slate-300 text-[12px] sm:text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                {WORK_PERMIT_FEES.map((i) => <option key={i.id} value={i.id}>{i.id === 'up-to-6-months' ? (isRu ? 'До 6 мес.' : 'До 6 міс.') : i.id === '6-to-12-months' ? (isRu ? '6-12 мес.' : '6-12 міс.') : (isRu ? '1-2 года' : '1-2 роки')}: {i.feeUah.toLocaleString('uk-UA')} грн</option>)}
               </select>
               <p className="text-xs text-slate-500">{isRu ? 'Госсбор уже внутри пакета под ключ и сверху не добавляется, сумма здесь только для справки.' : 'Державний збір уже всередині пакета під ключ і зверху не додається, сума тут тільки для довідки.'}</p>
             </div>

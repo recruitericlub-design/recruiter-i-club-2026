@@ -11,6 +11,7 @@ import { equivalentPath } from '@/lib/languagePairs';
 export default function Footer() {
   const pathname = usePathname();
   const isRu = pathname?.startsWith('/ru');
+  const isEn = pathname === '/partners' || pathname?.startsWith('/partners/');
 
   if (pathname?.startsWith('/portal')) {
     return null;
@@ -29,12 +30,19 @@ export default function Footer() {
             </div>
 
             <p className="text-slate-400 leading-relaxed max-w-sm">
-              {isRu
+              {isEn
+                ? 'Recruitment of foreign workers for Ukrainian production, construction, agro and logistics employers, with documents and arrival support. Partner agencies: Uzbekistan, India, Azerbaijan.'
+                : isRu
                 ? 'Подбор иностранных работников для промышленных, строительных, аграрных и логистических предприятий Украины с сопровождением документов и приезда.'
                 : 'Підбір іноземних працівників для промислових, будівельних, аграрних та логістичних підприємств України із супроводом документів і приїзду.'
               }
             </p>
 
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] font-bold">
+              <span className="text-slate-500 uppercase tracking-wider">{isEn ? 'Partners:' : isRu ? 'Партнерам:' : 'Партнерам:'}</span>
+              <Link href="/partners" hrefLang="en" className="text-emerald-300 hover:text-emerald-200">Partner agencies EN</Link>
+              <Link href="/ru/partneram" hrefLang="ru-UA" className="text-emerald-300 hover:text-emerald-200">Партнерство для агентств</Link>
+            </div>
             <div className="flex flex-wrap gap-2 pt-2">
               <Link href={isRu ? '/ru/dokumenty-kompanii' : '/company-documents'} className="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200 hover:text-white">
                 {isRu ? 'Документы компании и договор' : 'Документи компанії та договір'}
@@ -47,9 +55,15 @@ export default function Footer() {
 
           <div className="flex items-center gap-2 text-xs font-bold">
             <span className="text-slate-500">{isRu ? 'Язык:' : 'Мова:'}</span>
+{isEn || pathname?.startsWith('/ru/partneram') ? (<>
+            <Link href="/partners" hrefLang="en" className={isEn ? 'text-white' : 'hover:text-white'}>EN</Link>
+            <span className="text-slate-600">|</span>
+            <Link href="/ru/partneram" hrefLang="ru-UA" className={isRu ? 'text-white' : 'hover:text-white'}>RU</Link>
+            </>) : (<>
             <Link href={equivalentPath(pathname, 'uk')} hrefLang="uk-UA" className={!isRu ? 'text-white' : 'hover:text-white'}>UA</Link>
             <span className="text-slate-600">|</span>
             <Link href={equivalentPath(pathname, 'ru')} hrefLang="ru-UA" className={isRu ? 'text-white' : 'hover:text-white'}>RU</Link>
+            </>)}
           </div>
 
           {/* Col 2: Navigation */}
