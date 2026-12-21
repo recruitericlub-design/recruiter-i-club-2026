@@ -10,7 +10,8 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return RU_PAGES.map((p) => ({ slug: p.slug }));
+  // /ru/kalkulyator is a static interactive page; do not prerender it here.
+  return RU_PAGES.filter((p) => p.slug !== 'kalkulyator').map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {
