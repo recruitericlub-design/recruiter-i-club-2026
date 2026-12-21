@@ -41,7 +41,13 @@ export async function POST(request: NextRequest) {
       salaryOffer: data.salaryOffer || '',
       housing: data.housing || '',
       peoplePerRoom: data.peoplePerRoom || '',
-      schedule: data.schedule || ''
+      schedule: data.schedule || '',
+      // Partner agency funnel, kept separate from employer leads.
+      licence: data.licence || '',
+      agencyWebsite: data.agencyWebsite || '',
+      timelines: data.timelines || '',
+      paymentTerms: data.paymentTerms || '',
+      subject: data.subject || (data.source === 'partner-agency' ? '[partner-agency] Partner agency application' : '')
     };
 
     const parsedHeadcount = parseInt(String(data.headcount || data.workersNeeded || '').replace(/\D/g, '')) || 0;
@@ -117,7 +123,7 @@ export async function POST(request: NextRequest) {
           `INSERT INTO "Deal" (id, title, budget, "pipelineId", "stageId", "companyId", "contactId", "responsibleId", "createdAt", "updatedAt", "isDeleted", "customFields")
            VALUES (gen_random_uuid(), $1, 0, $2, $3, $4, $5, $6, NOW(), NOW(), false, $7) RETURNING id`,
           [
-            `Заявка з сайту: ${leadRecord.name} (${leadRecord.company}) [${leadRecord.workersNeeded} робітників]`,
+            leadRecord.source === 'partner-agency' ? `[partner-agency] ${leadRecord.company} (${leadRecord.country}) licence ${leadRecord.licence}` : `Заявка з сайту: ${leadRecord.name} (${leadRecord.company}) [${leadRecord.workersNeeded} робітників]`,
             pipeId,
             stageId,
             companyId,
@@ -142,7 +148,12 @@ export async function POST(request: NextRequest) {
               salaryOffer: leadRecord.salaryOffer,
               housing: leadRecord.housing,
               peoplePerRoom: leadRecord.peoplePerRoom,
-              schedule: leadRecord.schedule
+              schedule: leadRecord.schedule,
+              licence: leadRecord.licence,
+              agencyWebsite: leadRecord.agencyWebsite,
+              timelines: leadRecord.timelines,
+              paymentTerms: leadRecord.paymentTerms,
+              subject: leadRecord.subject
             })
           ]
         );
@@ -180,7 +191,8 @@ export async function POST(request: NextRequest) {
             leadRecord.stage === 2 ? `Етап 2: зарплата ${leadRecord.salaryOffer || 'не вказано'}, житло ${leadRecord.housing || 'не вказано'}, людей у кімнаті ${leadRecord.peoplePerRoom || 'не вказано'}, графік ${leadRecord.schedule || 'не вказано'}` : 'Етап 1 збережено, деталі другого кроку ще не заповнені',
             `Джерело: ${leadRecord.source}`,
           ].filter(Boolean).join('. '),
-          utm_source: data.utm_source || 'Next.js API Gateway',
+          subject: leadRecord.subject || undefined,
+          utm_source: data.utm_source || (leadRecord.source === 'partner-agency' ? 'partner-agency' : 'Next.js API Gateway'),
           utm_campaign: data.utm_campaign || 'B2B Recruitment 2026',
           utm_medium: data.utm_medium || 'website_lead'
         })

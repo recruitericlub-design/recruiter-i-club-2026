@@ -40,6 +40,7 @@ export default function FloatingLeadBar() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [soundMuted, setSoundMuted] = useState(() => typeof window !== 'undefined' && !!sessionStorage.getItem('riclub_sound_muted'));
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -56,6 +57,15 @@ export default function FloatingLeadBar() {
   useEffect(() => {
     if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading, isOpen]);
+
+  // While scrolling, the closed bot plaque collapses to a round icon so
+  // it does not cover cards, dates and buttons in the content.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 240);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleSendMessage = async (queryText?: string) => {
     const textToSend = (queryText || input).trim();
@@ -109,6 +119,9 @@ export default function FloatingLeadBar() {
   };
 
   if (pathname?.startsWith('/portal')) return null;
+  // Partner agency pages have their own form and audience. Employer chat
+  // and estimate bar stay off them so the two funnels do not mix.
+  if (pathname?.startsWith('/partners') || pathname?.startsWith('/ru/partneram')) return null;
 
   return (
     <>
@@ -127,17 +140,17 @@ export default function FloatingLeadBar() {
           <button
             onClick={() => setIsOpen(true)}
             aria-label={isRu ? 'Открыть AI-ассистента' : 'Відкрити AI-асистента'}
-            className="ml-auto flex items-center gap-3 p-2.5 pr-4 rounded-full bg-[#0b1324] text-white border border-amber-500/50 shadow-2xl hover:border-amber-400 transition-all cursor-pointer"
+            className={`ml-auto flex items-center rounded-full bg-[#0b1324] text-white border border-amber-500/50 shadow-2xl hover:border-amber-400 transition-all cursor-pointer ${scrolled ? "p-2" : "gap-3 p-2.5 pr-4"}`}
           >
             <span className="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-400 flex items-center justify-center text-amber-300">
               <Bot className="w-5 h-5" />
             </span>
-            <span className="flex flex-col text-left">
+            {!scrolled && (<span className="flex flex-col text-left">
               <span className="font-extrabold text-xs leading-tight">{isRu ? 'AI-ассистент' : 'AI-асистент'}</span>
               <span className="text-[10px] text-amber-300 leading-none mt-0.5">
                 {isRu ? 'Задать вопрос' : 'Поставити запитання'}
               </span>
-            </span>
+            </span>)}
           </button>
         )}
 

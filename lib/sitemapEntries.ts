@@ -7,6 +7,7 @@ import { RU_PAGES } from '@/lib/ruPages';
 import { ruArticlesData } from '@/lib/ruArticlesData';
 import { parseUkDate } from '@/lib/ukDate';
 import { LANGUAGE_PAIRS } from '@/lib/languagePairs';
+import { PARTNER_PAIRS } from '@/lib/partnerPages';
 
 // Single source for sitemap.xml, sitemap-ua.xml and sitemap-ru.xml.
 export function getSitemapEntries(locale?: 'uk' | 'ru'): MetadataRoute.Sitemap {
@@ -89,11 +90,21 @@ export function getSitemapEntries(locale?: 'uk' | 'ru'): MetadataRoute.Sitemap {
     priority: 0.86,
   }));
 
-  const all = [...staticPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages, ...ruArticlePages];
+  const partnerPages = PARTNER_PAIRS.flatMap(([en, ru]) => [
+    { url: baseUrl + en, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.82 },
+    { url: baseUrl + ru, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.82 },
+  ]);
+  const all = [...staticPages, ...partnerPages, ...documentPages, ...industryPages, ...countryPages, ...countryProfessionPages, ...professionPages, ...ruPages, ...articlePages, ...ruArticlePages];
   const pairByPath = new Map<string, [string, string]>();
   for (const pair of LANGUAGE_PAIRS) { pairByPath.set(pair[0], pair); pairByPath.set(pair[1], pair); }
+  const partnerPairByPath = new Map<string, [string, string]>();
+  for (const pair of PARTNER_PAIRS) { partnerPairByPath.set(pair[0], pair); partnerPairByPath.set(pair[1], pair); }
   const entries = all.map((entry) => {
     const path = entry.url.replace(baseUrl, '') || '/';
+    const partnerPair = partnerPairByPath.get(path);
+    if (partnerPair) {
+      return { ...entry, alternates: { languages: { en: baseUrl + partnerPair[0], 'ru-UA': baseUrl + partnerPair[1], 'x-default': baseUrl + partnerPair[0] } } };
+    }
     const pair = pairByPath.get(path);
     if (!pair) return entry;
     return { ...entry, alternates: { languages: { 'uk-UA': baseUrl + pair[0], 'ru-UA': baseUrl + pair[1], 'x-default': baseUrl + pair[0] } } };
@@ -110,7 +121,7 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-export function renderSitemapXml(locale: 'uk' | 'ru'): string {
+export function renderSitemapXml(locale?: 'uk' | 'ru'): string {
   const urls = getSitemapEntries(locale).map((entry) => {
     const lastmod = entry.lastModified instanceof Date ? entry.lastModified.toISOString() : entry.lastModified;
     const alternates = entry.alternates?.languages
