@@ -147,7 +147,7 @@ export default function Footer() {
           {/* Col 5: Security / PIN Access */}
           <div>
             <h4 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
-              {isRu ? 'Личный кабинет' : 'Особистий кабінет'}
+              {isEn ? 'Employer account' : isRu ? 'Личный кабинет' : 'Особистий кабінет'}
             </h4>
             <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-3">
               <div className="flex items-center gap-2 text-amber-400 font-bold text-[11px]">

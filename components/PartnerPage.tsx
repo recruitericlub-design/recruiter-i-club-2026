@@ -17,24 +17,24 @@ const TEXT = {
     offerTitle: 'What your candidates get in Ukraine',
     offer: [
       ['Direct employment', 'The worker is employed by a specific Ukrainian employer. The work permit is tied to that employer, so the shift is stable and the rules are clear.'],
-      ['Work permit first for six months', 'Faster and cheaper to start, then extension. For India this also protects the visa appointment from a short permit expiring too early.'],
+      ['Work permit first for six months', 'A practical start, then extension. For India this also protects the visa appointment from a short permit expiring too early.'],
       ['Meeting via Moldova', 'Our own person in Chisinau meets the group and helps with the onward route. A worker without an employer representative can be stopped at the border.'],
       ['Housing and test order', 'Housing standard is maximum four people per room with kitchen, shower and toilet. We start with a test order from three people.'],
-      ['Candidate agrees first', 'Salary, region, housing and job are agreed with the candidate before we propose the person to the employer. No surprises after arrival.'],
+      ['Candidate agrees first', 'Job, region, housing and conditions are agreed with the candidate before we propose the person to the employer. No surprises after arrival.'],
       ['Safe regions only', 'We refuse dangerous and frontline orders. The candidate hears honestly where the job is.'],
     ],
     countriesTitle: 'Partner countries',
-    salary: 'Salary', timing: 'Timing', read: 'Partner page',
+    conditions: 'Conditions', timing: 'Timing', read: 'Partner page',
     howTitle: 'How partnership starts',
     steps: [
       'You send the agency form with licence number and real ready candidates.',
-      'We check the licence and agree professions, salary level and who pays at each stage.',
+      'We check the licence and agree professions and conditions individually for a specific employer request.',
       'You test candidates and interview them in their native language. We propose only people who agreed to the specific job.',
       'Employer approves candidates. Documents and work permit go through our lawyer with the employer.',
       'Group travels, our person meets them in Chisinau, workers start at the employer.',
     ],
     licenceTitle: 'Licence check comes first',
-    licenceText: 'Uzbekistan agencies are checked in the Migration Agency registry. India agents must have MEA registration with Active status on eMigrate. Azerbaijan agencies are checked manually: registration, who pays, real candidates. Agencies selling a Europe promise instead of Ukraine are not our partners.',
+    licenceText: 'Uzbekistan agencies are checked in the Migration Agency registry. India agents must have MEA registration with Active status on eMigrate. Azerbaijan agencies are checked manually: registration and real candidates. Agencies selling a Europe promise instead of Ukraine are not our partners.',
     contact: 'Prefer WhatsApp or email first?',
   },
   ru: {
@@ -44,24 +44,24 @@ const TEXT = {
     offerTitle: 'Что получают ваши кандидаты в Украине',
     offer: [
       ['Прямое трудоустройство', 'Работник оформлен к конкретному украинскому работодателю. Разрешение на работу привязано к этому работодателю, поэтому смена стабильная и правила понятные.'],
-      ['Разрешение сначала на шесть месяцев', 'Быстрее и дешевле на старте, дальше продление. Для Индии это еще защищает визовую запись от короткого разрешения, которое истечет слишком рано.'],
+      ['Разрешение сначала на шесть месяцев', 'Практичный старт, дальше продление. Для Индии это еще защищает визовую запись от короткого разрешения, которое истечет слишком рано.'],
       ['Встреча через Молдову', 'Свой человек в Кишиневе встречает группу и помогает с дальнейшим маршрутом. Работника без представителя работодателя могут остановить на границе.'],
       ['Жилье и тестовый заказ', 'Стандарт жилья максимум четверо в комнате, кухня, душ и туалет. Начинаем с тестового заказа от трех человек.'],
-      ['Кандидат соглашается первым', 'Зарплата, регион, жилье и работа согласованы с кандидатом до предложения работодателю. Никаких сюрпризов после приезда.'],
+      ['Кандидат соглашается первым', 'Работа, регион, жилье и условия согласованы с кандидатом до предложения работодателю. Никаких сюрпризов после приезда.'],
       ['Только безопасные регионы', 'Опасные и прифронтовые заказы отказываем. Кандидат честно слышит, где находится работа.'],
     ],
     countriesTitle: 'Страны партнеров',
-    salary: 'Зарплата', timing: 'Срок', read: 'Страница партнера',
+    conditions: 'Условия', timing: 'Срок', read: 'Страница партнера',
     howTitle: 'Как начинается партнерство',
     steps: [
       'Вы отправляете форму агентства с номером лицензии и реально готовыми кандидатами.',
-      'Проверяем лицензию и согласовываем профессии, уровень зарплаты и кто платит на каждом этапе.',
+      'Проверяем лицензию и согласовываем профессии и условия индивидуально под конкретный запрос работодателя.',
       'Вы тестируете кандидатов и собеседование ведете на родном языке. Предлагаем только людей, согласившихся на конкретную работу.',
       'Работодатель одобряет кандидатов. Документы и разрешение ведет наш юрист с работодателем.',
       'Группа выезжает, свой человек встречает в Кишиневе, работники выходят к работодателю.',
     ],
     licenceTitle: 'Сначала проверка лицензии',
-    licenceText: 'Агентства Узбекистана проверяем по реестру Миграционного агентства. Агенты Индии должны иметь регистрацию MEA со статусом Active на eMigrate. Агентства Азербайджана проверяем вручную: регистрация, кто платит, реальные кандидаты. Агентства, продающие обещание Европы вместо Украины, не наши партнеры.',
+    licenceText: 'Агентства Узбекистана проверяем по реестру Миграционного агентства. Агенты Индии должны иметь регистрацию MEA со статусом Active на eMigrate. Агентства Азербайджана проверяем вручную: регистрация и реальные кандидаты. Агентства, продающие обещание Европы вместо Украины, не наши партнеры.',
     contact: 'Сначала удобнее WhatsApp или email?',
   },
 } as const;
@@ -85,8 +85,8 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
         {country && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
-              <span className="block text-xs font-black uppercase text-emerald-700">{t.salary}</span>
-              <span className="block mt-2 text-lg font-black text-slate-900">{country.salary[locale]}</span>
+              <span className="block text-xs font-black uppercase text-emerald-700">{t.conditions}</span>
+              <span className="block mt-2 text-lg font-black text-slate-900">{country.conditions[locale]}</span>
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-5">
               <span className="block text-xs font-black uppercase text-slate-500">{t.timing}</span>
@@ -138,7 +138,7 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
             <Link key={c.slug} href={partnerCountryPath(c, locale)} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition">
               <span className="text-xs font-black uppercase tracking-wide text-emerald-700">{c.status[locale]}</span>
               <span className="block mt-2 text-xl font-black text-slate-900">{c.name[locale]}</span>
-              <span className="block mt-3 text-sm text-slate-700"><strong>{t.salary}:</strong> {c.salary[locale]}</span>
+              <span className="block mt-3 text-sm text-slate-700"><strong>{t.conditions}:</strong> {c.conditions[locale]}</span>
               <span className="block mt-1 text-sm text-slate-700"><strong>{t.timing}:</strong> {c.timing[locale]}</span>
               <span className="block mt-4 text-sm font-black text-emerald-700">{t.read} →</span>
             </Link>
@@ -175,6 +175,11 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
       </section>
 
       <PartnerAgencyForm locale={locale} defaultCountry={defaultCountry} />
+      <div className="fixed bottom-0 inset-x-0 z-40 flex gap-2 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] sm:hidden">
+        <a href="#partner-form" className="flex-1 rounded-xl bg-emerald-600 px-3 py-3 text-center text-xs font-black text-white">{locale === 'en' ? 'Partner application' : 'Заявка агентства'}</a>
+        <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="rounded-xl bg-[#128c4a] px-4 py-3 text-xs font-black text-white">WhatsApp</a>
+      </div>
+      <div className="h-16 sm:hidden" />
     </div>
   );
 }

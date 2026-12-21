@@ -10,8 +10,7 @@ const TEXT = {
     country: 'Agency country', agency: 'Agency name', licence: 'Licence type and number',
     website: 'Agency website', professions: 'Professions you can supply',
     ready: 'How many candidates are really ready', timelines: 'Your realistic timelines',
-    payment: 'Who pays and at what stage', contact: 'Contact person',
-    whatsapp: 'WhatsApp number', email: 'Email',
+    contact: 'Contact person', whatsapp: 'WhatsApp number', email: 'Email',
     consent: 'I agree that Recruiter I Club may contact our agency about partnership.',
     submit: 'Send partner application', sending: 'Sending...',
     error: 'Please fill the required fields marked with *. Licence, professions, ready candidates, WhatsApp and email help us answer faster.',
@@ -26,8 +25,7 @@ const TEXT = {
     country: 'Страна агентства', agency: 'Название агентства', licence: 'Тип лицензии и номер',
     website: 'Сайт агентства', professions: 'Профессии, которые можете поставлять',
     ready: 'Сколько кандидатов реально готово', timelines: 'Ваши реальные сроки',
-    payment: 'Кто платит и на каком этапе', contact: 'Контактное лицо',
-    whatsapp: 'Номер WhatsApp', email: 'Email',
+    contact: 'Контактное лицо', whatsapp: 'Номер WhatsApp', email: 'Email',
     consent: 'Согласен, что Recruiter I Club свяжется с нашим агентством по партнерству.',
     submit: 'Отправить заявку агентства', sending: 'Отправляем...',
     error: 'Заполните обязательные поля со звездочкой. Лицензия, профессии, готовые кандидаты, WhatsApp и email помогают ответить быстрее.',
@@ -69,7 +67,6 @@ export default function PartnerAgencyForm({ locale, defaultCountry }: { locale: 
           profession: get('professions'),
           headcount: get('readyCandidates'),
           timelines: get('timelines'),
-          paymentTerms: get('paymentTerms'),
           name: get('contactPerson') || get('agency'),
           phone: get('whatsapp'),
           email: get('email'),
@@ -84,7 +81,6 @@ export default function PartnerAgencyForm({ locale, defaultCountry }: { locale: 
             `Professions: ${get('professions')}`,
             `Ready candidates: ${get('readyCandidates')}`,
             `Timelines: ${get('timelines')}`,
-            `Who pays and stage: ${get('paymentTerms')}`,
             `WhatsApp: ${get('whatsapp')}`,
             `Email: ${get('email')}`,
           ].filter(Boolean).join('. '),
@@ -150,8 +146,6 @@ export default function PartnerAgencyForm({ locale, defaultCountry }: { locale: 
           <input id="partner-timelines" name="timelines" required className={input} placeholder={locale === 'en' ? 'Ready in 2-3 weeks' : 'Готовы за 2-3 недели'} />
         </div>
         <div className="sm:col-span-2">
-          <label className={label} htmlFor="partner-payment">{t.payment} *</label>
-          <input id="partner-payment" name="paymentTerms" required className={input} placeholder={locale === 'en' ? 'Employer pays after permit, candidate pays travel...' : 'Работодатель платит после разрешения, кандидат платит дорогу...'} />
         </div>
         <div>
           <label className={label} htmlFor="partner-contact">{t.contact}</label>
