@@ -89,7 +89,7 @@ export default function Footer() {
               {isRu ? 'Страны отбора' : 'Країни відбору'}
             </h4>
             <ul className="space-y-2.5">
-              <li><Link href={isRu ? '/ru/rabotniki-iz-uzbekistana' : '/countries/uzbekistan'} className="hover:text-white transition-colors">{isRu ? 'Узбекистан (4–7 недель)' : 'Узбекистан (4–7 тижнів)'}</Link></li>
+              <li><Link href={isRu ? '/ru/rabotniki-iz-uzbekistana' : '/countries/uzbekistan'} className="hover:text-white transition-colors">{isRu ? 'Узбекистан (20–45 дней)' : 'Узбекистан (20–45 днів)'}</Link></li>
               <li><Link href={isRu ? '/ru/rabotniki-iz-indii' : '/countries/india'} className="hover:text-white transition-colors">{isRu ? 'Индия (Сварщики 6G, ЧПУ)' : 'Індія (Зварювальники 6G, ЧПК)'}</Link></li>
               <li><Link href={isRu ? '/ru/rabotniki-iz-nepala' : '/countries/nepal'} className="hover:text-white transition-colors">{isRu ? 'Непал (маршрут проверяем)' : 'Непал (маршрут перевіряємо)'}</Link></li>
               <li><Link href={isRu ? '/ru/rabotniki-iz-bangladesh' : '/countries/bangladesh'} className="hover:text-white transition-colors">{isRu ? 'Бангладеш (Производство)' : 'Бангладеш (Виробництво)'}</Link></li>
