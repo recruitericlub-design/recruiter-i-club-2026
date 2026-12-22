@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-telegram-report": {
+      "schedule": "0 9 * * *",
+      "timezone": "Europe/Kyiv",
+      "jitter": 15,
+      "path": "/api/telegram/report",
+      "requestMethod": "GET"
+    }
+  }
+}

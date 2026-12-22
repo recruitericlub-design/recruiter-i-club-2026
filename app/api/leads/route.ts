@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { dbQuery } from '@/lib/db';
+import { notifyLeadToTelegram } from '@/lib/telegram';
 
 export const dynamic = 'force-dynamic';
 
@@ -114,7 +115,17 @@ export async function POST(request: NextRequest) {
       if (leadRecord.stage === 2 && /^[0-9a-f-]{36}$/i.test(incomingDealId)) {
         const existing = await dbQuery(`SELECT "customFields" FROM "Deal" WHERE id = $1 LIMIT 1`, [incomingDealId]);
         if (existing.rows.length > 0) {
-          const prev = typeof existing.rows[0].customFields === 'object' && existing.rows[0].customFields ? existing.rows[0].customFields : {};
+          let prev: Record<string, unknown> = {};
+          const rawPrev = existing.rows[0].customFields;
+          if (typeof rawPrev === 'string' && rawPrev.trim()) {
+            try {
+              prev = JSON.parse(rawPrev);
+            } catch {
+              prev = {};
+            }
+          } else if (rawPrev && typeof rawPrev === 'object') {
+            prev = rawPrev;
+          }
           await dbQuery(`UPDATE "Deal" SET "customFields" = $2, "updatedAt" = NOW() WHERE id = $1`, [
             incomingDealId,
             JSON.stringify({
@@ -221,6 +232,39 @@ export async function POST(request: NextRequest) {
       }).then(() => clearTimeout(timeoutId)).catch(() => clearTimeout(timeoutId));
     } catch (crmErr) {
       console.error('[CRM Webhook Forward Error]:', crmErr);
+    }
+
+    // 3. Instant Telegram bot notification (awaited safely so Vercel serverless never kills it mid-flight)
+    try {
+      await notifyLeadToTelegram({
+        kind: leadRecord.source === 'partner-agency' ? 'partner' : 'employer',
+        stage: leadRecord.stage === 2 ? 2 : 1,
+        leadId: leadRecord.id,
+        dealId: (leadRecord as unknown as { dealId?: string }).dealId || String(data.dealId || ''),
+        company: leadRecord.company !== 'Не вказано' ? leadRecord.company : undefined,
+        name: leadRecord.name !== 'Не вказано' ? leadRecord.name : undefined,
+        phone: leadRecord.phone !== 'Не вказано' ? leadRecord.phone : undefined,
+        email: leadRecord.email || undefined,
+        profession: leadRecord.industry !== 'Не вказано' ? leadRecord.industry : undefined,
+        workersNeeded: leadRecord.workersNeeded || undefined,
+        country: leadRecord.country || undefined,
+        city: leadRecord.city || undefined,
+        desiredStart: leadRecord.desiredStart || undefined,
+        preferredContact: leadRecord.messenger || undefined,
+        page: leadRecord.page || undefined,
+        source: leadRecord.source || undefined,
+        calculatorSummary: leadRecord.calculatorSummary || undefined,
+        candidateName: leadRecord.candidateName || undefined,
+        salaryOffer: leadRecord.salaryOffer || undefined,
+        housing: leadRecord.housing || undefined,
+        peoplePerRoom: leadRecord.peoplePerRoom || undefined,
+        schedule: leadRecord.schedule || undefined,
+        timelines: leadRecord.timelines || undefined,
+        agencyWebsite: leadRecord.agencyWebsite || undefined,
+        comment: leadRecord.comment || undefined,
+      });
+    } catch (tgErr) {
+      console.warn('[Telegram Lead Notify Warning]:', (tgErr as Error)?.message);
     }
 
     return NextResponse.json({

@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingLeadBar from '@/components/FloatingLeadBar';
 import HtmlLangSync from '@/components/HtmlLangSync';
+import SiteAnalytics from '@/components/SiteAnalytics';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.recruiter-i.club'),
@@ -103,6 +104,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-amber-500 selection:text-slate-950 font-sans">
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNC9R8VH" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript>
         <HtmlLangSync />
+        <SiteAnalytics />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

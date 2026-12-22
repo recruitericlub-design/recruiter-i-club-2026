@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ModelRouterService } from '@/lib/modelRouter';
 import { ChatSessionService } from '@/lib/chatSessions';
+import { claimReportLock } from '@/lib/siteAnalytics';
+import { notifyLeadToTelegram } from '@/lib/telegram';
 
 export async function POST(req: NextRequest) {
   try {
@@ -40,6 +42,23 @@ export async function POST(req: NextRequest) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(crmPayload)
         }).catch(() => {});
+
+        const phoneKey = String(profile.phone).replace(/\D/g, '').slice(-9);
+        const lockKey = `chat_lead:${currentSessionId}:${phoneKey}`;
+        const shouldNotify = await claimReportLock(lockKey, `AI chat lead ${phoneKey}`).catch(() => false);
+        if (shouldNotify) {
+          await notifyLeadToTelegram({
+            kind: 'ai_chat',
+            stage: 1,
+            name: profile.name || undefined,
+            phone: profile.phone,
+            profession: profile.trade || undefined,
+            workersNeeded: profile.headcount || undefined,
+            city: profile.location || undefined,
+            page: typeof page === 'string' ? page : undefined,
+            chatSnippet: formattedHistory.slice(-300),
+          });
+        }
       } catch (crmErr) {
         console.warn('CRM dispatch error:', crmErr);
       }

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { Send, Bot, User, X, MessageSquare, Phone, Minimize2 } from 'lucide-react';
 import QuotaBookingModal from './QuotaBookingModal';
+import { sendSiteEvent } from './SiteAnalytics';
 import { CONTACTS } from '@/lib/siteFacts';
 
 interface ChatMessage {
@@ -146,7 +147,10 @@ export default function FloatingLeadBar() {
               <span>WhatsApp</span>
             </a>
             <button
-              onClick={() => setIsOpen(true)}
+              onClick={() => {
+                sendSiteEvent('chat_open', pathname || '/');
+                setIsOpen(true);
+              }}
               aria-label={isRu ? 'Открыть AI-ассистента' : 'Відкрити AI-асистента'}
               className="inline-flex items-center justify-center gap-1 min-h-[44px] rounded-xl bg-[#0b1324] hover:bg-slate-800 text-white border border-amber-500/40 font-bold text-[11px] min-[375px]:text-xs px-2.5 py-2.5 transition cursor-pointer shrink-0"
             >
@@ -161,7 +165,10 @@ export default function FloatingLeadBar() {
       <div className={`fixed z-50 ${isOpen ? 'inset-x-3 bottom-3 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[390px]' : 'hidden sm:block sm:bottom-5 sm:right-5 w-auto'} ${isModalOpen ? 'hidden' : ''}`}>
         {!isOpen && (
           <button
-            onClick={() => setIsOpen(true)}
+            onClick={() => {
+              sendSiteEvent('chat_open', pathname || '/');
+              setIsOpen(true);
+            }}
             aria-label={isRu ? 'Открыть AI-ассистента' : 'Відкрити AI-асистента'}
             className={`ml-auto flex items-center rounded-full bg-[#0b1324] text-white border border-amber-500/50 shadow-2xl hover:border-amber-400 transition-all cursor-pointer ${scrolled ? "p-2" : "gap-3 p-2.5 pr-4"}`}
           >
