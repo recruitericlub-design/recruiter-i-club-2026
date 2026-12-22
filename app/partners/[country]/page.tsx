@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ country: 
     title: `${country.name.en} Recruitment Partner Ukraine | Send Workers to Ukraine Legally`,
     description: `${country.name.en} partner agencies: conditions discussed individually, timing ${country.timing.en}. Direct employment in Ukraine, six-month work permit, housing max four per room, test order from three.`,
     alternates: { canonical: url, languages: { en: url, 'ru-UA': ruUrl, 'x-default': url } },
-twitter: { card: 'summary_large_image', title: `${country.name.en} Recruitment Partner Ukraine`, description: 'Conditions discussed individually after licence check.' },
-    openGraph: { title: `${country.name.en} Recruitment Partner Ukraine`, description: `Conditions discussed individually. Timing ${country.timing.en}.`, url, siteName: 'Recruiter I Club', locale: 'en_US', type: 'website' },
+    twitter: { card: 'summary_large_image', title: `${country.name.en} Recruitment Partner Ukraine`, description: 'Cooperation terms discussed individually after introduction.' },
+    openGraph: { title: `${country.name.en} Recruitment Partner Ukraine`, description: `Cooperation terms discussed individually. Timing ${country.timing.en}.`, url, siteName: 'Recruiter I Club', locale: 'en_US', type: 'website' },
   };
 }
 

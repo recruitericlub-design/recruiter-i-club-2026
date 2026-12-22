@@ -80,8 +80,8 @@ export default function BlogIndexPage() {
       
       {/* Editorial Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold uppercase tracking-wider">
-          <BookOpen className="w-4 h-4 text-blue-600" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+          <BookOpen className="w-4 h-4 text-emerald-700" />
           База знань &amp; Юридична аналітика 2026
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">

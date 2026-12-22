@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { articlesData } from '@/lib/articlesData';
+import { ruArticlesData } from '@/lib/ruArticlesData';
 
 export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
@@ -60,29 +61,29 @@ export default function KnowledgeBaseSection({ locale = 'uk' }: { locale?: 'uk' 
       ];
 
   return (
-    <section id="knowledge-base-hub" className="py-20 bg-warm-paper border-b border-slate-200/80">
+    <section id="knowledge-base-hub" className="py-20 bg-white border-t border-slate-200/80">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-300 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3">
+              <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
               {isRu ? 'Статьи и разъяснения для работодателей' : 'Статті та роз’яснення для роботодавців'}
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
               {isRu ? (
-                <>База знаний: <span className="text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-0.5 rounded-xl">Все о найме в Украине</span></>
+                <>База знаний:{' '}<span className="text-emerald-700">Все о найме в Украине</span></>
               ) : (
-                <>База знань: <span className="text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-0.5 rounded-xl">Усе про найм в Україні</span></>
+                <>База знань:{' '}<span className="text-emerald-700">Усе про найм в Україні</span></>
               )}
             </h2>
           </div>
           <div>
             <Link 
               href={isRu ? '/ru/blog' : '/blog'} 
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group"
             >
-              <span>{isRu ? `Все статьи (${articlesData.length})` : `Всі статті (${articlesData.length})`}</span>
+              <span>{isRu ? `Все статьи (${ruArticlesData.length})` : `Всі статті (${articlesData.length})`}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
           </div>

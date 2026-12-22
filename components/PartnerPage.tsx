@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { Mail, MessageSquare, ArrowRight } from 'lucide-react';
 import PartnerAgencyForm from './PartnerAgencyForm';
+import CountryFlag, { countryCodeFromSlug } from './CountryFlag';
 import {
   PARTNER_COUNTRIES,
   partnerCountryPath,
@@ -27,14 +29,14 @@ const TEXT = {
     conditions: 'Conditions', timing: 'Timing', read: 'Partner page',
     howTitle: 'How partnership starts',
     steps: [
-      'You send the agency form with licence number and real ready candidates.',
-      'We check the licence and agree professions and conditions individually for a specific employer request.',
+      'You fill in the short partner form or message us on WhatsApp / email.',
+      'We get acquainted and discuss professions, timelines and cooperation terms individually for current employer requests.',
       'You test candidates and interview them in their native language. We propose only people who agreed to the specific job.',
       'Employer approves candidates. Documents and work permit go through our lawyer with the employer.',
       'Group travels, our person meets them in Chisinau, workers start at the employer.',
     ],
-    licenceTitle: 'Licence check comes first',
-    licenceText: 'Uzbekistan agencies are checked in the Migration Agency registry. India agents must have MEA registration with Active status on eMigrate. Azerbaijan agencies are checked manually: registration and real candidates. Agencies selling a Europe promise instead of Ukraine are not our partners.',
+    termsTitle: 'Individual terms after introduction',
+    termsText: 'We discuss all cooperation details individually once we know your agency, country and candidate profiles. Every order is legal direct employment in Ukraine in safe regions. Agencies selling a Europe promise instead of Ukraine are not our partners.',
     contact: 'Prefer WhatsApp or email first?',
   },
   ru: {
@@ -54,14 +56,14 @@ const TEXT = {
     conditions: 'Условия', timing: 'Срок', read: 'Страница партнера',
     howTitle: 'Как начинается партнерство',
     steps: [
-      'Вы отправляете форму агентства с номером лицензии и реально готовыми кандидатами.',
-      'Проверяем лицензию и согласовываем профессии и условия индивидуально под конкретный запрос работодателя.',
-      'Вы тестируете кандидатов и собеседование ведете на родном языке. Предлагаем только людей, согласившихся на конкретную работу.',
+      'Вы заполняете короткую форму агентства или пишете нам в WhatsApp / на почту.',
+      'Знакомимся и обсуждаем профессии, сроки и условия сотрудничества индивидуально под актуальные запросы предприятий.',
+      'Вы тестируете кандидатов и ведете собеседование на родном языке. Предлагаем только людей, согласившихся на конкретную работу.',
       'Работодатель одобряет кандидатов. Документы и разрешение ведет наш юрист с работодателем.',
       'Группа выезжает, свой человек встречает в Кишиневе, работники выходят к работодателю.',
     ],
-    licenceTitle: 'Сначала проверка лицензии',
-    licenceText: 'Агентства Узбекистана проверяем по реестру Миграционного агентства. Агенты Индии должны иметь регистрацию MEA со статусом Active на eMigrate. Агентства Азербайджана проверяем вручную: регистрация и реальные кандидаты. Агентства, продающие обещание Европы вместо Украины, не наши партнеры.',
+    termsTitle: 'Условия обсуждаем индивидуально',
+    termsText: 'Все детали партнерства согласуем индивидуально после знакомства с вашим агентством, страной и профилями кандидатов. Работаем только по прямому легальному трудоустройству в безопасных регионах Украины. Агентства, продающие обещание Европы вместо Украины, не наши партнеры.',
     contact: 'Сначала удобнее WhatsApp или email?',
   },
 } as const;
@@ -79,7 +81,10 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
       <header className="space-y-5">
-        <p className="text-xs font-black uppercase tracking-widest text-emerald-700">{t.eyebrow}</p>
+        <div className="inline-flex items-center gap-2">
+          {country && <CountryFlag code={countryCodeFromSlug(country.slug)} className="w-5 h-3.5" />}
+          <p className="text-xs font-black uppercase tracking-widest text-emerald-700">{t.eyebrow}</p>
+        </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight max-w-4xl">{title}</h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl">{intro}</p>
         {country && (
@@ -98,12 +103,19 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
             </div>
           </div>
         )}
-        <div className="flex flex-wrap gap-3">
-          <a href="#partner-form" className="inline-flex items-center justify-center rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm px-6 py-3.5 transition">
-            {locale === 'en' ? 'Apply as partner agency' : 'Заявка агентства'}
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+          <a href="#partner-form" className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 shadow-md transition">
+            <span>{locale === 'en' ? 'Apply as partner agency' : 'Заявка агентства'}</span>
+            <ArrowRight className="w-4 h-4" />
           </a>
-          <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#128c4a] hover:bg-[#0f7a3f] text-white font-black text-sm px-6 py-3.5 transition">WhatsApp</a>
-          <a href={CONTACTS.emailHref} className="inline-flex items-center justify-center rounded-full bg-white border border-slate-300 text-slate-900 font-black text-sm px-6 py-3.5 transition">{CONTACTS.email}</a>
+          <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-white border border-emerald-600 text-emerald-800 hover:bg-emerald-50 font-bold text-sm px-5 py-3 transition">
+            <MessageSquare className="w-4 h-4 shrink-0" />
+            <span>WhatsApp</span>
+          </a>
+          <a href={CONTACTS.emailHref} className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl bg-white border border-slate-300 text-slate-800 hover:border-slate-500 font-bold text-sm px-5 py-3 transition">
+            <Mail className="w-4 h-4 text-slate-500 shrink-0" />
+            <span>{CONTACTS.email}</span>
+          </a>
         </div>
       </header>
 
@@ -115,7 +127,7 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
               <li key={point} className="flex gap-3 text-slate-700 leading-relaxed"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-600" /><span>{point}</span></li>
             ))}
           </ul>
-          <p className="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800">{country.licence[locale]}</p>
+          <p className="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800">{country.partnershipNote[locale]}</p>
         </section>
       )}
 
@@ -134,15 +146,30 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
       <section className="space-y-5">
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900">{t.countriesTitle}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {PARTNER_COUNTRIES.map((c) => (
-            <Link key={c.slug} href={partnerCountryPath(c, locale)} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition">
-              <span className="text-xs font-black uppercase tracking-wide text-emerald-700">{c.status[locale]}</span>
-              <span className="block mt-2 text-xl font-black text-slate-900">{c.name[locale]}</span>
-              <span className="block mt-3 text-sm text-slate-700"><strong>{t.conditions}:</strong> {c.conditions[locale]}</span>
-              <span className="block mt-1 text-sm text-slate-700"><strong>{t.timing}:</strong> {c.timing[locale]}</span>
-              <span className="block mt-4 text-sm font-black text-emerald-700">{t.read} →</span>
-            </Link>
-          ))}
+          {PARTNER_COUNTRIES.map((c) => {
+            const isCurrent = country?.slug === c.slug;
+            return (
+              <Link
+                key={c.slug}
+                href={partnerCountryPath(c, locale)}
+                className={`rounded-3xl border bg-white p-6 shadow-sm hover:border-emerald-500 hover:shadow-md transition ${
+                  isCurrent ? 'border-emerald-500 ring-1 ring-emerald-500/20' : 'border-slate-200'
+                }`}
+              >
+                <span className="text-xs font-black uppercase tracking-wide text-emerald-700">{c.status[locale]}</span>
+                <span className="flex items-center gap-2.5 mt-2 text-xl font-black text-slate-900">
+                  <CountryFlag code={countryCodeFromSlug(c.slug)} className="w-6 h-4" />
+                  <span>{c.name[locale]}</span>
+                </span>
+                <span className="block mt-3 text-sm text-slate-700"><strong>{t.conditions}:</strong> {c.conditions[locale]}</span>
+                <span className="block mt-1 text-sm text-slate-700"><strong>{t.timing}:</strong> {c.timing[locale]}</span>
+                <span className="inline-flex items-center gap-1 mt-4 text-sm font-black text-emerald-700">
+                  <span>{t.read}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
+            );
+          })}
         </div>
         {country && (
           <Link href={partnerHubPath(locale)} className="inline-block text-sm font-black text-emerald-700 hover:text-emerald-800">
@@ -164,20 +191,29 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
           </ol>
         </div>
         <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
-          <h2 className="text-2xl font-black text-slate-900">{t.licenceTitle}</h2>
-          <p className="mt-4 text-slate-800 leading-relaxed">{t.licenceText}</p>
+          <h2 className="text-2xl font-black text-slate-900">{t.termsTitle}</h2>
+          <p className="mt-4 text-slate-800 leading-relaxed">{t.termsText}</p>
           <p className="mt-5 text-sm font-bold text-slate-700">{t.contact}</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="rounded-full bg-[#128c4a] text-white font-black text-sm px-5 py-3">WhatsApp {CONTACTS.phoneDisplay}</a>
-            <a href={CONTACTS.emailHref} className="rounded-full bg-white border border-slate-300 text-slate-900 font-black text-sm px-5 py-3">{CONTACTS.email}</a>
+            <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 shadow-sm transition">
+              <MessageSquare className="w-4 h-4 shrink-0" />
+              <span>WhatsApp {CONTACTS.phoneDisplay}</span>
+            </a>
+            <a href={CONTACTS.emailHref} className="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-white border border-slate-300 hover:border-slate-500 text-slate-900 font-bold text-sm px-5 py-2.5 transition">
+              <Mail className="w-4 h-4 text-slate-500 shrink-0" />
+              <span>{CONTACTS.email}</span>
+            </a>
           </div>
         </div>
       </section>
 
       <PartnerAgencyForm locale={locale} defaultCountry={defaultCountry} />
-      <div className="fixed bottom-0 inset-x-0 z-40 flex gap-2 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] sm:hidden">
-        <a href="#partner-form" className="flex-1 rounded-xl bg-emerald-600 px-3 py-3 text-center text-xs font-black text-white">{locale === 'en' ? 'Partner application' : 'Заявка агентства'}</a>
-        <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="rounded-xl bg-[#128c4a] px-4 py-3 text-xs font-black text-white">WhatsApp</a>
+      <div className="fixed bottom-0 inset-x-0 z-40 flex gap-2 border-t border-slate-200 bg-white/95 backdrop-blur-md px-3 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] sm:hidden">
+        <a href="#partner-form" className="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-2.5 text-center text-xs font-bold text-white shadow-sm">{locale === 'en' ? 'Partner application' : 'Заявка агентства'}</a>
+        <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl bg-emerald-50 border border-emerald-300 px-4 py-2.5 text-xs font-bold text-emerald-800">
+          <MessageSquare className="w-4 h-4 shrink-0" />
+          <span>WhatsApp</span>
+        </a>
       </div>
       <div className="h-16 sm:hidden" />
     </div>

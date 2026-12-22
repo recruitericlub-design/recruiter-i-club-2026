@@ -1,4 +1,5 @@
 import React from 'react';
+import { Scale, ShieldCheck } from 'lucide-react';
 
 export default function GuaranteesSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
@@ -8,16 +9,17 @@ export default function GuaranteesSection({ locale = 'uk' }: { locale?: 'uk' | '
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
         
         <div className="max-w-3xl mb-16">
-          <span className="inline-flex items-center gap-2 rounded-full uppercase tracking-wide bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-4 py-1.5 mb-5">
-            {isRu ? '🛡️ ГАРАНТИИ БЕЗОПАСНОСТИ И СПОКОЙСТВИЯ' : '🛡️ ГАРАНТІЇ БЕЗПЕКИ ТА СПОКОЮ'}
+          <span className="inline-flex items-center gap-2 rounded-full uppercase tracking-wide bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-4 py-1.5 mb-5">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            {isRu ? 'ГАРАНТИИ БЕЗОПАСНОСТИ И СПОКОЙСТВИЯ' : 'ГАРАНТІЇ БЕЗПЕКИ ТА СПОКОЮ'}
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-5">
             {isRu ? 'Условия фиксируем в договоре' : 'Умови фіксуємо в договорі'}
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
             {isRu 
-              ? 'Пакет под ключ от $500 со всеми документами оплачиваете этапами: небольшой вход запускает заказ, финальный расчет после приезда и выхода работника на работу. Зарплату, месячные расходы и порядок замены показываем в смете и договоре до подписания.'
-              : 'Пакет під ключ від $500 з усіма документами сплачуєте етапами: невеликий вхід запускає замовлення, фінальний розрахунок після приїзду і виходу працівника на роботу. Зарплату, місячні витрати і порядок заміни показуємо в кошторисі та договорі до підписання.'
+              ? 'Пакет под ключ от $500 за работника со всеми документами — это не комиссия и не процент от зарплаты (госсбор и оформление уже внутри). Оплата этапами: небольшой вход запускает заказ, финальный расчет после приезда и выхода работника на работу. Зарплату, стандарт жилья (максимум 4 человека в комнате, кухня, душ, туалет) и порядок замены фиксируем в смете и договоре до подписания.'
+              : 'Пакет під ключ від $500 за працівника з усіма документами — це не комісія і не відсоток від зарплати (держзбір та оформлення вже всередині). Сплачуєте етапами: невеликий вхід запускає замовлення, фінальний розрахунок після приїзду і виходу працівника на роботу. Зарплату, стандарт житла (максимум 4 людини в кімнаті, кухня, душ, туалет) і порядок заміни фіксуємо в кошторисі та договорі до підписання.'
             }
           </p>
         </div>
@@ -45,8 +47,8 @@ export default function GuaranteesSection({ locale = 'uk' }: { locale?: 'uk' | '
             </h3>
             <p className="text-slate-300 text-sm leading-relaxed">
               {isRu
-                ? 'Минимальный вход запускает заказ и поиск. Пакет под ключ от $500 за работника со всеми документами. Небольшой вход запускает заказ, дальше этапы по процессу, финальный расчет после приезда и выхода человека на работу. Точные этапы фиксируем на консультации и в договоре.'
-                : 'Мінімальний вхід запускає замовлення і пошук. Пакет під ключ від $500 за працівника з усіма документами. Невеликий вхід запускає замовлення, далі етапи за процесом, фінальний розрахунок після приїзду і виходу людини на роботу. Точні етапи фіксуємо на консультації та в договорі.'
+                ? 'Пакет под ключ от $500 за работника со всеми документами (это не комиссия и не процент от зарплаты; госсбор уже внутри пакета и сверху не добавляется). Небольшой вход запускает заказ, дальше этапы по процессу, финальный расчет после приезда и выхода человека на работу. Точные этапы фиксируем на консультации и в договоре.'
+                : 'Пакет під ключ від $500 за працівника з усіма документами (це не комісія і не відсоток від зарплати; держзбір уже всередині пакета і зверху не додається). Невеликий вхід запускає замовлення, далі етапи за процесом, фінальний розрахунок після приїзду і виходу людини на роботу. Точні етапи фіксуємо на консультації та в договорі.'
               }
             </p>
           </div>
@@ -67,12 +69,12 @@ export default function GuaranteesSection({ locale = 'uk' }: { locale?: 'uk' | '
           <div className="glass-navy-card rounded-2xl p-8 lg:p-10">
             <div className="text-3xl lg:text-4xl font-black font-bold text-emerald-400 mb-3">04</div>
             <h3 className="text-xl sm:text-2xl font-bold mb-3">
-              {isRu ? 'Отбор и проверка навыков' : 'Відбір і перевірка навичок'}
+              {isRu ? 'Отбор, проверка навыков и стандарт жилья' : 'Відбір, перевірка навичок і стандарт житла'}
             </h3>
             <p className="text-slate-300 text-sm leading-relaxed">
               {isRu
-                ? 'Кандидатов проверяем по специальности и показываем работодателю материалы отбора до утверждения. Наличие людей по конкретной профессии подтверждаем под ваш запрос.'
-                : 'Кандидатів перевіряємо за спеціальністю і показуємо роботодавцю матеріали відбору до затвердження. Наявність людей за конкретною професією підтверджуємо під ваш запит.'
+                ? 'Кандидатов проверяем по специальности и показываем материалы отбора до утверждения. Чтобы бригада держалась год и дольше, заранее согласуем стандарт жилья: максимум 4 человека в комнате, кухня, душ и туалет.'
+                : 'Кандидатів перевіряємо за спеціальністю і показуємо матеріали відбору до затвердження. Щоб бригада трималася рік і довше, заздалегідь погоджуємо стандарт житла: максимум 4 людини в кімнаті, кухня, душ і туалет.'
               }
             </p>
           </div>
@@ -82,7 +84,9 @@ export default function GuaranteesSection({ locale = 'uk' }: { locale?: 'uk' | '
         {/* Legal Immunity Banner */}
         <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">⚖</span>
+            <span className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <Scale className="w-5 h-5" />
+            </span>
             <div className="text-xs sm:text-sm">
               <strong className="text-white">
                 {isRu ? 'Договор и документы компании:' : 'Договір і документи компанії:'}
@@ -96,8 +100,8 @@ export default function GuaranteesSection({ locale = 'uk' }: { locale?: 'uk' | '
             </div>
           </div>
           <a
-            href="/company-documents"
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition"
+            href={isRu ? '/ru/dokumenty-kompanii' : '/company-documents'}
+            className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition"
           >
             {isRu ? 'Запросить проект договора' : 'Запросити проєкт договору'}
           </a>

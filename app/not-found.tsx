@@ -16,7 +16,7 @@ export default function NotFound() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-left">
           <Link href={isRu ? '/ru#catalog' : '/#catalog'} className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-amber-500/50 hover:bg-amber-50/30 transition-all text-slate-800 group">
             <Users className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />
-            <div><div className="text-xs font-bold text-slate-900">{isRu ? 'Примеры профилей' : 'Приклади профілів'}</div><div className="text-[11px] text-slate-500">{isRu ? 'Профессии и навыки кандидатов' : 'Професії та навички кандидатів'}</div></div>
+            <div><div className="text-xs font-bold text-slate-900">{isRu ? 'Каталог кандидатов' : 'Каталог кандидатів'}</div><div className="text-[11px] text-slate-500">{isRu ? 'Профессии и навыки кандидатов' : 'Професії та навички кандидатів'}</div></div>
           </Link>
           <Link href={isRu ? '/ru/blog' : '/blog'} className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-amber-500/50 hover:bg-amber-50/30 transition-all text-slate-800 group">
             <Search className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />

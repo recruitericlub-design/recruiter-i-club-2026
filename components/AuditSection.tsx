@@ -26,11 +26,21 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [error, setError] = useState('');
   const set = (patch: Partial<typeof formData>) => setFormData((p) => ({ ...p, ...patch }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAttemptedSubmit(true);
+    if (!formData.company.trim() || !formData.specialization.trim() || !formData.headcount.trim() || !formData.name.trim() || !formData.phone.trim()) {
+      setError(
+        isRu
+          ? 'Заполните обязательные поля: предприятие, профессия, количество работников, имя и телефон.'
+          : 'Заповніть обов’язкові поля: підприємство, професія, кількість працівників, ім’я та телефон.'
+      );
+      return;
+    }
     if (!formData.consent) {
       setError(isRu ? 'Подтвердите согласие на обработку данных.' : 'Підтвердьте згоду на обробку даних.');
       return;
@@ -95,7 +105,7 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 max-w-xl mx-auto">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4 max-w-xl mx-auto">
               <input
                 type="text"
                 name="website"
@@ -107,25 +117,24 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
                 style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+                <div className="sm:col-span-2">
                   <label className={labelClass}>{isRu ? 'Название предприятия *' : 'Назва підприємства *'}</label>
-                  <input type="text" required value={formData.company} onChange={(e) => set({ company: e.target.value })} className={inputClass} />
+                  <input type="text" aria-invalid={attemptedSubmit && !formData.company.trim()} value={formData.company} onChange={(e) => set({ company: e.target.value })} className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>{isRu ? 'Ваше имя *' : 'Ваше ім’я *'}</label>
-                  <input type="text" required value={formData.name} onChange={(e) => set({ name: e.target.value })} className={inputClass} />
+                  <label className={labelClass}>{isRu ? 'Профессия или сфера *' : 'Професія або сфера *'}</label>
+                  <input
+                    type="text"
+                    aria-invalid={attemptedSubmit && !formData.specialization.trim()}
+                    value={formData.specialization}
+                    onChange={(e) => set({ specialization: e.target.value })}
+                    placeholder={isRu ? 'Например: сварщики, склад, теплицы' : 'Наприклад: зварювальники, склад, теплиці'}
+                    className={inputClass}
+                  />
                 </div>
                 <div>
-                  <label className={labelClass}>{isRu ? 'Телефон *' : 'Телефон *'}</label>
-                  <input type="tel" required placeholder="+380 ..." value={formData.phone} onChange={(e) => set({ phone: e.target.value })} className={inputClass} />
-                </div>
-                <div>
-                  <label className={labelClass}>{isRu ? 'Город предприятия' : 'Місто підприємства'}</label>
-                  <input type="text" value={formData.city} onChange={(e) => set({ city: e.target.value })} className={inputClass} />
-                </div>
-                <div>
-                  <label className={labelClass}>{isRu ? 'Количество работников' : 'Кількість працівників'}</label>
-                  <select value={formData.headcount} onChange={(e) => set({ headcount: e.target.value })} className={inputClass}>
+                  <label className={labelClass}>{isRu ? 'Количество работников *' : 'Кількість працівників *'}</label>
+                  <select aria-invalid={attemptedSubmit && !formData.headcount.trim()} value={formData.headcount} onChange={(e) => set({ headcount: e.target.value })} className={inputClass}>
                     <option value="">{isRu ? 'Выберите количество' : 'Оберіть кількість'}</option>
                     <option value="3-5">3–5</option>
                     <option value="6-10">6–10</option>
@@ -133,6 +142,18 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
                     <option value="26-50">26–50</option>
                     <option value="51+">51+</option>
                   </select>
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Ваше имя *' : 'Ваше ім’я *'}</label>
+                  <input type="text" aria-invalid={attemptedSubmit && !formData.name.trim()} value={formData.name} onChange={(e) => set({ name: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Телефон *' : 'Телефон *'}</label>
+                  <input type="tel" aria-invalid={attemptedSubmit && !formData.phone.trim()} placeholder="+380 ..." value={formData.phone} onChange={(e) => set({ phone: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Город предприятия' : 'Місто підприємства'}</label>
+                  <input type="text" value={formData.city} onChange={(e) => set({ city: e.target.value })} className={inputClass} />
                 </div>
                 <div>
                   <label className={labelClass}>{isRu ? 'Желаемая дата выхода' : 'Бажана дата виходу'}</label>
@@ -152,28 +173,18 @@ export default function AuditSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }
                   <input type="email" value={formData.email} onChange={(e) => set({ email: e.target.value })} className={inputClass} />
                 </div>
               </div>
-              <div>
-                <label className={labelClass}>{isRu ? 'Профессия или сфера' : 'Професія або сфера'}</label>
-                <input
-                  type="text"
-                  value={formData.specialization}
-                  onChange={(e) => set({ specialization: e.target.value })}
-                  placeholder={isRu ? 'Например: сварщики, склад, теплицы, производство' : 'Наприклад: зварювальники, склад, теплиці, виробництво'}
-                  className={inputClass}
-                />
-              </div>
 
               <label className="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer">
                 <input
                   type="checkbox"
-                  required
                   checked={formData.consent}
+                  aria-invalid={attemptedSubmit && !formData.consent}
                   onChange={(e) => set({ consent: e.target.checked })}
                   className="mt-0.5 w-4 h-4 accent-emerald-600"
                 />
                 <span>
                   {isRu ? 'Соглашаюсь с обработкой моих данных для ответа на заявку согласно ' : 'Погоджуюся з обробкою моїх даних для відповіді на заявку згідно з '}
-                  <Link href="/privacy" target="_blank" className="underline font-semibold text-blue-700">
+                  <Link href={isRu ? '/ru/konfidencialnost' : '/privacy'} target="_blank" className="underline font-semibold text-emerald-700 hover:text-emerald-800">
                     {isRu ? 'политике конфиденциальности' : 'політикою конфіденційності'}
                   </Link>
                   .

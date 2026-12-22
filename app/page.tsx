@@ -180,9 +180,7 @@ export default function HomePage() {
         <ChronicleSection />
 
         {/* 2. Candidate Catalog & Live Trade Tests */}
-        <div id="catalog">
-          <WorkerCatalogSection />
-        </div>
+        <WorkerCatalogSection />
 
         {/* 2.5. Professions & Specializations Programmatic Showcase */}
         <ProfessionsShowcaseSection />

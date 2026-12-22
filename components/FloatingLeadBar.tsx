@@ -125,17 +125,40 @@ export default function FloatingLeadBar() {
 
   return (
     <>
-      {!isOpen && (
-        <div className="fixed bottom-4 left-4 z-40 flex sm:hidden gap-2">
-          <button onClick={() => setIsModalOpen(true)} className="rounded-full bg-emerald-600 text-white font-black text-xs px-4 py-3 shadow-2xl border border-emerald-500 cursor-pointer">
-            {isRu ? 'Получить смету' : 'Отримати кошторис'}
-          </button>
-          <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="rounded-full bg-[#128c4a] text-white font-black text-xs px-4 py-3 shadow-2xl border border-emerald-700">
-            WhatsApp
-          </a>
+      {/* Single unified mobile bottom action bar */}
+      {!isOpen && !isModalOpen && (
+        <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-2.5 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+          <div className="flex items-center gap-1.5 max-w-md mx-auto">
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="flex-1 min-w-0 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] min-[375px]:text-xs px-2.5 py-2.5 shadow-sm transition cursor-pointer truncate"
+            >
+              {isRu ? 'Получить смету' : 'Отримати кошторис'}
+            </button>
+            <a
+              href={CONTACTS.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="inline-flex items-center justify-center gap-1 min-h-[44px] rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-[11px] min-[375px]:text-xs px-2.5 min-[375px]:px-3 py-2.5 transition whitespace-nowrap shrink-0"
+            >
+              <MessageSquare className="w-3.5 h-3.5 min-[375px]:w-4 min-[375px]:h-4 text-emerald-700 shrink-0" />
+              <span>WhatsApp</span>
+            </a>
+            <button
+              onClick={() => setIsOpen(true)}
+              aria-label={isRu ? 'Открыть AI-ассистента' : 'Відкрити AI-асистента'}
+              className="inline-flex items-center justify-center gap-1 min-h-[44px] rounded-xl bg-[#0b1324] hover:bg-slate-800 text-white border border-amber-500/40 font-bold text-[11px] min-[375px]:text-xs px-2.5 py-2.5 transition cursor-pointer shrink-0"
+            >
+              <Bot className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>AI</span>
+            </button>
+          </div>
         </div>
       )}
-      <div className={`fixed right-4 sm:bottom-5 sm:right-5 z-50 max-w-[390px] ${isOpen ? 'bottom-20 sm:bottom-5 w-[calc(100%-2rem)]' : 'bottom-20 sm:bottom-5 w-auto'} ${isModalOpen ? 'hidden' : ''}`}>
+
+      {/* Desktop collapsed AI button & responsive open chat drawer */}
+      <div className={`fixed z-50 ${isOpen ? 'inset-x-3 bottom-3 sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[390px]' : 'hidden sm:block sm:bottom-5 sm:right-5 w-auto'} ${isModalOpen ? 'hidden' : ''}`}>
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
@@ -155,7 +178,7 @@ export default function FloatingLeadBar() {
         )}
 
         {isOpen && (
-          <div className="bg-[#0b1324] border border-amber-500/40 rounded-3xl shadow-2xl text-white overflow-hidden flex flex-col h-[530px] max-h-[calc(100vh-2rem)]">
+          <div className="bg-[#0b1324] border border-amber-500/40 rounded-3xl shadow-2xl text-white overflow-hidden flex flex-col h-[530px] max-h-[82dvh] sm:max-h-[calc(100vh-2rem)]">
             <div className="px-4 py-3.5 bg-slate-950/95 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-400 flex items-center justify-center text-amber-300">

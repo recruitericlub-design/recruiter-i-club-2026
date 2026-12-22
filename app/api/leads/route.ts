@@ -43,10 +43,9 @@ export async function POST(request: NextRequest) {
       peoplePerRoom: data.peoplePerRoom || '',
       schedule: data.schedule || '',
       // Partner agency funnel, kept separate from employer leads.
-      licence: data.licence || '',
       agencyWebsite: data.agencyWebsite || '',
       timelines: data.timelines || '',
-      paymentTerms: data.paymentTerms || '',
+      comment: data.comment || '',
       subject: data.subject || (data.source === 'partner-agency' ? '[partner-agency] Partner agency application' : '')
     };
 
@@ -74,23 +73,26 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Find or create B2B Contact
+      // Find or create B2B Contact (guard empty phone when partner gives email only)
       let contactId: string | null = null;
-      const contactRes = await dbQuery(
-        `SELECT id FROM "Contact" WHERE phone LIKE $1 AND "isDeleted" = false LIMIT 1`,
-        [`%${cleanPhone.slice(-9)}%`]
-      );
-      if (contactRes.rows.length > 0) {
-        contactId = contactRes.rows[0].id;
-      } else {
+      if (cleanPhone.length >= 6) {
+        const contactRes = await dbQuery(
+          `SELECT id FROM "Contact" WHERE phone LIKE $1 AND "isDeleted" = false LIMIT 1`,
+          [`%${cleanPhone.slice(-9)}%`]
+        );
+        if (contactRes.rows.length > 0) {
+          contactId = contactRes.rows[0].id;
+        }
+      }
+      if (!contactId) {
         const newContact = await dbQuery(
           `INSERT INTO "Contact" (id, name, phone, type, "companyId", bio, "createdAt", "updatedAt", "isDeleted")
            VALUES (gen_random_uuid(), $1, $2, 'b2b_contact', $3, $4, NOW(), NOW(), false) RETURNING id`,
           [
             leadRecord.name,
-            cleanPhone,
+            cleanPhone || leadRecord.email || '',
             companyId,
-            `Джерело ліда: ${leadRecord.source} | Професія: ${leadRecord.industry} | Місто: ${leadRecord.city || 'не вказано'} | Зручний зв'язок: ${leadRecord.messenger || 'не вказано'}`
+            `Джерело ліда: ${leadRecord.source} | Професія: ${leadRecord.industry} | Місто: ${leadRecord.city || 'не вказано'} | Зручний зв'язок: ${leadRecord.messenger || 'не вказано'}${leadRecord.email ? ` | Email: ${leadRecord.email}` : ''}`
           ]
         );
         contactId = newContact.rows[0]?.id;
@@ -113,7 +115,24 @@ export async function POST(request: NextRequest) {
         const existing = await dbQuery(`SELECT "customFields" FROM "Deal" WHERE id = $1 LIMIT 1`, [incomingDealId]);
         if (existing.rows.length > 0) {
           const prev = typeof existing.rows[0].customFields === 'object' && existing.rows[0].customFields ? existing.rows[0].customFields : {};
-          await dbQuery(`UPDATE "Deal" SET "customFields" = $2, "updatedAt" = NOW() WHERE id = $1`, [incomingDealId, JSON.stringify({ ...prev, stage: 2, readiness: 'READY_DETAILED', salaryOffer: leadRecord.salaryOffer, housing: leadRecord.housing, peoplePerRoom: leadRecord.peoplePerRoom, schedule: leadRecord.schedule, desiredStart: leadRecord.desiredStart })]);
+          await dbQuery(`UPDATE "Deal" SET "customFields" = $2, "updatedAt" = NOW() WHERE id = $1`, [
+            incomingDealId,
+            JSON.stringify({
+              ...prev,
+              stage: 2,
+              readiness: 'READY_DETAILED',
+              ...(leadRecord.industry && leadRecord.industry !== 'Не вказано' ? { industry: leadRecord.industry } : {}),
+              ...(leadRecord.workersNeeded ? { workersNeeded: leadRecord.workersNeeded } : {}),
+              ...(leadRecord.timelines ? { timelines: leadRecord.timelines } : {}),
+              ...(leadRecord.agencyWebsite ? { agencyWebsite: leadRecord.agencyWebsite } : {}),
+              ...(leadRecord.comment ? { comment: leadRecord.comment } : {}),
+              ...(leadRecord.salaryOffer ? { salaryOffer: leadRecord.salaryOffer } : {}),
+              ...(leadRecord.housing ? { housing: leadRecord.housing } : {}),
+              ...(leadRecord.peoplePerRoom ? { peoplePerRoom: leadRecord.peoplePerRoom } : {}),
+              ...(leadRecord.schedule ? { schedule: leadRecord.schedule } : {}),
+              ...(leadRecord.desiredStart ? { desiredStart: leadRecord.desiredStart } : {}),
+            }),
+          ]);
           savedDealId = incomingDealId;
         }
       }
@@ -123,7 +142,7 @@ export async function POST(request: NextRequest) {
           `INSERT INTO "Deal" (id, title, budget, "pipelineId", "stageId", "companyId", "contactId", "responsibleId", "createdAt", "updatedAt", "isDeleted", "customFields")
            VALUES (gen_random_uuid(), $1, 0, $2, $3, $4, $5, $6, NOW(), NOW(), false, $7) RETURNING id`,
           [
-            leadRecord.source === 'partner-agency' ? `[partner-agency] ${leadRecord.company} (${leadRecord.country}) licence ${leadRecord.licence}` : `Заявка з сайту: ${leadRecord.name} (${leadRecord.company}) [${leadRecord.workersNeeded} робітників]`,
+            leadRecord.source === 'partner-agency' ? `[partner-agency] ${leadRecord.company} (${leadRecord.country})` : `Заявка з сайту: ${leadRecord.name} (${leadRecord.company}) [${leadRecord.workersNeeded} робітників]`,
             pipeId,
             stageId,
             companyId,
@@ -149,10 +168,9 @@ export async function POST(request: NextRequest) {
               housing: leadRecord.housing,
               peoplePerRoom: leadRecord.peoplePerRoom,
               schedule: leadRecord.schedule,
-              licence: leadRecord.licence,
               agencyWebsite: leadRecord.agencyWebsite,
               timelines: leadRecord.timelines,
-              paymentTerms: leadRecord.paymentTerms,
+              comment: leadRecord.comment,
               subject: leadRecord.subject
             })
           ]
@@ -174,6 +192,10 @@ export async function POST(request: NextRequest) {
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
+          leadId: data.leadId || leadRecord.id,
+          dealId: (leadRecord as unknown as { dealId?: string }).dealId || data.dealId || '',
+          stage: leadRecord.stage,
+          source: leadRecord.source,
           name: leadRecord.name,
           phone: cleanPhone,
           email: data.email || '',

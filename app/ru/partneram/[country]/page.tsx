@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ country: 
     title: `Партнерство кадровое агентство Украина: ${country.name.ru} | Работники в Украину`,
     description: `Агентствам ${country.name.ru}: условия обсуждаются индивидуально, срок ${country.timing.ru}. Прямое оформление в Украине, разрешение на шесть месяцев, жилье максимум четверо в комнате, тестовый заказ от трех.`,
     alternates: { canonical: url, languages: { en: enUrl, 'ru-UA': url, 'x-default': enUrl } },
-twitter: { card: 'summary_large_image', title: `Партнерство для агентств: ${country.name.ru}`, description: 'Условия обсуждаются индивидуально после проверки лицензии.' },
+    twitter: { card: 'summary_large_image', title: `Партнерство для агентств: ${country.name.ru}`, description: 'Условия обсуждаются индивидуально после знакомства.' },
     openGraph: { title: `Партнерство для агентств: ${country.name.ru}`, description: `Условия обсуждаются индивидуально. Срок ${country.timing.ru}.`, url, siteName: 'Recruiter I Club', locale: 'ru_UA', type: 'website' },
   };
 }

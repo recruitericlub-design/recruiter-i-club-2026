@@ -97,9 +97,7 @@ export default function RussianHomePage() {
         <ChronicleSection locale="ru" />
 
         {/* 2. Candidate Catalog & Live Trade Tests */}
-        <div id="catalog">
-          <WorkerCatalogSection locale="ru" />
-        </div>
+        <WorkerCatalogSection locale="ru" />
 
         {/* 2.5. Professions & Specializations Programmatic Showcase */}
         <ProfessionsShowcaseSection locale="ru" />
@@ -118,14 +116,47 @@ export default function RussianHomePage() {
         {/* 8. Free Audit & Calculation Form */}
         <AuditSection locale="ru" />
 
-        <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
-          <h2 className="text-2xl font-black text-slate-900 mb-4">Страны, профессии, стоимость и документы</h2>
-          <div className="flex flex-wrap gap-3">
-            {RU_PAGES.map((page) => (
-              <Link key={page.slug} href={`/ru/${page.slug}`} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:border-emerald-500 hover:text-emerald-700">
-                {page.title}
-              </Link>
-            ))}
+        <section className="w-full bg-slate-50 border-t border-slate-200 py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <h2 className="text-2xl font-black text-slate-900">Страны, профессии, стоимость и документы</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  label: 'Страны отбора',
+                  slugs: ['strany', 'rabotniki-iz-uzbekistana', 'rabotniki-iz-indii', 'rabotniki-iz-bangladesh', 'rabotniki-iz-nepala', 'rabotniki-iz-filippin'],
+                },
+                {
+                  label: 'Профессии и связки',
+                  slugs: ['professii', 'svarshchiki', 'armaturniki-monolitshchiki', 'voditeli-pogruzchikov', 'operatory-chpu', 'skladskie-rabotniki', 'rabochie-teplic-i-agro', 'svarshchiki-iz-uzbekistana', 'svarshchiki-iz-indii', 'armaturniki-iz-uzbekistana', 'rabochie-iz-indii', 'operatory-chpu-iz-indii', 'skladskie-rabotniki-iz-uzbekistana'],
+                },
+                {
+                  label: 'Документы и стоимость',
+                  slugs: ['stoimost', 'kalkulyator', 'razreshenie-na-rabotu-inostrantsu', 'dokumenty', 'viza-d04', 'vid-na-zhitelstvo', 'dokumenty-kompanii', 'konfidencialnost'],
+                },
+                {
+                  label: 'Отрасли и о компании',
+                  slugs: ['uslugi', 'proizvodstvo', 'logistika', 'stroitelstvo', 'o-kompanii', 'trade-testy', 'blog'],
+                },
+              ].map((group) => {
+                const items = group.slugs
+                  .map((s) => RU_PAGES.find((p) => p.slug === s))
+                  .filter((p): p is (typeof RU_PAGES)[number] => Boolean(p));
+                return (
+                  <div key={group.label} className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">{group.label}</h3>
+                    <ul className="space-y-2 text-sm">
+                      {items.map((page) => (
+                        <li key={page.slug}>
+                          <Link href={`/ru/${page.slug}`} className="text-slate-700 hover:text-emerald-700 font-medium leading-snug block transition-colors">
+                            {page.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

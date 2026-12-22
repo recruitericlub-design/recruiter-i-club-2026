@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calculator, Info, ShieldCheck } from 'lucide-react';
 import QuotaBookingModal from '@/components/QuotaBookingModal';
+import CountryFlag, { countryCodeFromSlug } from '@/components/CountryFlag';
 import { PROFESSIONS_DATA } from '@/lib/professionsData';
 import { TURNKEY_PACKAGE_FROM_USD, COUNTRY_FACTS, WORK_PERMIT_FEES } from '@/lib/siteFacts';
 
@@ -91,11 +92,12 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
       <label className="text-sm font-bold text-slate-900 block">{label}</label>
       <input type="number" min={0} max={10000} value={value ?? ''} placeholder={isRu ? 'Не знаю' : 'Не знаю'}
         onChange={(e) => setter(e.target.value === '' ? null : Math.max(0, Math.min(10000, Number(e.target.value) || 0)))}
-        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
       <p className="text-xs text-slate-500 leading-relaxed">{help}</p>
     </div>
   );
 
+  const isIndiaSkilledDefault = countrySlug === 'india' && salaryDefault(countrySlug, professionSlug) > 600;
   const rows: [string, string, string][] = [
     [isRu ? 'Зарплата net' : 'Зарплата net', money(netUsd), isRu ? 'на работника ежемесячно' : 'на працівника щомісяця'],
     [isRu ? 'Зарплата gross' : 'Зарплата gross', money(grossUsd), isRu ? 'начисленная сумма до удержаний' : 'нарахована сума до утримань'],
@@ -103,49 +105,54 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
     [isRu ? 'Жилье, питание, транспорт' : 'Житло, харчування, транспорт', money(knownMonthlyExtras), unknownLabels.length ? (isRu ? 'только указанные вами суммы, неизвестное не ноль' : 'тільки вказані вами суми, невідоме не нуль') : (isRu ? 'указанные вами суммы' : 'вказані вами суми')],
     [isRu ? 'Месячная стоимость работника' : 'Місячна вартість працівника', money(monthlyPerWorkerUsd), isRu ? 'по известным расходам, без разовых' : 'за відомими витратами, без разових'],
     [isRu ? 'Месячная стоимость группы' : 'Місячна вартість групи', money(monthlyGroupUsd), isRu ? 'по известным расходам' : 'за відомими витратами'],
-    [isRu ? 'Пакет под ключ со всеми документами' : 'Пакет під ключ з усіма документами', `${isRu ? 'от' : 'від'} ${money(packageFromUsd)}`, isRu ? 'этапами, финальный расчет после приезда и выхода на работу, документы внутри, сверху не добавляем' : 'етапами, фінальний розрахунок після приїзду і виходу на роботу, документи всередині, зверху не додаємо'],
-    [isRu ? 'Госсбор (справочно)' : 'Держзбір (довідково)', `${permitTotalUah.toLocaleString('uk-UA')} грн`, isRu ? 'уже внутри пакета, сверху не добавляется' : 'уже всередині пакета, зверху не додається'],
-    [isRu ? `Средняя стоимость группы при ${retentionMonths} мес.` : `Середня вартість групи при ${retentionMonths} міс.`, `${isRu ? 'около' : 'близько'} ${money(amortisedMonthlyUsd)}`, isRu ? 'пакет посчитан один раз, по известным расходам' : 'пакет пораховано один раз, за відомими витратами'],
+    [
+      isRu ? `Пакет под ключ за группу (${workersCount} чел.)` : `Пакет під ключ за групу (${workersCount} ос.)`,
+      `${isRu ? 'от' : 'від'} ${money(packageFromUsd)}`,
+      isRu
+        ? `от $500/чел. — не комиссия и не % от зарплаты; госсбор (${permitTotalUah.toLocaleString('uk-UA')} грн), виза D-04, ВНЖ и переводы уже внутри пакета и сверху не добавляются; финальный расчет после выхода на работу`
+        : `від $500/ос. — не комісія і не % від зарплати; держзбір (${permitTotalUah.toLocaleString('uk-UA')} грн), віза D-04, ВНЖ і переклади вже всередині пакета і зверху не додаються; фінальний розрахунок після виходу на роботу`,
+    ],
+    [isRu ? `Средняя стоимость группы при ${retentionMonths} мес.` : `Середня вартість групи при ${retentionMonths} міс.`, `${isRu ? 'около' : 'близько'} ${money(amortisedMonthlyUsd)}`, isRu ? 'пакет под ключ посчитан один раз (с документами и госсбором внутри), по известным расходам' : 'пакет під ключ пораховано один раз (з документами і держзбором всередині), за відомими витратами'],
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       <div className="text-center max-w-4xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold uppercase tracking-wider">
-          <Calculator className="w-3.5 h-3.5 text-blue-600" />{isRu ? 'Полная стоимость до договора' : 'Повна вартість до договору'}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+          <Calculator className="w-3.5 h-3.5 text-emerald-700" />{isRu ? 'Полная стоимость до договора' : 'Повна вартість до договору'}
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">{isRu ? 'Калькулятор стоимости иностранного работника' : 'Калькулятор вартості іноземного працівника'}</h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
           {isRu
             ? 'Считайте год закрытой вакансии, а не только пакет под ключ от $500 со всеми документами. Тестовый заказ от 3 работников. Зарплата подставляется по стране и профессии: сварщик не считается по цифре общих работ. Неизвестный расход не превращается в ноль, оставьте поле пустым, и мы уточним его на консультации. Структура стоимости отдельно: '
             : 'Рахуйте рік закритої вакансії, а не тільки пакет під ключ від $500 з усіма документами. Тестове замовлення від 3 працівників. Зарплата підставляється за країною і професією: зварювальник не рахується за цифрою загальних робіт. Невідома витрата не перетворюється на нуль, залиште поле порожнім, і ми уточнимо її на консультації.'}
-          {isRu && <Link href="/ru/stoimost" className="underline font-semibold text-blue-700">сколько стоит привезти работника</Link>}
+          {isRu && <Link href="/ru/stoimost" className="underline font-semibold text-emerald-700 hover:text-emerald-800">сколько стоит привезти работника</Link>}
         </p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-start">
         <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-md space-y-8">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-4">
               <label htmlFor="workers-count" className="text-sm font-bold text-slate-900">{isRu ? 'Нужное количество работников' : 'Потрібна кількість працівників'}</label>
-              <span className="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-black text-base font-mono">{workersCount}</span>
+              <span className="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-black text-base font-mono">{workersCount}</span>
             </div>
-            <input id="workers-count" type="range" min={3} max={100} step={1} value={workersCount} onChange={(e) => setWorkersCount(Number(e.target.value))} className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
+            <input id="workers-count" type="range" min={3} max={100} step={1} value={workersCount} onChange={(e) => setWorkersCount(Number(e.target.value))} className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
             <p className="text-xs text-slate-500">{isRu ? 'Тестовый заказ от 3 работников, первые заказы обычно 3–8 человек.' : 'Тестове замовлення від 3 працівників, перші замовлення зазвичай 3–8 людей.'}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-2">
               <label htmlFor="profession" className="text-sm font-bold text-slate-900 block">{isRu ? 'Профессия' : 'Професія'}</label>
-              <select id="profession" value={professionSlug} onChange={(e) => pickProfession(e.target.value)} className="w-full min-w-0 px-3 pr-9 py-3 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <select id="profession" value={professionSlug} onChange={(e) => pickProfession(e.target.value)} className="w-full min-w-0 px-3 pr-9 py-3 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
                 {professions.map((i) => <option key={i.slug} value={i.slug}>{isRu ? i.titleRu : i.title}</option>)}
               </select>
               <p className="text-xs text-slate-500">{isRu ? 'Ориентир на сайте' : 'Орієнтир на сайті'}: <strong className="text-slate-800">{isRu ? profession.salaryRangeRu : profession.salaryRange}</strong>. {isRu ? profession.timelineRu : profession.timelineDays}.</p>
             </div>
             <div className="space-y-2">
-              <label htmlFor="permit-term" className="text-sm font-bold text-slate-900 block">{isRu ? 'Срок разрешения на работу' : 'Строк дозволу на роботу'}</label>
-              <select id="permit-term" value={permitFeeId} onChange={(e) => setPermitFeeId(e.target.value)} className="w-full min-w-0 px-2 pr-7 py-3 rounded-xl border border-slate-300 text-[12px] sm:text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                {WORK_PERMIT_FEES.map((i) => <option key={i.id} value={i.id}>{i.id === 'up-to-6-months' ? (isRu ? 'До 6 мес.' : 'До 6 міс.') : i.id === '6-to-12-months' ? (isRu ? '6-12 мес.' : '6-12 міс.') : (isRu ? '1-2 года' : '1-2 роки')}: {i.feeUah.toLocaleString('uk-UA')} грн</option>)}
+              <label htmlFor="permit-term" className="text-sm font-bold text-slate-900 block">{isRu ? 'Срок разрешения (госсбор внутри пакета)' : 'Строк дозволу (держзбір всередині пакета)'}</label>
+              <select id="permit-term" value={permitFeeId} onChange={(e) => setPermitFeeId(e.target.value)} className="w-full min-w-0 px-2 pr-7 py-3 rounded-xl border border-slate-300 text-[12px] sm:text-[13px] font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                {WORK_PERMIT_FEES.map((i) => <option key={i.id} value={i.id}>{i.id === 'up-to-6-months' ? (isRu ? 'До 6 мес. (включено в пакет)' : 'До 6 міс. (включено в пакет)') : i.id === '6-to-12-months' ? (isRu ? '6–12 мес. (включено в пакет)' : '6–12 міс. (включено в пакет)') : (isRu ? '1–2 года (включено в пакет)' : '1–2 роки (включено в пакет)')}</option>)}
               </select>
-              <p className="text-xs text-slate-500">{isRu ? 'Госсбор уже внутри пакета под ключ и сверху не добавляется, сумма здесь только для справки.' : 'Державний збір уже всередині пакета під ключ і зверху не додається, сума тут тільки для довідки.'}</p>
+              <p className="text-xs text-slate-500">{isRu ? `Госсбор за выбранный срок (${permit.feeUah.toLocaleString('uk-UA')} грн/чел.) уже включен в пакет под ключ от $500 и сверху отдельно не добавляется.` : `Держзбір за обраний строк (${permit.feeUah.toLocaleString('uk-UA')} грн/ос.) уже включено в пакет під ключ від $500 і зверху окремо не додається.`}</p>
             </div>
           </div>
           <div className="space-y-3">
@@ -153,9 +160,12 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {COUNTRY_FACTS.map((i) => (
                 <button key={i.slug} type="button" onClick={() => pickCountry(i.slug)} aria-pressed={countrySlug === i.slug}
-                  className={`p-4 rounded-xl border text-left transition-all ${countrySlug === i.slug ? 'bg-blue-50 border-blue-500 shadow-sm' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`}>
-                  <div className="font-bold text-sm text-slate-900">{i.flag} {isRu ? i.nameRu : i.name}</div>
-                  <div className="text-xs font-bold mt-1 text-emerald-700">{isRu ? i.statusLabelRu : i.statusLabel}</div>
+                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${countrySlug === i.slug ? 'bg-emerald-50/80 border-emerald-600 ring-1 ring-emerald-600/25 shadow-sm' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}`}>
+                  <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
+                    <CountryFlag code={countryCodeFromSlug(i.slug)} className="w-5 h-3.5" />
+                    <span>{isRu ? i.nameRu : i.name}</span>
+                  </div>
+                  <div className="text-xs font-bold mt-1.5 text-emerald-700">{isRu ? i.statusLabelRu : i.statusLabel}</div>
                   <div className="text-xs text-slate-600 mt-1">{isRu ? 'Срок' : 'Строк'}: <strong>{isRu ? i.timingRu : i.timing}</strong></div>
                   <div className="text-xs text-slate-600">{isRu ? 'Ожидаемый доход' : 'Очікуваний дохід'}: <strong>{isRu ? i.salaryRangeRu : i.salaryRange}</strong></div>
                 </button>
@@ -165,8 +175,8 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
               <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 leading-relaxed space-y-3">
                 <p>{isRu ? 'По этой стране автоматическую смету не считаем и зарплату со сроком не обещаем: это не активный маршрут. Оставьте заявку, менеджер проверит маршрут и предложит проверенную альтернативу. Или посчитайте сразу по активному маршруту:' : 'По цій країні автоматичний кошторис не рахуємо і зарплату зі строком не обіцяємо: це не активний маршрут. Залиште заявку, менеджер перевірить маршрут і запропонує перевірену альтернативу. Або порахуйте одразу за активним маршрутом:'}</p>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => pickCountry('uzbekistan')} className="px-3 py-2 rounded-lg bg-emerald-600 text-white font-bold">{isRu ? 'Посчитать по Узбекистану, 20–45 дней' : 'Порахувати по Узбекистану, 20–45 днів'}</button>
-                  <button type="button" onClick={() => pickCountry('india')} className="px-3 py-2 rounded-lg bg-slate-900 text-white font-bold">{isRu ? 'Посчитать по Индии, 8–13 недель' : 'Порахувати по Індії, 8–13 тижнів'}</button>
+                  <button type="button" onClick={() => pickCountry('uzbekistan')} className="min-h-[40px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer transition">{isRu ? 'Посчитать по Узбекистану, 20–45 дней' : 'Порахувати по Узбекистану, 20–45 днів'}</button>
+                  <button type="button" onClick={() => pickCountry('india')} className="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer transition">{isRu ? 'Посчитать по Индии, 8–13 недель' : 'Порахувати по Індії, 8–13 тижнів'}</button>
                 </div>
               </div>
             )}
@@ -176,15 +186,23 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
               <div className="space-y-4 rounded-2xl bg-slate-50 border border-slate-200 p-5">
                 <h2 className="font-black text-slate-900">{isRu ? 'Зарплата и месячные расходы' : 'Зарплата і місячні витрати'}</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => setSalaryBasis('net')} className={`rounded-xl px-4 py-3 text-sm font-bold border ${salaryBasis === 'net' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-800 border-slate-300'}`}>{isRu ? 'Сумма как net' : 'Сума як net'}</button>
-                  <button type="button" onClick={() => setSalaryBasis('gross')} className={`rounded-xl px-4 py-3 text-sm font-bold border ${salaryBasis === 'gross' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-800 border-slate-300'}`}>{isRu ? 'Сумма как gross' : 'Сума як gross'}</button>
+                  <button type="button" onClick={() => setSalaryBasis('net')} className={`min-h-[44px] rounded-xl px-4 py-2.5 text-sm font-bold border cursor-pointer transition ${salaryBasis === 'net' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-800 border-slate-300 hover:border-emerald-600'}`}>{isRu ? 'Сумма как net' : 'Сума як net'}</button>
+                  <button type="button" onClick={() => setSalaryBasis('gross')} className={`min-h-[44px] rounded-xl px-4 py-2.5 text-sm font-bold border cursor-pointer transition ${salaryBasis === 'gross' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-800 border-slate-300 hover:border-emerald-600'}`}>{isRu ? 'Сумма как gross' : 'Сума як gross'}</button>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">{isRu ? 'Удержания из зарплаты 18% НДФЛ и 5% военного сбора, на руки 77% gross. ЕСВ работодателя 22% сверху. Подстановка зарплаты по стране и профессии, цифру можно менять.' : 'Утримання із зарплати 18% ПДФО і 5% військового збору, на руки 77% gross. ЄСВ роботодавця 22% зверху. Підстановка зарплати за країною і професією, цифру можна змінювати.'}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-bold text-slate-900 block">{isRu ? 'Ожидаемый доход, $ в месяц' : 'Очікуваний дохід, $ на місяць'}</label>
-                    <input type="number" min={0} max={5000} value={expectedIncomeUsd} onChange={(e) => setExpectedIncomeUsd(Math.max(0, Math.min(5000, Number(e.target.value) || 0)))} className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-                    <p className="text-xs text-slate-500">{isRu ? 'Узбекистан от $900, Индия от $550–$600 для общих работ, квалифицированные профессии дороже.' : 'Узбекистан від $900, Індія від $550–$600 для загальних робіт, кваліфіковані професії дорожчі.'}</p>
+                    <input type="number" min={0} max={5000} value={expectedIncomeUsd} onChange={(e) => setExpectedIncomeUsd(Math.max(0, Math.min(5000, Number(e.target.value) || 0)))} className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {isIndiaSkilledDefault
+                        ? (isRu
+                          ? `Подставлено ${money(salaryDefault(countrySlug, professionSlug))} для выбранной квалифицированной профессии («${profession.titleRu}»). Ориентир $550–$600 по Индии относится к общим и линейным работам (склад, упаковка, теплицы).`
+                          : `Підставлено ${money(salaryDefault(countrySlug, professionSlug))} для обраної кваліфікованої професії («${profession.title}»). Орієнтир $550–$600 по Індії стосується загальних і лінійних робіт (склад, пакування, теплиці).`)
+                        : (isRu
+                          ? 'Узбекистан от $900, Индия от $550–$600 для общих работ (квалифицированные профессии, такие как сварщики и операторы ЧПУ, выше).'
+                          : 'Узбекистан від $900, Індія від $550–$600 для загальних робіт (кваліфіковані професії, як-от зварювальники та оператори ЧПК, вищі).')}
+                    </p>
                   </div>
                   {nullableInput(isRu ? 'Жилье, $ на работника' : 'Житло, $ на працівника', housingUsd, setHousingUsd, isRu ? 'Пусто значит неизвестно, не ноль. Ноль ставьте, только если жилье не добавляет расходов.' : 'Порожньо означає невідомо, не нуль. Нуль ставте, тільки якщо житло не додає витрат.')}
                   {nullableInput(isRu ? 'Питание и транспорт, $' : 'Харчування і транспорт, $', foodTransportUsd, setFoodTransportUsd, isRu ? 'Пусто значит неизвестно, уточним на консультации.' : 'Порожньо означає невідомо, уточнимо на консультації.')}
@@ -195,39 +213,64 @@ export default function CalculatorClient({ locale = 'uk' }: { locale?: 'uk' | 'r
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-slate-900 block">{isRu ? 'Удержание для средней стоимости' : 'Утримання для середньої вартості'}</label>
                   <div className="grid grid-cols-3 gap-2">
-                    {[6, 12, 24].map((m) => <button key={m} type="button" onClick={() => setRetentionMonths(m)} className={`rounded-xl px-3 py-3 text-sm font-bold border ${retentionMonths === m ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-300'}`}>{m} {isRu ? 'мес.' : 'міс.'}</button>)}
+                    {[6, 12, 24].map((m) => <button key={m} type="button" onClick={() => setRetentionMonths(m)} className={`min-h-[44px] rounded-xl px-3 py-2.5 text-sm font-bold border cursor-pointer transition ${retentionMonths === m ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-300 hover:border-slate-500'}`}>{m} {isRu ? 'мес.' : 'міс.'}</button>)}
                   </div>
                 </div>
               </div>
             </>
           )}
         </div>
-        <aside className="lg:col-span-5 bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl space-y-6">
-          <div>
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-slate-900 rounded-3xl p-5 sm:p-7 text-white shadow-xl flex flex-col lg:max-h-[calc(100vh-7rem)] border border-slate-800">
+          <div className="shrink-0">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">{isCheckRoute ? (isRu ? 'Проверка маршрута без автоматической сметы' : 'Перевірка маршруту без автоматичного кошторису') : (isRu ? `Предварительный расчет для ${workersCount} работников` : `Попередній розрахунок для ${workersCount} працівників`)}</span>
-            <h2 className="text-2xl font-black mt-2">{(isRu ? country.nameRu : country.name)}. {(isRu ? profession.titleRu : profession.title)}</h2>
-            <p className="text-xs text-slate-400 mt-2">{isRu ? country.statusLabelRu : country.statusLabel}. {isRu ? 'Срок' : 'Строк'}: {(isRu ? country.timingRu : country.timing)}.</p>
+            <h2 className="text-xl sm:text-2xl font-black mt-1.5 leading-snug">{(isRu ? country.nameRu : country.name)}. {(isRu ? profession.titleRu : profession.title)}</h2>
+            <p className="text-xs text-slate-400 mt-1.5">{isRu ? country.statusLabelRu : country.statusLabel}. {isRu ? 'Срок' : 'Строк'}: {(isRu ? country.timingRu : country.timing)}.</p>
+            {!isCheckRoute && (
+              <div className="mt-4 p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                      {isRu ? `Пакет под ключ (за ${workersCount} чел.)` : `Пакет під ключ (за ${workersCount} ос.)`}
+                    </span>
+                    <strong className="font-mono text-lg text-emerald-300 block">{isRu ? 'от' : 'від'} {money(packageFromUsd)}</strong>
+                    <span className="block text-[10px] text-slate-400">{isRu ? 'от $500/чел., не комиссия' : 'від $500/ос., не комісія'}</span>
+                  </div>
+                  <div className="border-l border-white/10 pl-3">
+                    <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">{isRu ? `Среднее / мес. (${retentionMonths}м)` : `Середнє / міс. (${retentionMonths}м)`}</span>
+                    <strong className="font-mono text-lg text-amber-300 block">{money(amortisedMonthlyUsd)}</strong>
+                    <span className="block text-[10px] text-slate-400">{isRu ? 'за всю группу' : 'за всю групу'}</span>
+                  </div>
+                </div>
+                <p className="text-[11px] text-emerald-200/90 leading-snug pt-2 border-t border-white/10">
+                  {isRu
+                    ? `Госсбор (${permitTotalUah.toLocaleString('uk-UA')} грн), виза D-04, ВНЖ и переводы уже включены в пакет под ключ — сверху не добавляются.`
+                    : `Держзбір (${permitTotalUah.toLocaleString('uk-UA')} грн), віза D-04, ВНЖ і переклади вже включено в пакет під ключ — зверху не додаються.`}
+                </p>
+              </div>
+            )}
           </div>
           {isCheckRoute ? (
-            <p className="text-sm text-slate-200 leading-relaxed">{isRu ? 'Цифровую смету по этой стране не показываем, чтобы не продавать непроверенный маршрут как готовый. Заявка сохранит ваш интерес, менеджер проверит легальный выезд именно на работу в Украину и предложит ближайшую проверенную альтернативу со сроком и сметой.' : 'Цифровий кошторис по цій країні не показуємо, щоб не продавати неперевірений маршрут як готовий. Заявка збереже ваш інтерес, менеджер перевірить легальний виїзд саме на роботу в Україну і запропонує найближчу перевірену альтернативу зі строком і кошторисом.'}</p>
+            <p className="text-sm text-slate-200 leading-relaxed my-5">{isRu ? 'Цифровую смету по этой стране не показываем, чтобы не продавать непроверенный маршрут как готовый. Заявка сохранит ваш интерес, менеджер проверит легальный выезд именно на работу в Украину и предложит ближайшую проверенную альтернативу со сроком и сметой.' : 'Цифровий кошторис по цій країні не показуємо, щоб не продавати неперевірений маршрут як готовий. Заявка збереже ваш інтерес, менеджер перевірить легальний виїзд саме на роботу в Україну і запропонує найближчу перевірену альтернативу зі строком і кошторисом.'}</p>
           ) : (
-            <div className="space-y-3 text-sm">
+            <div className="space-y-2.5 text-sm my-4 flex-1 lg:overflow-y-auto lg:pr-1">
               {rows.map(([label, value, note]) => (
-                <div key={label} className="flex items-start justify-between gap-4 pb-3 border-b border-white/10">
-                  <span className="text-slate-300">{label}<span className="block text-xs text-slate-500">{note}</span></span>
-                  <strong className="font-mono text-emerald-300 text-right">{value}</strong>
+                <div key={label} className="flex items-start justify-between gap-4 pb-2.5 border-b border-white/10">
+                  <span className="text-slate-300 text-[13px]">{label}<span className="block text-[11px] text-slate-500">{note}</span></span>
+                  <strong className="font-mono text-emerald-300 text-right shrink-0">{value}</strong>
                 </div>
               ))}
-              {unknownLabels.length > 0 && <p className="flex items-start gap-2 text-xs text-amber-300 leading-relaxed"><Info className="w-4 h-4 shrink-0" />{isRu ? `Не указано и не посчитано как ноль: ${unknownLabels.join(', ')}. Итог выше только по известным расходам.` : `Не вказано і не пораховано як нуль: ${unknownLabels.join(', ')}. Підсумок вище тільки за відомими витратами.`}</p>}
+              {unknownLabels.length > 0 && <p className="flex items-start gap-2 text-xs text-amber-300 leading-relaxed pt-1"><Info className="w-4 h-4 shrink-0" />{isRu ? `Не указано и не посчитано как ноль: ${unknownLabels.join(', ')}. Итог выше только по известным расходам.` : `Не вказано і не пораховано як нуль: ${unknownLabels.join(', ')}. Підсумок вище тільки за відомими витратами.`}</p>}
             </div>
           )}
-          <div className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-            <span>{isRu ? 'Бесплатная замена, если работник не соответствует согласованным профессиональным требованиям, условия на консультации и в договоре.' : 'Безкоштовна заміна, якщо працівник не відповідає узгодженим професійним вимогам, умови на консультації і в договорі.'}</span>
+          <div className="shrink-0 pt-3 border-t border-white/10 space-y-3">
+            <div className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <span>{isRu ? 'Бесплатная замена, если работник не соответствует согласованным профессиональным требованиям, условия на консультации и в договоре.' : 'Безкоштовна заміна, якщо працівник не відповідає узгодженим професійним вимогам, умови на консультації і в договорі.'}</span>
+            </div>
+            <button onClick={() => setIsModalOpen(true)} className="w-full min-h-[48px] py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>{isCheckRoute ? (isRu ? 'Запросить проверку и альтернативу' : 'Запросити перевірку і альтернативу') : (isRu ? 'Получить точную смету' : 'Отримати точний кошторис')}</span><ArrowRight className="w-4 h-4" />
+            </button>
           </div>
-          <button onClick={() => setIsModalOpen(true)} className="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
-            <span>{isCheckRoute ? (isRu ? 'Запросить проверку и альтернативу' : 'Запросити перевірку і альтернативу') : (isRu ? 'Получить точную смету' : 'Отримати точний кошторис')}</span><ArrowRight className="w-4 h-4" />
-          </button>
         </aside>
       </div>
       <QuotaBookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} profession={(isRu ? profession.titleRu : profession.title)} country={(isRu ? country.nameRu : country.name)} workersCount={workersCount} calculatorSummary={summary} source={isRu ? 'calculator_ru' : 'calculator_full_cost'} />

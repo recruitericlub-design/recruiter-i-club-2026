@@ -38,20 +38,20 @@ export default function SeoLeadSection() {
             <Calculator className="w-7 h-7 text-emerald-700 mb-4" />
             <h3 className="text-xl font-black text-slate-900 mb-3">Ціна без прихованих рядків</h3>
             <p className="text-sm text-slate-700 leading-relaxed">
-              Мінімальний вхід у замовлення, а пакет під ключ від $500 за працівника з усіма документами, невеликий вхід запускає замовлення, далі етапи за процесом, фінальний розрахунок після приїзду і виходу людини на роботу. Точну ціну називаємо після анкети. Державний збір, віза, посвідка і переклади вже всередині пакета під ключ, зверху їх не додаємо. Окремо в кошторисі показуємо зарплату з податками, житло, харчування, транспорт і дорогу, якщо її оплачує роботодавець. Так кошторис можна передати керівнику.
+              Мінімальне тестове замовлення — від 3 працівників (перші замовлення зазвичай 3–8 людей). Пакет під ключ коштує від $500 за працівника з усіма документами — це не комісія і не відсоток від зарплати. Невеликий вхід запускає замовлення, далі етапи за процесом, фінальний розрахунок після приїзду і виходу людини на роботу. Точну ціну називаємо після анкети. Державний збір, віза, посвідка і переклади вже всередині пакета під ключ, зверху їх не додаємо. Окремо в кошторисі показуємо зарплату з податками, житло (стандарт: максимум 4 людини в кімнаті, кухня, душ, туалет), харчування, транспорт і дорогу, якщо її оплачує роботодавець. Так кошторис можна передати керівнику.
             </p>
             <Link href="/calculator" className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-emerald-800 hover:underline">
               Розрахувати повну вартість <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="rounded-3xl bg-blue-50 border border-blue-200 p-6 sm:p-7">
-            <FileText className="w-7 h-7 text-blue-700 mb-4" />
+          <div className="rounded-3xl bg-amber-50/70 border border-amber-200 p-6 sm:p-7">
+            <FileText className="w-7 h-7 text-amber-700 mb-4" />
             <h3 className="text-xl font-black text-slate-900 mb-3">Документи без казок про строки</h3>
             <p className="text-sm text-slate-700 leading-relaxed">
               Дозвіл на роботу розглядають до 7 робочих днів при повному пакеті. Але це не строк усього проекту.
               Узбекистан плануйте 20–45 днів, Індію 8–13 тижнів, Бангладеш 8–14 тижнів від договору до першої зміни.
             </p>
-            <Link href="/documents/work-permit" className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-blue-800 hover:underline">
+            <Link href="/documents/work-permit" className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-emerald-800 hover:underline">
               Дозвіл на роботу іноземцю <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

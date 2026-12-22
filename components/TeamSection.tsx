@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import CountryFlag, { type CountryFlagCode } from './CountryFlag';
 
 export default function TeamSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
@@ -110,25 +111,25 @@ export default function TeamSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
         }
       ];
 
-  const asiaHubs = isRu
+  const asiaHubs: { name: string; code: CountryFlagCode; country: string; role: string; stat: string }[] = isRu
     ? [
         {
           name: 'Фарход Каримов',
-          flag: '🇺🇿',
+          code: 'uz',
           country: 'Узбекистан (Ташкент)',
           role: 'Руководитель центра аттестации',
           stat: '3 200+ сварщиков и строителей аттестовано'
         },
         {
           name: 'Раджеш Шарма',
-          flag: '🇮🇳',
+          code: 'in',
           country: 'Индия (Нью-Дели / Мумбаи)',
           role: 'Координатор технических хабов',
           stat: 'Партнерские полигоны ISO 9606'
         },
         {
           name: 'Бикаш Тхапа',
-          flag: '🇳🇵',
+          code: 'np',
           country: 'Непал (маршрут проверяем под запрос)',
           role: 'Координатор агро- и складских групп',
           stat: 'Строгий медицинский и дисциплинарный отбор'
@@ -137,26 +138,28 @@ export default function TeamSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
     : [
         {
           name: 'Фарход Карімов',
-          flag: '🇺🇿',
+          code: 'uz',
           country: 'Узбекистан (Ташкент)',
           role: 'Керівник центру атестації',
           stat: '3 200+ зварювальників та будівельників атестовано'
         },
         {
           name: 'Раджеш Шарма',
-          flag: '🇮🇳',
+          code: 'in',
           country: 'Індія (Нью-Делі / Мумбаї)',
           role: 'Координатор технічних хабів',
           stat: 'Партнерські полігони ISO 9606'
         },
         {
           name: 'Бікаш Тхапа',
-          flag: '🇳🇵',
+          code: 'np',
           country: 'Активні маршрути перевіряємо під запит',
           role: 'Координатор агро- та складських груп',
           stat: 'Суворий медичний та дисциплінарний відбір'
         }
       ];
+
+  const [ceo, ...leaders] = uaTeam;
 
   return (
     <section id="team" className="scroll-mt-28 py-20 bg-warm-paper border-b border-slate-200">
@@ -177,30 +180,54 @@ export default function TeamSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
           </p>
         </div>
 
-        {/* 5 Core Leaders Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {uaTeam.map((lead, idx) => (
-            <div key={idx} className="tactile-card rounded-3xl p-6 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className={`relative w-16 h-16 rounded-2xl overflow-hidden border-2 ${lead.border} shrink-0 shadow-md`}>
-                    <Image src={lead.img} alt={lead.name} width={64} height={64} className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">{lead.name}</h3>
-                    <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">{lead.role}</div>
-                    <div className="text-[11px] text-slate-500 font-medium">{lead.sub}</div>
-                  </div>
+        {/* Featured CEO Card + Balanced 2x2 Leaders Grid */}
+        <div className="space-y-6 mb-12">
+          {ceo && (
+            <div className="tactile-card rounded-3xl p-6 sm:p-8 bg-white border border-emerald-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 max-w-4xl">
+                <div className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 ${ceo.border} shrink-0 shadow-md`}>
+                  <Image src={ceo.img} alt={ceo.name} width={96} height={96} className="w-full h-full object-cover" />
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">{lead.desc}</p>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 className="font-extrabold text-slate-900 text-lg sm:text-xl">{ceo.name}</h3>
+                    <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider">{ceo.role}</span>
+                  </div>
+                  <div className="text-xs text-slate-500 font-semibold mb-2">{ceo.sub}</div>
+                  <p className="text-sm text-slate-600 leading-relaxed">{ceo.desc}</p>
+                </div>
               </div>
-
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
-                <span className="text-emerald-700">{lead.badge}</span>
-                <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px]">{lead.hub}</span>
+              <div className="pt-4 md:pt-0 md:pl-6 border-t md:border-t-0 md:border-l border-slate-100 flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0 text-xs font-bold">
+                <span className="text-emerald-700">{ceo.badge}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px]">{ceo.hub}</span>
               </div>
             </div>
-          ))}
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {leaders.map((lead, idx) => (
+              <div key={idx} className="tactile-card rounded-3xl p-6 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className={`relative w-16 h-16 rounded-2xl overflow-hidden border-2 ${lead.border} shrink-0 shadow-md`}>
+                      <Image src={lead.img} alt={lead.name} width={64} height={64} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h3 className="font-extrabold text-slate-900 text-base">{lead.name}</h3>
+                      <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">{lead.role}</div>
+                      <div className="text-[11px] text-slate-500 font-medium">{lead.sub}</div>
+                    </div>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-4">{lead.desc}</p>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
+                  <span className="text-emerald-700">{lead.badge}</span>
+                  <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px]">{lead.hub}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Asian Hubs Network */}
@@ -211,8 +238,8 @@ export default function TeamSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' })
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {asiaHubs.map((hub, idx) => (
               <div key={idx} className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">{hub.flag}</span>
+                <div className="flex items-center gap-2.5">
+                  <CountryFlag code={hub.code} className="w-5 h-3.5" />
                   <span className="font-extrabold text-white text-sm">{hub.name}</span>
                 </div>
                 <div className="text-xs text-slate-300 font-medium">{hub.country}</div>

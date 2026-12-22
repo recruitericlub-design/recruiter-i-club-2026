@@ -10,9 +10,10 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  // /ru/kalkulyator and /ru/blog are static pages; do not prerender
-  // them here or the commercial stub shadows the real page.
-  return RU_PAGES.filter((p) => p.slug !== 'kalkulyator' && p.slug !== 'blog').map((p) => ({ slug: p.slug }));
+  // Static dedicated RU pages: do not prerender them here or this
+  // commercial template shadows the dedicated pages.
+  const excluded = new Set(['kalkulyator', 'blog', 'konfidencialnost', 'o-kompanii', 'trade-testy']);
+  return RU_PAGES.filter((p) => !excluded.has(p.slug)).map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {

@@ -14,6 +14,7 @@ export interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md', variant = 'dark' }) => {
   const pathname = usePathname();
   const isRu = pathname?.startsWith('/ru');
+  const isEn = pathname === '/partners' || pathname?.startsWith('/partners/');
   const isLight = variant === 'light';
 
   const sealSizes: Record<string, string> = {
@@ -26,15 +27,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md
 
   return (
     <Link 
-      href={isRu ? '/ru' : '/'} 
-      className={`relative flex items-center gap-2.5 sm:gap-3 shrink-0 group select-none transition-all duration-300 min-h-[44px] ${className}`} 
-      title={isRu ? 'Recruiter I Club, международный B2B рекрутинг' : 'Recruiter I Club, міжнародний B2B рекрутинг'}
-      aria-label={isRu ? 'Recruiter I Club, главная страница' : 'Recruiter I Club, головна сторінка'}
+      href={isEn ? '/partners' : isRu ? '/ru' : '/'} 
+      className={`relative flex items-center gap-2 sm:gap-3 shrink-0 group select-none transition-all duration-300 min-h-[44px] ${className}`} 
+      title={isEn ? 'Recruiter I Club, international B2B recruitment' : isRu ? 'Recruiter I Club, международный B2B рекрутинг' : 'Recruiter I Club, міжнародний B2B рекрутинг'}
+      aria-label={isEn ? 'Recruiter I Club, partner agencies hub' : isRu ? 'Recruiter I Club, главная страница' : 'Recruiter I Club, головна сторінка'}
     >
       <div className={`relative ${actualSize} shrink-0 drop-shadow-[0_2px_8px_rgba(217,119,6,0.3)] transition-transform duration-300 group-hover:scale-105`}>
         <Image
           src="/images/logo/riclub_gold_seal_3d.png"
-          alt={isRu ? 'Логотип Recruiter I Club' : 'Логотип Recruiter I Club'}
+          alt={isEn ? 'Recruiter I Club logo' : 'Логотип Recruiter I Club'}
           width={48}
           height={48}
           priority
@@ -45,8 +46,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md
         <span className={`text-sm sm:text-base md:text-lg font-black tracking-tight leading-tight ${isLight ? 'text-white' : 'text-slate-900'}`}>
           RECRUITER <span className={isLight ? 'text-amber-400' : 'text-amber-600'}>I</span> CLUB
         </span>
-        <span className={`text-[8px] sm:text-[9.5px] uppercase font-bold tracking-widest leading-none mt-0.5 ${isLight ? 'text-slate-400' : 'text-slate-600'}`}>
-          {isRu ? 'Международный оператор' : 'Міжнародний оператор'}
+        <span className={`text-[7.5px] sm:text-[9.5px] uppercase font-bold tracking-wider sm:tracking-widest leading-none mt-0.5 ${isLight ? 'text-slate-400' : 'text-slate-600'}`}>
+          {isEn ? 'International operator' : isRu ? 'Международный оператор' : 'Міжнародний оператор'}
         </span>
       </div>
     </Link>

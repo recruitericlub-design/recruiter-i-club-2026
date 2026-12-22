@@ -23,7 +23,7 @@ interface QuotaBookingModalProps extends LeadContext {
 }
 
 const inputClass =
-  'w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20';
+  'w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
 const labelClass = 'block text-xs font-bold text-slate-700 mb-1';
 
 export default function QuotaBookingModal(props: QuotaBookingModalProps) {
@@ -34,6 +34,7 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
   const [step, setStep] = useState<1 | 2>(1);
   const [leadId, setLeadId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
     company: '',
@@ -60,6 +61,7 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
     setSubmitted(false);
     setStep(1);
     setLeadId('');
+    setAttemptedSubmit(false);
     setError('');
     setFormData((prev) => ({
       ...prev,
@@ -82,6 +84,15 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAttemptedSubmit(true);
+    if (!formData.company.trim() || !formData.category.trim() || !formData.workersCount.trim() || !formData.name.trim() || !formData.phone.trim()) {
+      setError(
+        isRu
+          ? 'Заполните обязательные поля: предприятие, профессия, количество работников, имя и телефон.'
+          : 'Заповніть обов’язкові поля: підприємство, професія, кількість працівників, ім’я та телефон.'
+      );
+      return;
+    }
     if (!formData.consent) {
       setError(
         isRu
@@ -204,7 +215,7 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
               </div>
             )}
 
-            {step === 1 ? (<form onSubmit={handleSubmit} className="space-y-3.5">
+            {step === 1 ? (<form onSubmit={handleSubmit} noValidate className="space-y-3.5">
               <input
                 type="text"
                 name="website"
@@ -216,25 +227,13 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
                 style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
+                <div className="sm:col-span-2">
                   <label className={labelClass}>{isRu ? 'Название предприятия *' : 'Назва підприємства *'}</label>
-                  <input required type="text" value={formData.company} onChange={(e) => set({ company: e.target.value })} className={inputClass} />
+                  <input type="text" aria-invalid={attemptedSubmit && !formData.company.trim()} value={formData.company} onChange={(e) => set({ company: e.target.value })} className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>{isRu ? 'Ваше имя *' : 'Ваше ім’я *'}</label>
-                  <input required type="text" value={formData.name} onChange={(e) => set({ name: e.target.value })} className={inputClass} />
-                </div>
-                <div>
-                  <label className={labelClass}>{isRu ? 'Телефон *' : 'Телефон *'}</label>
-                  <input required type="tel" placeholder="+380 ..." value={formData.phone} onChange={(e) => set({ phone: e.target.value })} className={inputClass} />
-                </div>
-                <div>
-                  <label className={labelClass}>{isRu ? 'Город предприятия' : 'Місто підприємства'}</label>
-                  <input type="text" value={formData.city} onChange={(e) => set({ city: e.target.value })} className={inputClass} />
-                </div>
-                <div>
-                  <label className={labelClass}>{isRu ? 'Профессия' : 'Професія'}</label>
-                  <select value={formData.category} onChange={(e) => set({ category: e.target.value })} className={inputClass}>
+                  <label className={labelClass}>{isRu ? 'Профессия *' : 'Професія *'}</label>
+                  <select aria-invalid={attemptedSubmit && !formData.category.trim()} value={formData.category} onChange={(e) => set({ category: e.target.value })} className={inputClass}>
                     <option value="">{isRu ? 'Выберите профессию' : 'Оберіть професію'}</option>
                     {Object.values(PROFESSIONS_DATA).map((p) => (
                       <option key={p.slug} value={isRu ? p.titleRu : p.title}>{isRu ? p.titleRu : p.title}</option>
@@ -245,23 +244,36 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
                   </select>
                 </div>
                 <div>
-                  <label className={labelClass}>{isRu ? 'Количество работников' : 'Кількість працівників'}</label>
+                  <label className={labelClass}>{isRu ? 'Количество работников *' : 'Кількість працівників *'}</label>
                   <input
                     type="number"
                     min={1}
                     inputMode="numeric"
-                    placeholder={isRu ? 'Например, 10' : 'Наприклад, 10'}
+                    aria-invalid={attemptedSubmit && !formData.workersCount.trim()}
+                    placeholder={isRu ? 'От 3 человек' : 'Від 3 людей'}
                     value={formData.workersCount}
                     onChange={(e) => set({ workersCount: e.target.value })}
                     className={inputClass}
                   />
                 </div>
                 <div>
+                  <label className={labelClass}>{isRu ? 'Ваше имя *' : 'Ваше ім’я *'}</label>
+                  <input type="text" aria-invalid={attemptedSubmit && !formData.name.trim()} value={formData.name} onChange={(e) => set({ name: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Телефон *' : 'Телефон *'}</label>
+                  <input type="tel" aria-invalid={attemptedSubmit && !formData.phone.trim()} placeholder="+380 ..." value={formData.phone} onChange={(e) => set({ phone: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className={labelClass}>{isRu ? 'Город предприятия' : 'Місто підприємства'}</label>
+                  <input type="text" value={formData.city} onChange={(e) => set({ city: e.target.value })} className={inputClass} />
+                </div>
+                <div>
                   <label className={labelClass}>{isRu ? 'Страна, если есть предпочтение' : 'Країна, якщо є перевага'}</label>
                   <select value={formData.country} onChange={(e) => set({ country: e.target.value })} className={inputClass}>
                     <option value="">{isRu ? 'Подскажите лучший вариант' : 'Підкажіть найкращий варіант'}</option>
                     {COUNTRY_FACTS.map((c) => (
-                      <option key={c.slug} value={isRu ? c.nameRu : c.name}>{c.flag} {isRu ? c.nameRu : c.name}</option>
+                      <option key={c.slug} value={isRu ? c.nameRu : c.name}>{isRu ? c.nameRu : c.name}</option>
                     ))}
                   </select>
                 </div>
@@ -283,14 +295,14 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
               <label className="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer">
                 <input
                   type="checkbox"
-                  required
                   checked={formData.consent}
+                  aria-invalid={attemptedSubmit && !formData.consent}
                   onChange={(e) => set({ consent: e.target.checked })}
                   className="mt-0.5 w-4 h-4 accent-emerald-600"
                 />
                 <span>
                   {isRu ? 'Соглашаюсь с обработкой моих данных для ответа на заявку согласно ' : 'Погоджуюся з обробкою моїх даних для відповіді на заявку згідно з '}
-                  <Link href="/privacy" target="_blank" className="underline font-semibold text-blue-700">
+                  <Link href={isRu ? '/ru/konfidencialnost' : '/privacy'} target="_blank" className="underline font-semibold text-emerald-700 hover:text-emerald-800">
                     {isRu ? 'политике конфиденциальности' : 'політикою конфіденційності'}
                   </Link>
                   .
@@ -344,7 +356,7 @@ export default function QuotaBookingModal(props: QuotaBookingModalProps) {
                 : 'Менеджер зв’яжеться обраним способом, підтвердить поточний маршрут, зарплату, строк і точний кошторис під ваше підприємство.'}
             </p>
             <div className="flex justify-center gap-4 text-xs font-bold">
-              <a href={CONTACTS.phoneHref} className="text-blue-700 hover:underline">{CONTACTS.phoneDisplay}</a>
+              <a href={CONTACTS.phoneHref} className="text-emerald-700 hover:underline">{CONTACTS.phoneDisplay}</a>
               <a href={CONTACTS.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-emerald-700 hover:underline">
                 <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
               </a>

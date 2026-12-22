@@ -151,7 +151,20 @@ export default function RuArticlePage({ params }: Props) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            img: ({ node, ...props }) => <img className="w-full h-auto rounded-2xl border border-slate-200 my-6" loading="lazy" {...props} />,
+            img: ({ node, ...props }) => {
+              const isSvg = typeof props.src === 'string' && props.src.toLowerCase().split('?')[0].endsWith('.svg');
+              return (
+                <img
+                  className={
+                    isSvg
+                      ? 'w-full max-h-[420px] object-contain bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 my-6'
+                      : 'w-full max-h-[460px] object-cover rounded-2xl border border-slate-200 my-6'
+                  }
+                  loading="lazy"
+                  {...props}
+                />
+              );
+            },
             a: ({ node, ...props }) => <a className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900" {...props} />,
             h1: ({ node, ...props }) => <h2 className="text-2xl font-black text-slate-900 mt-8 mb-4" {...props} />,
             h2: ({ node, ...props }) => <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200" {...props} />,
@@ -187,11 +200,11 @@ export default function RuArticlePage({ params }: Props) {
       )}
 
       <nav className="flex flex-wrap gap-3">
-        <Link href="/ru/kalkulyator" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:border-emerald-500 hover:text-emerald-700">
+        <Link href="/ru/kalkulyator" className="inline-flex items-center gap-2 min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:border-emerald-600 hover:text-emerald-700 transition-colors">
           Калькулятор полной стоимости
           <ArrowRight className="w-4 h-4" />
         </Link>
-        <Link href="/ru/uslugi" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:border-emerald-500 hover:text-emerald-700">
+        <Link href="/ru/uslugi" className="inline-flex items-center gap-2 min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:border-emerald-600 hover:text-emerald-700 transition-colors">
           Услуга под ключ
           <ArrowRight className="w-4 h-4" />
         </Link>

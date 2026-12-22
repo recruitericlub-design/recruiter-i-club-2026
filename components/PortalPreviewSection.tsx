@@ -5,17 +5,27 @@ import Link from 'next/link';
 import { ShieldCheck, Video, ArrowRight, UserCheck, Sparkles, FileText, CheckCircle2 } from 'lucide-react';
 import QuotaBookingModal from './QuotaBookingModal';
 import CandidateAccessModal from './CandidateAccessModal';
+import CountryFlag, { type CountryFlagCode } from './CountryFlag';
 
 export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
   const isRu = locale === 'ru';
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCandidate, setSelectedCandidate] = useState<string>('');
 
-  const candidates = isRu
+  const candidates: {
+    id: string;
+    countryCode: CountryFlagCode;
+    code: string;
+    score: string;
+    name: string;
+    role: string;
+    statusText: string;
+    statusColor: string;
+  }[] = isRu
     ? [
         {
           id: 'UZB-9102',
-          flag: '🇺🇿',
+          countryCode: 'uz',
           code: 'UZB-9102',
           score: 'Trade-Test подтвержден',
           name: 'Ильхом Бабаев',
@@ -25,7 +35,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
         },
         {
           id: 'IND-8492',
-          flag: '🇮🇳',
+          countryCode: 'in',
           code: 'IND-8492',
           score: 'Trade-Test подтвержден',
           name: 'Раджеш Кумар',
@@ -35,7 +45,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
         },
         {
           id: 'UZB-6104',
-          flag: '🇺🇿',
+          countryCode: 'uz',
           code: 'UZB-6104',
           score: 'Trade-Test подтвержден',
           name: 'Хасан Махмудов',
@@ -45,7 +55,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
         },
         {
           id: 'IND-4421',
-          flag: '🇮🇳',
+          countryCode: 'in',
           code: 'IND-4421',
           score: 'Trade-Test подтвержден',
           name: 'Сунил Шарма',
@@ -57,7 +67,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
     : [
         {
           id: 'UZB-9102',
-          flag: '🇺🇿',
+          countryCode: 'uz',
           code: 'UZB-9102',
           score: 'Trade-Test підтверджено',
           name: 'Ільхом Бабаєв',
@@ -67,7 +77,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
         },
         {
           id: 'IND-8492',
-          flag: '🇮🇳',
+          countryCode: 'in',
           code: 'IND-8492',
           score: 'Trade-Test підтверджено',
           name: 'Раджеш Кумар',
@@ -77,7 +87,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
         },
         {
           id: 'UZB-6104',
-          flag: '🇺🇿',
+          countryCode: 'uz',
           code: 'UZB-6104',
           score: 'Trade-Test підтверджено',
           name: 'Хасан Махмудов',
@@ -87,7 +97,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
         },
         {
           id: 'IND-4421',
-          flag: '🇮🇳',
+          countryCode: 'in',
           code: 'IND-4421',
           score: 'Trade-Test підтверджено',
           name: 'Суніл Шарма',
@@ -104,7 +114,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
 
   return (
     <>
-      <section id="portal" className="scroll-mt-24 py-16 bg-[#090e18] border-b border-slate-800 text-white relative overflow-hidden">
+      <section id="portal" className="scroll-mt-24 py-16 bg-[#090e18] border-t border-white/10 border-b border-slate-800 text-white relative overflow-hidden">
         <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/10 filter blur-[100px] pointer-events-none"></div>
         <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-amber-500/10 filter blur-[100px] pointer-events-none"></div>
 
@@ -113,7 +123,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
           {/* Top Section Pill */}
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="inline-flex items-center gap-2 rounded-full uppercase tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-4 py-1.5 mb-3 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span>{isRu ? 'B2B-СИСТЕМА ОНЛАЙН-КОНТРОЛЯ НАЙМА' : 'B2B-СИСТЕМА ОНЛАЙН-КОНТРОЛЮ НАЙМУ'}</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
@@ -140,8 +150,8 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
                   <span className="text-xs font-mono font-bold text-slate-300">
                     {isRu ? 'СИСТЕМА УПРАВЛЕНИЯ ПЕРСОНАЛОМ · RECRUITER I CLUB' : 'СИСТЕМА КЕРУВАННЯ ПЕРСОНАЛОМ · RECRUITER I CLUB'}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    {isRu ? 'ОНЛАЙН СИНХРОНИЗАЦИЯ' : 'ОНЛАЙН СИНХРОНІЗАЦІЯ'}
+                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    {isRu ? 'ДЕМО-ИНТЕРФЕЙС КАБИНЕТА' : 'ДЕМО-ІНТЕРФЕЙС КАБІНЕТУ'}
                   </span>
                 </div>
               </div>
@@ -161,7 +171,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
                     <div>
                       <div className="flex items-center justify-between text-[11px] mb-2">
                         <span className="font-bold flex items-center gap-1.5 text-slate-200">
-                          <span className="text-base">{cand.flag}</span>
+                          <CountryFlag code={cand.countryCode} className="w-5 h-3.5" />
                           <span className="font-mono text-xs">{cand.code}</span>
                         </span>
                         <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-extrabold text-[10px]">
@@ -191,7 +201,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
               {/* Bottom Actions Ribbon */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-950/80 border border-white/10 text-xs">
                 <div className="flex items-center gap-2.5 text-slate-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 animate-ping"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
                   <span className="text-xs sm:text-sm">
                     {isRu 
                       ? 'В кабинете доступно скачивание официальных приказов Гоструда, страховок и подтвержденных видео trade-тестов.'

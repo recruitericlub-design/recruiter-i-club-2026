@@ -31,7 +31,7 @@ const config: Config = {
         'hero': '2rem',
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "'Manrope'", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "'JetBrains Mono'", "monospace"],
       },
       animation: {

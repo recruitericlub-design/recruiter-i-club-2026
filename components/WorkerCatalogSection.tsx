@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import QuotaBookingModal from './QuotaBookingModal';
 import CandidateAccessModal from './CandidateAccessModal';
+import CountryFlag from './CountryFlag';
 
 export interface WorkerCandidate {
   id: string;
@@ -275,13 +276,13 @@ const RU_CANDIDATES: Record<string, Partial<WorkerCandidate>> = {
   'w-01': { country: 'Индия', specialty: 'Сварщик MIG / MAG / 6G TIG', experience: '7 лет на металлоконструкциях', tradeTestScore: '9.8 / 10 (одобрено лабораторией)', salaryExpectation: '$750 – $900 / мес', arrivalDays: '8–13 недель', skills: ['Трубы высокого давления', 'MIG/MAG полуавтомат', 'Чтение чертежей', 'Без вредных привычек'], bio: 'Опытный мастер дуговой и полуавтоматической сварки. Работал на промышленных объектах L&T Heavy Engineering. Прошел аттестацию лабораторией неразрушающего контроля.' },
   'w-02': { name: 'Хасан Алимов (Hasan Alimov)', specialty: 'Оператор-наладчик токарных ЧПУ', experience: '8 лет (стойки HAAS, Siemens Sinumerik)', tradeTestScore: '9.6 / 10 (допуск по микрометру)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['HAAS SL/ST', 'Коррекция кода G/M', 'Контроль допусков 0.01 мм', 'Свободная разговорная речь'], bio: 'Специалист по серийному точению деталей сложной геометрии. Свободное владение измерительным инструментом Mitutoyo, чтение сложных чертежей.' },
   'w-03': { specialty: 'Комплектовщик / складской оператор WMS', experience: '4 года (распределительный логистический центр)', tradeTestScore: '9.5 / 10 (терминал Zebra/WMS)', salaryExpectation: 'подтверждаем под вакансию', arrivalDays: '8–14 недель', skills: ['Сканирование штрих-кодов', 'Сортировка по WMS', 'Работа со сканером', 'Физическая выносливость'], bio: 'Быстрая и безошибочная комплектация интернет-заказов и паллетного груза. Отличная выносливость при 12-часовых сменах.' },
-  'w-04': { specialty: 'Мастер сварки промышленных балок', experience: '11 лет на производстве тяжелых металлоконструкций', tradeTestScore: '9.9 / 10 (УЗ контроль шва)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Аттестация 6G', 'Толстостенный прокат', 'Бригадирский опыт', 'Свободное общение'], bio: 'Бригадир сварочного участка. Доскональное знание технологии сварки мостовых и ангарных балок под постоянным рентгеновским контролем.' },
-  'w-05': { country: 'Индия', specialty: 'Слесарь-сборщик конвейерных линий', experience: '5 лет в сборке механических узлов', tradeTestScore: '9.4 / 10 (сборочный норматив)', salaryExpectation: '$650 – $800 / мес', arrivalDays: '8–13 недель', skills: ['Пневматический инструмент', 'Электросхемы', 'Слесарная подгонка', 'Высокая производительность'], bio: 'Работал на автосборочном заводе Maruti Suzuki. Быстрый монтаж редукторов, приводных механизмов и электрогидравлических узлов.' },
-  'w-06': { specialty: 'Механизатор / тракторист агрокомплекса', experience: '9 лет (тракторы John Deere, МТЗ)', tradeTestScore: '9.7 / 10 (полевой регламент)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Права категории A, B, C, D', 'Техническое обслуживание', 'Полевые работы в две смены', 'Без замечаний'], bio: 'Опыт полевых и посевных работ на импортной широкозахватной технике. Самостоятельный ремонт гидравлических систем и замена узлов.' },
-  'w-07': { specialty: 'Строитель-арматурщик / монолитчик', experience: '6 лет на высотном и промышленном строительстве', tradeTestScore: '9.5 / 10 (вязка арматуры по времени)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Вязка крючком и пистолетом', 'Монтаж опалубки', 'Бетонирование', 'Строгая субординация'], bio: 'Участие в возведении промышленных цехов и логистических терминалов. Чтение арматурных карт, соблюдение защитного слоя бетона.' },
+  'w-04': { name: 'Дилшод Ташбаев (Dilshod Tashbaev)', specialty: 'Мастер сварки промышленных балок', experience: '11 лет на производстве тяжелых металлоконструкций', tradeTestScore: '9.9 / 10 (УЗ контроль шва)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Аттестация 6G', 'Толстостенный прокат', 'Бригадирский опыт', 'Свободное общение'], bio: 'Бригадир сварочного участка. Доскональное знание технологии сварки мостовых и ангарных балок под постоянным рентгеновским контролем.' },
+  'w-05': { name: 'Гурприт Сингх (Gurpreet Singh)', country: 'Индия', specialty: 'Слесарь-сборщик конвейерных линий', experience: '5 лет в сборке механических узлов', tradeTestScore: '9.4 / 10 (сборочный норматив)', salaryExpectation: '$650 – $800 / мес', arrivalDays: '8–13 недель', skills: ['Пневматический инструмент', 'Электросхемы', 'Слесарная подгонка', 'Высокая производительность'], bio: 'Работал на автосборочном заводе Maruti Suzuki. Быстрый монтаж редукторов, приводных механизмов и электрогидравлических узлов.' },
+  'w-06': { name: 'Фаррух Мирзаев (Farrukh Mirzayev)', specialty: 'Механизатор / тракторист агрокомплекса', experience: '9 лет (тракторы John Deere, МТЗ)', tradeTestScore: '9.7 / 10 (полевой регламент)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Права категории A, B, C, D', 'Техническое обслуживание', 'Полевые работы в две смены', 'Без замечаний'], bio: 'Опыт полевых и посевных работ на импортной широкозахватной технике. Самостоятельный ремонт гидравлических систем и замена узлов.' },
+  'w-07': { name: 'Жасур Каримов (Jasur Karimov)', specialty: 'Строитель-арматурщик / монолитчик', experience: '6 лет на высотном и промышленном строительстве', tradeTestScore: '9.5 / 10 (вязка арматуры по времени)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Вязка крючком и пистолетом', 'Монтаж опалубки', 'Бетонирование', 'Строгая субординация'], bio: 'Участие в возведении промышленных цехов и логистических терминалов. Чтение арматурных карт, соблюдение защитного слоя бетона.' },
   'w-08': { specialty: 'Оператор вилочного погрузчика / ричтрака', experience: '5 лет в логистических терминалах', tradeTestScore: '9.6 / 10 (высотный ярус 8 метров)', salaryExpectation: 'подтверждаем под вакансию', arrivalDays: '8–14 недель', skills: ['Электро- и дизельные погрузчики', 'Работа в узких проездах', 'Безопасность труда', 'Опыт 3PL'], bio: 'Аккуратное перемещение хрупких и крупногабаритных грузов на стеллажи до 8.5 метров. Сертификат международного водителя погрузчика.' },
-  'w-09': { specialty: 'Оператор автоматизированной конвейерной линии', experience: '6 лет на пищевом и фасовочном производстве', tradeTestScore: '9.5 / 10 (непрерывный цикл)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Фасовка и маркировка', 'Контроль брака', 'Санитарные нормы HACCP', 'Разговорная речь'], bio: 'Опыт обслуживания фасовочно-упаковочных автоматов. Строгое соблюдение санитарных регламентов пищевого производства.' },
-  'w-10': { country: 'Индия', specialty: 'Электромонтажник промышленного оборудования', experience: '7 лет (шкафы автоматики, ПЛК, кабельные трассы)', tradeTestScore: '9.7 / 10 (монтаж шкафа управления)', salaryExpectation: '$700 – $850 / мес', arrivalDays: '8–13 недель', skills: ['Сборка шкафов управления', 'Чтение принципиальных схем', 'Группа электробезопасности IV', 'Английский язык'], bio: 'Монтаж распределительных щитов, датчиков автоматизации и кабельных линий на металлургических комбинатах. Высокая аккуратность маркировки.' },
+  'w-09': { name: 'Бахтиёр Назаров (Bakhtiyor Nazarov)', specialty: 'Оператор автоматизированной конвейерной линии', experience: '6 лет на пищевом и фасовочном производстве', tradeTestScore: '9.5 / 10 (непрерывный цикл)', salaryExpectation: 'от $900 / мес', arrivalDays: '20–45 дней', skills: ['Фасовка и маркировка', 'Контроль брака', 'Санитарные нормы HACCP', 'Разговорная речь'], bio: 'Опыт обслуживания фасовочно-упаковочных автоматов. Строгое соблюдение санитарных регламентов пищевого производства.' },
+  'w-10': { name: 'Анил Шарма (Anil Sharma)', country: 'Индия', specialty: 'Электромонтажник промышленного оборудования', experience: '7 лет (шкафы автоматики, ПЛК, кабельные трассы)', tradeTestScore: '9.7 / 10 (монтаж шкафа управления)', salaryExpectation: '$700 – $850 / мес', arrivalDays: '8–13 недель', skills: ['Сборка шкафов управления', 'Чтение принципиальных схем', 'Группа электробезопасности IV', 'Английский язык'], bio: 'Монтаж распределительных щитов, датчиков автоматизации и кабельных линий на металлургических комбинатах. Высокая аккуратность маркировки.' },
 };
 
 export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' | 'ru' }) {
@@ -290,11 +291,13 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
   const [activeCategory, setActiveCategory] = useState<'all' | 'welding' | 'cnc' | 'logistics' | 'agro_construction'>('all');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
   const [dossierWorker, setDossierWorker] = useState<WorkerCandidate | null>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [videoModalUrl, setVideoModalUrl] = useState<string | null>(null);
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
   const [accessCandidate, setAccessCandidate] = useState<{ name: string; profession: string } | null>(null);
+  const isFiltered = activeCategory !== 'all' || selectedCountry !== 'all' || searchQuery.trim() !== '';
 
   const handleOpenCandidateAccess = (worker: WorkerCandidate) => {
     setAccessCandidate({ name: worker.name, profession: worker.specialty });
@@ -323,30 +326,30 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
   };
 
   return (
-    <section id="catalog" className="py-16 sm:py-24 bg-white border-y border-slate-200">
+    <section id="catalog" className="scroll-mt-24 py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
-              <ShieldCheck className="w-4 h-4 text-blue-600" />
-              {isRu ? 'Примеры профилей кандидатов' : 'Приклади профілів кандидатів'}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+              <ShieldCheck className="w-4 h-4 text-emerald-700" />
+              {isRu ? 'База кандидатов с Trade-Test' : 'База кандидатів із Trade-Test'}
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               {isRu ? 'Кандидаты с проверкой практических навыков' : 'Кандидати з перевіркою практичних навичок'}
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-3 text-base text-slate-600 leading-relaxed">
               {isRu
-                ? 'Это примеры профилей. Наличие конкретного кандидата, сроки и условия подтверждаем под ваш запрос. Полное досье и видео практического теста передаем работодателю после уточнения задачи.'
-                : 'Це приклади профілів. Наявність конкретного кандидата, строки та умови підтверджуємо під ваш запит. Повне досьє та відео практичного тесту передаємо роботодавцю після уточнення задачі.'}
+                ? 'Подбираем работников с подтвержденным опытом и видео практического теста. Наличие конкретного специалиста, сроки и условия подтверждаем под ваш запрос и фиксируем в договоре. Полное досье и видео теста передаем работодателю после уточнения задачи.'
+                : 'Підбираємо працівників із підтвердженим досвідом та відео практичного тесту. Наявність конкретного фахівця, строки та умови підтверджуємо під ваш запит і фіксуємо в договорі. Повне досьє та відео тесту передаємо роботодавцю після уточнення задачі.'}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button 
               onClick={() => setIsBookingOpen(true)}
-              className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap"
+              className="min-h-[44px] px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <span>{isRu ? 'Заказать подбор под ТЗ' : 'Замовити підбір під ТЗ'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -355,7 +358,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 mb-8 space-y-4">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs mb-8 space-y-4">
           
           {/* Search Input & Country Select */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -366,7 +369,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 placeholder={isRu ? "Профессия или навык..." : "Професія або навичка..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"
               />
               {searchQuery && (
                 <button 
@@ -378,19 +381,19 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
               )}
             </div>
 
-            <div className="sm:col-span-4 flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-300">
-              <span className="text-[11px] font-bold text-slate-500 pl-2">{isRu ? "Страна:" : "Країна:"}</span>
+            <div className="sm:col-span-4 flex items-center gap-1.5 min-w-0 bg-slate-50 px-2 py-1 min-h-[44px] rounded-xl border border-slate-300">
+              <span className="text-[11px] font-bold text-slate-500 pl-1.5 shrink-0">{isRu ? "Страна:" : "Країна:"}</span>
               <select
                 value={selectedCountry}
                 onChange={(e) => setSelectedCountry(e.target.value)}
-                className="flex-1 bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer py-1.5 pr-2"
+                className="flex-1 min-w-0 w-full bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer py-1.5 pr-2 truncate"
               >
-                <option value="all">{isRu ? `Все страны · ${CANDIDATES.length} профилей` : `Всі країни · ${CANDIDATES.length} профілів`}</option>
-                <option value="uz">🇺🇿 Узбекистан</option>
-                <option value="in">{isRu ? "🇮🇳 Индия" : "🇮🇳 Індія"}</option>
-                <option value="np">{isRu ? "🇳🇵 Непал (маршрут проверяем)" : "🇳🇵 Непал (маршрут перевіряємо)"}</option>
-                <option value="bd">🇧🇩 Бангладеш</option>
-                <option value="ph">{isRu ? "🇵🇭 Филиппины (маршрут проверяем)" : "🇵🇭 Філіппіни (маршрут перевіряємо)"}</option>
+                <option value="all">{isRu ? `Все страны · ${CANDIDATES.length} кандидатов` : `Всі країни · ${CANDIDATES.length} кандидатів`}</option>
+                <option value="uz">Узбекистан</option>
+                <option value="in">{isRu ? "Индия" : "Індія"}</option>
+                <option value="np">{isRu ? "Непал (маршрут проверяем)" : "Непал (маршрут перевіряємо)"}</option>
+                <option value="bd">Бангладеш</option>
+                <option value="ph">{isRu ? "Филиппины (маршрут проверяем)" : "Філіппіни (маршрут перевіряємо)"}</option>
               </select>
             </div>
           </div>
@@ -399,50 +402,50 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               onClick={() => setActiveCategory('all')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === 'all'
                   ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
               }`}
             >
               {isRu ? `Все специальности (${CANDIDATES.length})` : `Всі спеціальності (${CANDIDATES.length})`}
             </button>
             <button
               onClick={() => setActiveCategory('welding')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === 'welding'
                   ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
               }`}
             >
               {isRu ? "Сварщики MIG/TIG (2)" : "Зварювальники MIG/TIG (2)"}
             </button>
             <button
               onClick={() => setActiveCategory('cnc')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === 'cnc'
                   ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
               }`}
             >
               {isRu ? "Операторы ЧПУ & Электрики (3)" : "Оператори ЧПК & Електрики (3)"}
             </button>
             <button
               onClick={() => setActiveCategory('logistics')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === 'logistics'
                   ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
               }`}
             >
               {isRu ? "Склад & Конвейер (3)" : "Склад & Конвеєр (3)"}
             </button>
             <button
               onClick={() => setActiveCategory('agro_construction')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === 'agro_construction'
                   ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
               }`}
             >
               {isRu ? "Агро & Строительство (2)" : "Агро & Будівництво (2)"}
@@ -452,35 +455,37 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
         </div>
 
         {/* Results Counter */}
-        <div className="flex items-center justify-between text-xs text-slate-500 mb-6">
-          <span>{isRu ? "Найдено анкет:" : "Знайдено анкет:"} <strong className="text-slate-900">{filteredCandidates.length}</strong></span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-6">
+          <span>{isRu ? "Показано специалистов:" : "Показано фахівців:"} <strong className="text-slate-900">{filteredCandidates.length}</strong></span>
           <span className="text-slate-500">
-            {isRu ? "Наличие кандидатов подтверждаем под запрос" : "Наявність кандидатів підтверджуємо під запит"}
+            {isRu ? "Наличие кандидатов и сроки подтверждаем под ваш запрос" : "Наявність кандидатів і строки підтверджуємо під ваш запит"}
           </span>
         </div>
 
         {filteredCandidates.length === 0 && (
-          <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3 mb-8">
+          <div className="p-8 rounded-2xl bg-white border border-slate-200 text-center space-y-3 mb-8">
             <p className="font-bold text-slate-900">
-              {isRu ? 'Сейчас нет публичных профилей по этому фильтру' : 'Зараз немає публічних профілів за цим фільтром'}
+              {isRu ? 'Сейчас нет публичных карточек по этому фильтру' : 'Зараз немає публічних карток за цим фільтром'}
             </p>
             <p className="text-sm text-slate-600 max-w-xl mx-auto">
               {isRu
                 ? 'Это не значит, что подбор невозможен. Оставьте запрос, и мы проверим наличие кандидатов по профессии и стране.'
                 : 'Це не означає, що підбір неможливий. Залиште запит, і ми перевіримо наявність кандидатів за професією та країною.'}
             </p>
-            <button onClick={() => setIsBookingOpen(true)} className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            <button onClick={() => setIsBookingOpen(true)} className="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">
               {isRu ? 'Оставить запрос' : 'Залишити запит'}
             </button>
           </div>
         )}
 
-        {/* Candidate profile cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredCandidates.map((worker) => (
+        {/* Candidate cards (3-column balanced grid; extra cards remain in SSR DOM via CSS hidden) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredCandidates.map((worker, idx) => {
+            const isCollapsedCard = !showAll && !isFiltered && idx >= 6;
+            return (
             <div 
               key={worker.id}
-              className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer"
+              className={`bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex-col group cursor-pointer ${isCollapsedCard ? 'hidden' : 'flex'}`}
               onClick={() => handleOpenCandidateAccess(worker)}
             >
               {/* Card Photo Banner */}
@@ -489,27 +494,23 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                   src={worker.photoUrl}
                   alt={worker.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
 
-                {/* Country Flag & Availability Badge */}
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-bold shadow-sm backdrop-blur-sm">
-                  <span className="text-base leading-none">{worker.flag}</span>
+                {/* Country Flag Pill */}
+                <div className="absolute top-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-bold shadow-sm backdrop-blur-sm">
+                  <CountryFlag code={worker.countryCode} className="w-5 h-3.5" />
                   <span>{worker.country}</span>
                 </div>
 
-                <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                  {isRu ? 'Профиль-пример' : 'Профіль-приклад'}
-                </div>
-
                 {/* Name & Specialty Over Photo */}
-                <div className="absolute bottom-3 left-3 right-3 text-white">
+                <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
                   <h3 className="font-bold text-base text-white drop-shadow-sm leading-snug">
                     {worker.name}
                   </h3>
-                  <p className="text-xs text-white font-semibold line-clamp-1 drop-shadow">
+                  <p className="text-xs text-slate-100 font-semibold line-clamp-1 drop-shadow">
                     {worker.specialty}
                   </p>
                 </div>
@@ -520,30 +521,30 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 
                 {/* Trade Test & Experience */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs py-1 px-2.5 rounded-lg bg-slate-50 border border-slate-100">
-                    <span className="text-slate-500 font-medium">Trade Test:</span>
+                  <div className="flex items-center justify-between gap-2 text-xs py-1.5 px-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200/70">
+                    <span className="text-slate-600 font-medium">Trade Test:</span>
                     <span className="font-bold text-emerald-800 flex items-center gap-1 text-right">
                       <Award className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                       {isRu ? 'Практический тест пройден' : 'Практичний тест пройдено'}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">{isRu ? "Опыт:" : "Досвід:"}</span>
-                    <span className="font-semibold text-slate-800">{worker.experience}</span>
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="text-slate-500 shrink-0">{isRu ? "Опыт:" : "Досвід:"}</span>
+                    <span className="font-semibold text-slate-800 text-right">{worker.experience}</span>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">{isRu ? "Ожидаемый оклад:" : "Очікуваний оклад:"}</span>
-                    <span className="font-bold text-slate-900 bg-amber-50 text-amber-900 px-2 py-0.5 rounded">
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="text-slate-500 shrink-0">{isRu ? "Ожидаемый оклад:" : "Очікуваний оклад:"}</span>
+                    <span className="font-bold bg-amber-50 text-amber-900 border border-amber-200/70 px-2 py-0.5 rounded-md text-right">
                       {worker.salaryExpectation}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">{isRu ? "Срок выхода:" : "Термін виходу:"}</span>
-                    <span className="font-medium text-slate-700 flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="text-slate-500 shrink-0">{isRu ? "Срок выхода:" : "Термін виходу:"}</span>
+                    <span className="font-semibold text-slate-700 flex items-center gap-1 text-right">
+                      <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       {worker.arrivalDays}
                     </span>
                   </div>
@@ -554,7 +555,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                   {worker.skills.slice(0, 3).map((skill, i) => (
                     <span 
                       key={i}
-                      className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium"
+                      className="text-[11px] px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium"
                     >
                       {skill}
                     </span>
@@ -562,17 +563,17 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 </div>
 
                 {/* Card CTA Buttons */}
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenCandidateAccess(worker);
                     }}
-                    className="w-full py-2 px-2.5 rounded-xl border border-slate-200 hover:border-slate-400 text-slate-700 font-bold text-xs flex items-center justify-center gap-1 transition-colors"
+                    className="w-full min-h-[44px] py-2.5 px-3 rounded-xl border border-slate-300 hover:border-emerald-600 text-slate-800 hover:text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <span>{isRu ? "Досье и видео" : "Досьє та відео"}</span>
-                    <FileText className="w-3 h-3 text-slate-500" />
+                    <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span>{isRu ? "Запросить досье" : "Запросити досьє"}</span>
                   </button>
 
                   <button
@@ -581,25 +582,41 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                       e.stopPropagation();
                       handleBook(worker);
                     }}
-                    className="w-full py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs shadow transition-all duration-200 flex items-center justify-center gap-1 group-hover:bg-emerald-600"
+                    className="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <span>{isRu ? "Подобрать работника с такими навыками" : "Підібрати працівника з такими навичками"}</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <span>{isRu ? "Подобрать специалиста" : "Підібрати фахівця"}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>
 
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
+        {/* Show More / Collapse Toggle */}
+        {!isFiltered && filteredCandidates.length > 6 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="min-h-[44px] px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-emerald-600 text-slate-900 hover:text-emerald-800 font-bold text-sm shadow-xs transition-colors cursor-pointer"
+            >
+              {showAll
+                ? (isRu ? 'Свернуть список' : 'Згорнути список')
+                : (isRu ? `Показать ещё (${filteredCandidates.length - 6})` : `Показати ще (${filteredCandidates.length - 6})`)}
+            </button>
+          </div>
+        )}
+
         {/* Bottom Mass Quota Banner */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2">
             <h3 className="text-xl sm:text-2xl font-black">
               {isRu ? "Нужна команда работников под вашу задачу?" : "Потрібна команда працівників під вашу задачу?"}
             </h3>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
+            <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
               {isRu
                 ? "Подберем кандидатов по профессии и стране, покажем материалы отбора и подготовим расчет с составом расходов и сроками. Тестовый заказ от 3 работников, первые заказы обычно 3–8 человек."
                 : "Підберемо кандидатів за професією та країною, покажемо матеріали відбору і підготуємо розрахунок зі складом витрат та строками. Тестове замовлення від 3 працівників, перші замовлення зазвичай 3–8 людей."
@@ -608,7 +625,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
           </div>
           <button
             onClick={() => setIsBookingOpen(true)}
-            className="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm whitespace-nowrap shadow-lg transition-transform active:scale-95"
+            className="min-h-[48px] px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-lg transition-all cursor-pointer"
           >
             {isRu ? "Заказать подбор команды" : "Замовити підбір команди"}
           </button>
@@ -629,7 +646,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xl leading-none">{dossierWorker.flag}</span>
+                    <CountryFlag code={dossierWorker.countryCode} className="w-5 h-3.5" />
                     <h3 className="text-lg font-black text-white">{dossierWorker.name}</h3>
                   </div>
                   <p className="text-xs text-amber-400 font-medium mt-0.5">{dossierWorker.specialty}</p>
@@ -695,9 +712,9 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                   {dossierWorker.testVideoUrl && (
                     <button
                       onClick={() => setVideoModalUrl(dossierWorker.testVideoUrl!)}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer"
                     >
-                      <Play className="w-3 h-3 fill-blue-600" />
+                      <Play className="w-3 h-3 fill-emerald-700" />
                       <span>{isRu ? 'Смотреть видео теста' : 'Дивитися відео тесту'}</span>
                     </button>
                   )}
@@ -732,7 +749,7 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
                   <span className="text-slate-500 block mb-1">{isRu ? 'Срок прибытия на смену:' : 'Термін прибуття на зміну:'}</span>
-                  <span className="text-base font-black text-blue-700">{dossierWorker.arrivalDays}</span>
+                  <span className="text-base font-black text-emerald-700">{dossierWorker.arrivalDays}</span>
                   <span className="text-[10px] text-slate-400 block mt-0.5">{isRu ? 'Включая разрешение на работу и визу' : 'Включаючи дозвіл на роботу та візу'}</span>
                 </div>
               </div>

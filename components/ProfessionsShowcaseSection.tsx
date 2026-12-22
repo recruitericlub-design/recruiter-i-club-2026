@@ -54,14 +54,14 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full uppercase tracking-wide bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold px-3.5 py-1 mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
               {isRu ? 'Квалифицированный линейный персонал' : 'Кваліфікований лінійний персонал'}
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">
               {isRu ? (
-                <>Ключевые рабочие направления <span className="text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-0.5 rounded-xl">«под ключ»</span></>
+                <>Ключевые рабочие направления <span className="text-emerald-700 whitespace-nowrap">«под ключ»</span></>
               ) : (
-                <>Ключові робітничі напрямки <span className="text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-0.5 rounded-xl">«під ключ»</span></>
+                <>Ключові робітничі напрямки <span className="text-emerald-700 whitespace-nowrap">«під ключ»</span></>
               )}
             </h2>
             <p className="text-slate-600 text-base leading-relaxed">
@@ -75,7 +75,7 @@ export default function ProfessionsShowcaseSection({ locale = 'uk' }: { locale?:
           <div>
             <Link 
               href={isRu ? '/ru/professii' : '/professions'} 
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm transition shadow-md group whitespace-nowrap"
             >
               <span>{isRu ? 'Все специальности' : 'Всі спеціальності'}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
