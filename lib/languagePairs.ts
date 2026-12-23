@@ -34,6 +34,7 @@ export const LANGUAGE_PAIRS: [string, string][] = [
   ['/blog/dozvil-na-robotu-inozemtsiu-piv-roku-vartist-2026', '/ru/blog/razreshenie-na-rabotu-inostrantsu-polgoda-stoimost-2026'],
   ['/blog/krytychnist-20-hrudnia-plan-b-personal-vyrobnytstvo-sklady', '/ru/blog/kritichnost-20-dekabrya-plan-b-personal-proizvodstvo-sklady'],
   ['/blog/budivelnyky-z-uzbekystanu-hotovi-bryhady-20-45-dniv', '/ru/blog/stroiteli-iz-uzbekistana-gotovye-brigady-20-45-dney'],
+  ['/blog/pershi-troie-inozemnykh-pratsivnykiv-test-i-vidmovy', '/ru/blog/pervye-troe-inostrannyh-rabotnikov-test-i-otkazy'],
   ['/trade-tests', '/ru/trade-testy'],
   ['/industries/vyrobnytstvo', '/ru/proizvodstvo'],
   ['/industries/lohistyka', '/ru/logistika'],
