@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTACTS } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Документи компанії та договір',
   description: 'Що Recruiter I Club надає роботодавцю для перевірки до підписання договору: реквізити, проєкт договору, кошторис і умови заміни.',
   alternates: { canonical: 'https://www.recruiter-i.club/company-documents', languages: { 'uk-UA': 'https://www.recruiter-i.club/company-documents', 'ru-UA': 'https://www.recruiter-i.club/ru/dokumenty-kompanii', 'x-default': 'https://www.recruiter-i.club/company-documents' } },
-};
+});
 
 const DOCUMENTS = [
   'реквізити сторони договору для перевірки вашим юристом і бухгалтерією',

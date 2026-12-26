@@ -5,8 +5,9 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Award } from 'lucide-reac
 import { PROFESSIONS_DATA } from '@/lib/professionsData';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import LeadCta from '@/components/LeadCta';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Каталог робітничих професій з Азії для бізнесу України',
   description: 'Повний каталог кваліфікованого іноземного персоналу: зварювальники, арматурники, водії навантажувача, оператори ЧПК, фасувальники, робітники теплиць. Строки залежать від країни, пакет під ключ від $500 за працівника з усіма документами.',
   keywords: 'рекрутингові агенції, рекрутингове агентство, підбір персоналу, робітничі спеціальності, зварювальники з узбекистану, будівельники з азії, складські працівники аутсорсинг, лінійний персонал україна',
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     description: 'Підбір лінійного персоналу для підприємств України. Строки залежать від країни та документів.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
-};
+});
 
 export default function ProfessionsCatalogPage() {
   const professions = Object.values(PROFESSIONS_DATA);

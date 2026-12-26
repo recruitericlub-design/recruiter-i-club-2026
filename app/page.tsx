@@ -12,8 +12,9 @@ import KnowledgeBaseSection from '@/components/KnowledgeBaseSection';
 import ProfessionsShowcaseSection from '@/components/ProfessionsShowcaseSection';
 import SeoLeadSection from '@/components/SeoLeadSection';
 import ReliabilitySection from '@/components/ReliabilitySection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Рекрутингове агентство іноземних працівників в Україні | Recruiter I Club',
   description: 'Центр рекрутингу іноземців для підприємств України: працівники з Узбекистану, Індії та Бангладеш, дозвіл на роботу, віза D-04, повний кошторис і пакет під ключ з усіма документами, фінальний розрахунок після приїзду і виходу на роботу.',
   keywords: 'рекрутингові компанії, рекрутингові агенції, рекрутингове агентство, центр рекрутингу іноземців, підбір іноземців на роботу в україну, завіз іноземців, завоз иностранцев, завоз трудовых мигрантов, завезення трудових мігрантів, подбор иностранцев на работу в украину, імпорт робочої сили в україну, дозвіл на працевлаштування іноземців, працевлаштування іноземців в україні, підбір персоналу, робітники з азії, працівники з узбекистану, стаття 23 зу мобілізація, recruiter i club',
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     description: 'Підбір працівників з Узбекистану, Індії та Бангладеш для виробництв, складів і будівництва. Непал і Філіппіни перевіряємо під запит. Пакет під ключ від $500 з усіма документами, фінальний розрахунок після приїзду і виходу працівника на роботу.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012'],
   },
-};
+});
 
 const jsonLd = {
   '@context': 'https://schema.org',

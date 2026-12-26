@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import PartnerPage from '@/components/PartnerPage';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Recruitment Partner Ukraine | Manpower Partner, Send Workers to Ukraine Legally',
   description: 'Partner with Recruiter I Club: partner agencies in Uzbekistan, India and Azerbaijan send workers to Ukrainian employers legally. Direct employment, six-month work permit, housing max four per room, test order from three.',
   alternates: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: { card: 'summary_large_image', title: 'Recruitment Partner Ukraine | Recruiter I Club', description: 'Partner agencies send workers to Ukraine legally. Cooperation terms discussed individually after introduction.' },
-};
+});
 
 export default function PartnersPage() {
   return <PartnerPage locale="en" />;

@@ -9,9 +9,10 @@ export interface BrandLogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg' | string;
   variant?: 'light' | 'dark' | string;
+  decorative?: boolean;
 }
 
-export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md', variant = 'dark' }) => {
+export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md', variant = 'dark', decorative = false }) => {
   const pathname = usePathname();
   const isRu = pathname?.startsWith('/ru');
   const isEn = pathname === '/partners' || pathname?.startsWith('/partners/');
@@ -35,10 +36,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = '', size = 'md
       <div className={`relative ${actualSize} shrink-0 drop-shadow-[0_2px_8px_rgba(217,119,6,0.3)] transition-transform duration-300 group-hover:scale-105`}>
         <Image
           src="/images/logo/riclub_gold_seal_3d.png"
-          alt={isEn ? 'Recruiter I Club logo' : 'Логотип Recruiter I Club'}
+          alt={decorative ? '' : isEn ? 'Recruiter I Club logo' : 'Логотип Recruiter I Club'}
           width={48}
           height={48}
-          priority
+          priority={!decorative}
           className="w-full h-full object-contain"
         />
       </div>

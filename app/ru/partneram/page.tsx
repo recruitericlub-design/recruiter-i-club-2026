@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import PartnerPage from '@/components/PartnerPage';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Партнерство для агентств | Работники в Украину для агентств',
   description: 'Партнерство кадровых агентств с Recruiter I Club: Узбекистан 20-45 дней, Индия 8-13 недель, Азербайджан тестовое направление. Условия обсуждаются индивидуально после знакомства.',
   alternates: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: { card: 'summary_large_image', title: 'Партнерство для агентств | Recruiter I Club', description: 'Кадровые агентства: работники в Украину легально. Условия обсуждаются индивидуально после знакомства.' },
-};
+});
 
 export default function RuPartnersPage() {
   return <PartnerPage locale="ru" />;

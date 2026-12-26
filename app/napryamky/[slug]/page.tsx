@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, Clock, DollarSign, FileText, ShieldCheck } fr
 import LeadCta from '@/components/LeadCta';
 import { COUNTRY_PROFESSION_PAGES, getCountryProfessionPage } from '@/lib/countryProfessionPages';
 import { SALARY_BASIS_NOTE_UK } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return COUNTRY_PROFESSION_PAGES.map((page) => ({ slug: page.slug }));
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const page = getCountryProfessionPage(params.slug);
   if (!page) return {};
-  return {
+  return normalizeMetadata({
     title: page.title,
     description: page.description,
     keywords: page.keywords,
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description: page.description,
       images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
     },
-  };
+  });
 }
 
 export default function CountryProfessionPage({ params }: { params: { slug: string } }) {

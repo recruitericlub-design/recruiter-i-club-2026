@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import TradeTestsClient from '@/components/TradeTestsClient';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Trade Tests: практическая проверка иностранных работников',
   description: 'Trade Tests под профессию: реальные видео сварки образца, сборочных операций, сопровождения групп и прибытия работников на объекты в Украине.',
   keywords: 'проверка сварщиков, trade test, видео аттестации работников, подбор сварщиков из индии и узбекистана',
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     locale: 'ru_UA',
     type: 'website',
   },
-};
+});
 
 export default function RuTradeTestsPage() {
   return <TradeTestsClient locale="ru" />;

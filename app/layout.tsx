@@ -10,10 +10,10 @@ import SiteAnalytics from '@/components/SiteAnalytics';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.recruiter-i.club'),
   title: {
-    default: 'Підбір та завіз іноземців на роботу в Україну | Трудові мігранти під ключ — Recruiter I Club',
+    default: 'Підбір іноземних працівників в Україну під ключ | Recruiter I Club',
     template: '%s | Recruiter I Club',
   },
-  description: 'Рекрутингове агентство Recruiter I Club: підбір іноземних працівників з Узбекистану, Індії та Бангладеш для підприємств України. Пакет під ключ від $500 з усіма документами, фінальний розрахунок після приїзду і виходу на роботу, повний кошторис до договору.',
+  description: 'Підбір працівників з Узбекистану, Індії та Бангладеш для підприємств України. Пакет під ключ від $500 з усіма документами, розрахунок після виходу на роботу.',
   keywords: [
     'підбір іноземців на роботу в україну',
     'завіз іноземців',
@@ -64,6 +64,7 @@ export const metadata: Metadata = {
     url: 'https://www.recruiter-i.club/',
     siteName: 'Recruiter I Club',
     locale: 'uk_UA',
+    alternateLocale: ['ru_UA'],
     type: 'website',
     images: [
       {
@@ -76,9 +77,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@RecruiterIClub',
+    creator: '@RecruiterIClub',
     title: 'Підбір та завіз персоналу з Азії в Україну — Recruiter I Club',
     description: 'Підбір працівників з Узбекистану, Індії та Бангладеш для виробництв, складів і будівництва. Непал і Філіппіни перевіряємо під запит. Пакет під ключ від $500 з усіма документами, фінальний розрахунок після приїзду і виходу працівника на роботу.',
-    images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012'],
+    images: [{ url: 'https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012', alt: 'Recruiter I Club, підбір та завіз персоналу з Азії під ключ' }],
   },
   verification: {
     google: 'googledf1a957fbdbc5b1c',
@@ -94,8 +97,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="uk" className="scroll-smooth">
+    <html lang="uk" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var p=location.pathname;document.documentElement.lang=(p==='/partners'||p.indexOf('/partners/')===0)?'en':(p==='/ru'||p.indexOf('/ru/')===0)?'ru':'uk';})();` }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

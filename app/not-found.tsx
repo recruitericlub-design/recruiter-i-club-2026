@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className="max-w-xl w-full text-center bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-sm">
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 font-mono font-black text-3xl mb-6">404</div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">{isRu ? 'Страница не найдена' : 'Сторінку не знайдено'}</h1>
-        <p className="text-sm sm:text-base text-slate-600 mb-8 leading-relaxed">{isRu ? 'Возможно, материал переместили или ссылка устарела. Выберите нужное направление или свяжитесь с нами:' : 'Можливо, матеріал було переміщено або посилання застаріло. Виберіть потрібний напрямок або зв\'яжіться з нами:'}</p>
+        <h2 className="text-sm sm:text-base font-normal text-slate-600 mb-8 leading-relaxed">{isRu ? 'Возможно, материал переместили или ссылка устарела. Выберите нужное направление или свяжитесь с нами:' : 'Можливо, матеріал було переміщено або посилання застаріло. Виберіть потрібний напрямок або зв\'яжіться з нами:'}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-left">
           <Link href={isRu ? '/ru#catalog' : '/#catalog'} className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-amber-500/50 hover:bg-amber-50/30 transition-all text-slate-800 group">
             <Users className="w-5 h-5 text-amber-600 group-hover:scale-110 transition-transform" />

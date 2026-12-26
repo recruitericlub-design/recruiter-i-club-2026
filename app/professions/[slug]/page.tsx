@@ -8,6 +8,7 @@ import { PROFESSIONS_DATA } from '@/lib/professionsData';
 import AuditSection from '@/components/AuditSection';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import { SALARY_BASIS_NOTE_UK } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
 interface Props {
   params: { slug: string };
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = PROFESSIONS_DATA[params.slug];
   if (!item) return {};
 
-  return {
+  return normalizeMetadata({
     title: item.seoTitle,
     description: item.seoDescription,
     keywords: item.keywords,
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: item.seoDescription,
       images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
     },
-  };
+  });
 }
 
 export default function ProfessionDetailPage({ params }: Props) {
@@ -279,7 +280,7 @@ export default function ProfessionDetailPage({ params }: Props) {
           )}
 
           {/* Audit CTA */}
-          <div id="audit">
+          <div>
             <AuditSection />
           </div>
 

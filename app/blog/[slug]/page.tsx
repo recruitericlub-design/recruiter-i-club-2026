@@ -8,6 +8,7 @@ import { ArrowLeft, Clock, ShieldCheck, User, ArrowRight, BookOpen, ChevronRight
 import { articlesData } from '@/lib/articlesData';
 import { parseUkDate, toIsoDateOnly } from '@/lib/ukDate';
 import { hreflangAlternates } from '@/lib/languagePairs';
+import { normalizeMetadata } from '@/lib/seo';
 
 interface Props {
   params: { slug: string };
@@ -36,7 +37,7 @@ export function generateMetadata({ params }: Props): Metadata {
     'робітники з азії'
   ].filter(Boolean).join(', ');
 
-  return {
+  return normalizeMetadata({
     title: article.title,
     description: article.summary,
     keywords: keywords,
@@ -69,7 +70,7 @@ export function generateMetadata({ params }: Props): Metadata {
       description: article.summary,
       images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
     },
-  };
+  });
 }
 
 export default function ArticleDetailPage({ params }: Props) {
@@ -82,7 +83,7 @@ export default function ArticleDetailPage({ params }: Props) {
   // Related articles from same audience or category
   const relatedArticles = articlesData
     .filter((a) => a.slug !== article.slug && (a.audience === article.audience || a.category === article.category))
-    .slice(0, 3);
+    .slice(0, 6);
 
   const isB2B = article.audience !== 'B2C';
 
@@ -195,7 +196,7 @@ export default function ArticleDetailPage({ params }: Props) {
             a: ({ node, ...props }) => <a className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900" {...props} />,
             h1: ({ node, ...props }) => <h2 className="text-2xl font-black text-slate-900 mt-8 mb-4" {...props} />,
             h2: ({ node, ...props }) => <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200" {...props} />,
-            h3: ({ node, ...props }) => <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} />,
+            h3: ({ node, ...props }) => /^##\s/m.test(article.content) ? <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} /> : <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} />,
             h4: ({ node, ...props }) => <h4 className="text-base font-bold text-slate-900 mt-4 mb-2" {...props} />,
             p: ({ node, ...props }) => <p className="text-sm sm:text-base text-slate-700 leading-relaxed my-3" {...props} />,
             ul: ({ node, ...props }) => <ul className="list-disc pl-6 space-y-2 my-4 text-sm sm:text-base text-slate-700" {...props} />,
@@ -258,9 +259,9 @@ export default function ArticleDetailPage({ params }: Props) {
       {/* Bottom Conversion CTA Box */}
       <div className="p-7 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="space-y-1.5 text-center sm:text-left">
-          <h4 className="text-base sm:text-lg font-bold text-white">
+          <h3 className="text-base sm:text-lg font-bold text-white">
             Потрібна індивідуальна юридична або фінансова консультація?
-          </h4>
+          </h3>
           <p className="text-xs sm:text-sm text-slate-300">
             Залиште заявку. Менеджер підтвердить маршрут, строки і точний кошторис під ваше підприємство.
           </p>
@@ -291,9 +292,9 @@ export default function ArticleDetailPage({ params }: Props) {
                   <span className="text-[10px] font-mono font-bold text-emerald-800 px-2 py-0.5 rounded bg-emerald-50 inline-block">
                     {rel.category}
                   </span>
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-2">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-2">
                     {rel.title}
-                  </h4>
+                  </h3>
                 </div>
                 <div className="pt-3 flex items-center justify-between text-[11px] text-slate-400">
                   <span>{rel.readTime}</span>

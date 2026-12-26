@@ -5,8 +5,9 @@ import { ArrowRight, CheckCircle2, Globe } from 'lucide-react';
 import LeadCta from '@/components/LeadCta';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import { COUNTRY_FACTS, SALARY_BASIS_NOTE_UK, TIMELINE_NOTE_UK } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Країни відбору іноземних працівників в Україну',
   description: 'Порівняння маршрутів найму іноземців в Україну: Узбекистан 20–45 днів і дохід від $900, Індія 8–13 тижнів і від $550–$600, Бангладеш 8–14 тижнів. Непал і Філіппіни перевіряємо під запит.',
   keywords: ['працівники з узбекистану', 'працівники з індії', 'робітники з бангладеш', 'робітники з непалу', 'працівники з філіппін', 'центр рекрутингу іноземців'],
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     description: 'Узбекистан, Індія, Бангладеш і напрями під перевірку для підприємств України.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
-};
+});
 
 const countryCopy: Record<string, { badge: string; description: string; strengths: string[] }> = {
   uzbekistan: {
@@ -97,6 +98,7 @@ export default function CountriesCatalogPage() {
 
       <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
         <table className="min-w-[820px] w-full text-sm">
+          <caption className="sr-only">Країни відбору працівників: статус маршруту, строк, очікуваний дохід і примітки</caption>
           <thead className="bg-slate-900 text-white text-left">
             <tr>
               <th className="p-4 font-black">Країна</th>

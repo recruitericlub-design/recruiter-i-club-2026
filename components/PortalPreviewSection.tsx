@@ -178,7 +178,7 @@ export default function PortalPreviewSection({ locale = 'uk' }: { locale?: 'uk' 
                           {cand.score}
                         </span>
                       </div>
-                      <h4 className="font-extrabold text-white text-sm mb-0.5 group-hover:text-emerald-300 transition-colors">{cand.name}</h4>
+                      <h3 className="font-extrabold text-white text-sm mb-0.5 group-hover:text-emerald-300 transition-colors">{cand.name}</h3>
                       <p className="text-xs text-slate-400 mb-3">{cand.role}</p>
                     </div>
                     <div className="pt-3 border-t border-white/10">

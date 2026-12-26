@@ -3,8 +3,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { ruArticlesData } from '@/lib/ruArticlesData';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Блог о найме иностранных работников в Украину',
   description: 'Экспертные статьи Романа Яновского о найме иностранных работников: критичность и бронирование, разрешение на работу, полная стоимость, зарплата по странам и ошибки работодателей.',
   keywords: 'иностранные работники украина блог, разрешение на работу иностранцу, сколько стоит привезти работника, потеря критичности',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     title: 'Блог о найме иностранных работников в Украину | Recruiter I Club',
     description: 'Экспертные статьи о документах, стоимости, сроках и ошибках работодателей при найме иностранных работников.',
   },
-};
+});
 
 export default function RuBlogPage() {
   return (

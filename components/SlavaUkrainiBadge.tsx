@@ -7,12 +7,14 @@ interface SlavaUkrainiBadgeProps {
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   withGlow?: boolean;
+  decorative?: boolean;
 }
 
 export const SlavaUkrainiBadge: React.FC<SlavaUkrainiBadgeProps> = ({
   size = 'md',
   className = '',
   withGlow = false,
+  decorative = false,
 }) => {
   const isRu = usePathname()?.startsWith('/ru');
   const sizeClasses = {
@@ -33,10 +35,10 @@ export const SlavaUkrainiBadge: React.FC<SlavaUkrainiBadgeProps> = ({
       >
         <Image
           src="/images/slava_ukraini_transparent.png"
-          alt={isRu ? 'Слава Украине, государственный герб и девиз' : 'Слава Україні, державний герб та гасло'}
+          alt={decorative ? '' : isRu ? 'Слава Украине, государственный герб и девиз' : 'Слава Україні, державний герб та гасло'}
           width={188}
           height={70}
-          priority
+          loading="lazy"
           className={`${sizeClasses[size]} object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]`}
         />
       </div>

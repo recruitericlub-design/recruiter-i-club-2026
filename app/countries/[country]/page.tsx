@@ -7,6 +7,7 @@ import { ArrowLeft, CheckCircle2, FileText, Plane, ShieldCheck } from 'lucide-re
 import LeadCta from '@/components/LeadCta';
 import { COUNTRY_PROFESSION_PAGES } from '@/lib/countryProfessionPages';
 import { COUNTRY_FACTS, SALARY_BASIS_NOTE_UK } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
 interface CountryCopy {
   genitive: string;
@@ -106,7 +107,7 @@ export async function generateMetadata({ params }: { params: { country: string }
   const description = fact.status === 'active'
     ? `Підбір працівників з ${copy.genitive} для підприємств України. ${fact.timing}, ${fact.salaryRange}. Дозвіл на роботу, документи, повний кошторис і пакет під ключ з усіма документами, фінальний розрахунок після приїзду і виходу на роботу.`
     : `Запит на працівників з ${copy.genitive}: перевіряємо поточний легальний маршрут і пропонуємо доступну альтернативу, строк і кошторис. Без обіцянок зарплати і дати до перевірки.`;
-  return {
+  return normalizeMetadata({
     title,
     description,
     keywords: `працівники з ${copy.genitive}, робітники з ${copy.genitive} в україну, підбір персоналу ${copy.genitive}, рекрутингове агентство, дозвіл на роботу іноземцю`,
@@ -121,7 +122,7 @@ export async function generateMetadata({ params }: { params: { country: string }
       images: [{ url: 'https://www.recruiter-i.club/images/logo/og_share_preview.png', width: 1200, height: 630, alt: title }],
     },
     twitter: { card: 'summary_large_image', title: `${title} | Recruiter I Club`, description, images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'] },
-  };
+  });
 }
 
 export default function CountryDetailPage({ params }: { params: { country: string } }) {
