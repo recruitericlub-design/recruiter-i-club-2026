@@ -16,8 +16,9 @@ import {
   Users 
 } from 'lucide-react';
 import AuditSection from '@/components/AuditSection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Будівельники з Азії в Україну — Бригади монолітників, мулярів та арматурників',
   description: 'Офіційний підбір та завіз будівельників з Азії в Україну: арматурники, бетонщики, муляри, монтажники, зварювальники під ключ. Здача об’єктів у строк без зриву графіків, іноземні громадяни не є військовозобов’язаними за ст. 23 закону.',
   keywords: [
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   }
-};
+});
 
 export default function ConstructionIndustryPage() {
   const schemaJsonLd = {

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { RU_PAGES, getRuPage } from '@/lib/ruPages';
 import LeadCta from '@/components/LeadCta';
+import { normalizeMetadata } from '@/lib/seo';
 
 interface Props {
   params: { slug: string };
@@ -20,7 +21,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const page = getRuPage(params.slug);
   if (!page) return { title: 'Страница не найдена' };
   const url = `https://www.recruiter-i.club/ru/${page.slug}`;
-  return {
+  return normalizeMetadata({
     title: page.title,
     description: page.description,
     keywords: page.keywords,
@@ -45,7 +46,7 @@ export function generateMetadata({ params }: Props): Metadata {
       title: `${page.title} | Recruiter I Club`,
       description: page.description,
     },
-  };
+  });
 }
 
 export default function RuCommercialPage({ params }: Props) {

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import React from 'react';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Скільки коштує привезти іноземного працівника в Україну: калькулятор',
   description: 'Калькулятор повної вартості іноземного працівника: пакет під ключ від $500 з усіма документами, державний збір всередині пакета, зарплата gross і net, ЄСВ, житло, дорога і середня вартість при утриманні 6, 12 і 24 місяці.',
   keywords: [
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     description: 'Повна вартість працівника для роботодавця з утриманням 6, 12 і 24 місяці.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
-};
+});
 
 export default function CalculatorLayout({
   children,

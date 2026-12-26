@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTACTS } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Политика конфиденциальности Recruiter I Club',
   description: 'Как Recruiter I Club обрабатывает данные из форм сайта: состав данных, цель обработки, хранение, защита и права пользователя.',
   alternates: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     locale: 'ru_UA',
     type: 'website',
   },
-};
+});
 
 export default function RuPrivacyPage() {
   return (

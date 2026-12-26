@@ -16,8 +16,9 @@ import {
   Users 
 } from 'lucide-react';
 import AuditSection from '@/components/AuditSection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Персонал для складів та логістики — Вантажники, пакувальники та комірники з Азії',
   description: 'Офіційний підбір персоналу для складів та логістичних центрів України: вантажники, комплектувальники WMS, водії навантажувачів, пакувальники з Узбекистану та Азії. Стабільні зміни 24/7, захист від мобілізації (ст. 23 ЗУ).',
   keywords: [
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   }
-};
+});
 
 export default function LogisticsIndustryPage() {
   const schemaJsonLd = {

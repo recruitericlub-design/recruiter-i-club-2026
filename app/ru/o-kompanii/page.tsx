@@ -4,8 +4,9 @@ import type { Metadata } from 'next';
 import { Building2, CheckCircle2, FileCheck2, ArrowRight } from 'lucide-react';
 import TeamSection from '@/components/TeamSection';
 import LeadCta from '@/components/LeadCta';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'О компании Recruiter I Club и команде',
   description: 'Роман Яновский, Станислав Лухменко и команда Recruiter I Club: в рекрутинге с 2018 года. Подбор иностранных работников для предприятий Украины с документами и сметой до договора.',
   keywords: 'рекрутинговое агентство украина, recruiter i club, роман яновский, станислав лухменко, команда рекрутинга',
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     locale: 'ru_UA',
     type: 'website',
   },
-};
+});
 
 const aboutSchema = {
   '@context': 'https://schema.org',

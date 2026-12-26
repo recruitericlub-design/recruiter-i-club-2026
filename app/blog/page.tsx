@@ -4,8 +4,9 @@ import { articlesData } from '@/lib/articlesData';
 import BlogCatalogClient from './BlogCatalogClient';
 
 import type { Metadata } from 'next';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'База знань та експертні керівництва найму іноземців 2026',
   description: 'Повний каталог B2B та B2C статей: юридичний комплаєнс, дозвіл ДЦЗ, оподаткування ФОТ, візи D-04, захист від мобілізації та адаптація іноземного персоналу.',
   keywords: [
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     description: 'Експертні керівництва щодо легального працевлаштування робітників з Азії в Україні.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
-};
+});
 
 export default function BlogIndexPage() {
   return (

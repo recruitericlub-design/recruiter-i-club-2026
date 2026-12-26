@@ -15,8 +15,9 @@ import {
   ArrowRight 
 } from 'lucide-react';
 import AuditSection from '@/components/AuditSection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Робоча віза типу D-04 в Україну для іноземців — Консульства, терміни, e-Consul',
   description: 'Робоча віза D-04 в Україну для працівників з Індії і Бангладеш: дозвіл на роботу, консульський строк до 10 робочих днів, перевірки до 30, чеклист роботодавця і маршрут до першої зміни.',
   keywords: [
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   }
-};
+});
 
 export default function VisaDPage() {
   const schemaJsonLd = {

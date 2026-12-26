@@ -16,8 +16,9 @@ import {
   Users 
 } from 'lucide-react';
 import AuditSection from '@/components/AuditSection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Робітники на виробництво та заводи України — Персонал з Азії під ключ',
   description: 'Офіційний підбір робітників на заводи та фабрики України: оператори ЧПК, токарі, зварювальники MIG-MAG 6G, слюсарі, робітники конвеєра. Закриття кадрового дефіциту під ключ, захист від мобілізації (ст. 23 ЗУ).',
   keywords: [
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   }
-};
+});
 
 export default function ManufacturingIndustryPage() {
   const schemaJsonLd = {

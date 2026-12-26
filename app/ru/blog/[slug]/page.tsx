@@ -9,6 +9,7 @@ import { ruArticlesData } from '@/lib/ruArticlesData';
 import { parseUkDate, toIsoDateOnly } from '@/lib/ukDate';
 import LeadCta from '@/components/LeadCta';
 import { LANGUAGE_PAIRS } from '@/lib/languagePairs';
+import { normalizeMetadata } from '@/lib/seo';
 
 interface Props {
   params: { slug: string };
@@ -23,7 +24,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!article) return { title: 'Статья не найдена' };
   const url = `https://www.recruiter-i.club/ru/blog/${article.slug}`;
   const ukPath = LANGUAGE_PAIRS.find((pair) => pair[1] === `/ru/blog/${article.slug}`)?.[0] || '/blog';
-  return {
+  return normalizeMetadata({
     title: article.title,
     description: article.summary,
     keywords: [article.targetKeywordsRu, article.category, 'Recruiter I Club'].filter(Boolean).join(', '),
@@ -60,7 +61,7 @@ export function generateMetadata({ params }: Props): Metadata {
       description: article.summary,
       images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
     },
-  };
+  });
 }
 
 export default function RuArticlePage({ params }: Props) {
@@ -168,7 +169,7 @@ export default function RuArticlePage({ params }: Props) {
             a: ({ node, ...props }) => <a className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900" {...props} />,
             h1: ({ node, ...props }) => <h2 className="text-2xl font-black text-slate-900 mt-8 mb-4" {...props} />,
             h2: ({ node, ...props }) => <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-10 mb-4 pb-2 border-b border-slate-200" {...props} />,
-            h3: ({ node, ...props }) => <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} />,
+            h3: ({ node, ...props }) => /^##\s/m.test(article.content) ? <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} /> : <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-6 mb-3" {...props} />,
             p: ({ node, ...props }) => <p className="text-sm sm:text-base text-slate-700 leading-relaxed my-3" {...props} />,
             ul: ({ node, ...props }) => <ul className="list-disc pl-6 space-y-2 my-4 text-sm sm:text-base text-slate-700" {...props} />,
             ol: ({ node, ...props }) => <ol className="list-decimal pl-6 space-y-2 my-4 text-sm sm:text-base text-slate-700" {...props} />,

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import React from 'react';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Відеозвіти Trade-Tests та Спецтрансферу робітників',
   description: 'Відеодокази практичної кваліфікації зварювальників, будівельників, операторів та відеофіксація безпечного трансферу Кишинів — Україна.',
   keywords: 'trade test відео, відео зварювальників міг маг, трансфер робітників україна, випробування персоналу з азії, recruiter i club відео',
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     description: 'Відеофіксація практичних іспитів зварювальників та організованого прибуття на заводи України.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
-};
+});
 
 const videosSchema = {
   '@context': 'https://schema.org',

@@ -26,7 +26,7 @@ export default function Footer() {
           {/* Col 1 (2 cols on xl): Brand, Mission, Docs & Language Switcher */}
           <div className="md:col-span-2 lg:col-span-3 xl:col-span-2 space-y-4">
             <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-              <BrandLogo variant="light" />
+              <BrandLogo variant="light" decorative />
               <div className="hidden sm:block h-8 w-px bg-slate-800"></div>
               <SlavaUkrainiBadge size="md" withGlow />
             </div>
@@ -71,13 +71,21 @@ export default function Footer() {
                 </>
               )}
             </div>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] font-bold">
+              <span className="text-slate-500 uppercase tracking-wider">{isEn ? 'Follow:' : isRu ? 'Мы в соцсетях:' : 'Ми в соцмережах:'}</span>
+              <a href="https://www.linkedin.com/company/recruiter-i-club/" rel="me noopener" target="_blank" className="text-emerald-300 hover:text-emerald-200">LinkedIn</a>
+              <a href="https://x.com/RecruiterIClub" rel="me noopener" target="_blank" className="text-emerald-300 hover:text-emerald-200">X</a>
+              <a href="https://www.threads.com/@recruitericlub" rel="me noopener" target="_blank" className="text-emerald-300 hover:text-emerald-200">Threads</a>
+              <a href="https://www.tiktok.com/@recruitericlub" rel="me noopener" target="_blank" className="text-emerald-300 hover:text-emerald-200">TikTok</a>
+            </div>
           </div>
 
           {/* Col 2: Navigation */}
           <div>
-            <h4 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
+            <h3 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
               {isEn ? 'Sections' : isRu ? 'Разделы' : 'Розділи'}
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               <li><Link href={isEn ? '/partners' : isRu ? '/ru' : '/'} className="hover:text-white transition-colors">{isEn ? 'Partner hub' : isRu ? 'Главная' : 'Головна'}</Link></li>
               <li><Link href={isRu ? '/ru#catalog' : '/#catalog'} className="hover:text-white transition-colors">{isEn ? 'Candidate catalog' : isRu ? 'Каталог работников' : 'Каталог працівників'}</Link></li>
@@ -87,14 +95,18 @@ export default function Footer() {
               <li><Link href={isRu ? '/ru/trade-testy' : '/trade-tests'} className="hover:text-white transition-colors">Trade Tests ({isEn ? 'Video' : isRu ? 'Видео' : 'Відео'})</Link></li>
               <li><Link href={isRu ? '/ru/kontakty' : '/contacts'} className="hover:text-white transition-colors">{isEn ? 'Contacts' : isRu ? 'Контакты' : 'Контакти'}</Link></li>
               <li><Link href={isRu ? '/ru/blog' : '/blog'} className="hover:text-white transition-colors">{isEn ? 'Blog & Knowledge base' : isRu ? 'Блог & База знаний' : 'Блог & База знань'}</Link></li>
+              <li><Link href={isRu ? '/ru/svarshchiki' : '/professions/zvaryuvalnyky-mig-mag'} className="hover:text-white transition-colors">{isEn ? 'Welders MIG/MAG' : isRu ? 'Сварщики MIG/MAG' : 'Зварювальники MIG/MAG'}</Link></li>
+              <li><Link href={isRu ? '/ru/armaturniki-monolitshchiki' : '/professions/armaturnyky-monolitnyky'} className="hover:text-white transition-colors">{isEn ? 'Rebar and monolith crews' : isRu ? 'Арматурники и монолитчики' : 'Арматурники та монолітники'}</Link></li>
+              <li><Link href={isRu ? '/ru/operatory-chpu' : '/professions/operatory-verstativ-chpk'} className="hover:text-white transition-colors">{isEn ? 'CNC operators' : isRu ? 'Операторы ЧПУ' : 'Оператори ЧПК'}</Link></li>
+              <li><Link href={isRu ? '/ru/skladskie-rabotniki' : '/professions/skladski-robitnyky-fasuvalnyky'} className="hover:text-white transition-colors">{isEn ? 'Warehouse workers' : isRu ? 'Складские работники' : 'Складські робітники'}</Link></li>
             </ul>
           </div>
 
           {/* Col 3: Legal Documents & Industries */}
           <div>
-            <h4 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
+            <h3 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
               {isEn ? 'Documents & Sectors' : isRu ? 'Документы & Отрасли' : 'Документи & Галузі'}
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               <li><Link href={isRu ? '/ru/razreshenie-na-rabotu-inostrantsu' : '/documents/work-permit'} className="transition-colors text-emerald-400/90 hover:text-emerald-300 font-medium">{isEn ? 'Work permit (Ukraine)' : isRu ? 'Разрешение на работу (ГЦЗ)' : 'Дозвіл на роботу (ДЦЗ)'}</Link></li>
               <li><Link href={isRu ? '/ru/viza-d04' : '/documents/visa-d'} className="hover:text-white transition-colors">{isEn ? 'Work visa D-04' : isRu ? 'Рабочая виза D-04' : 'Робоча віза D-04'}</Link></li>
@@ -107,9 +119,9 @@ export default function Footer() {
 
           {/* Col 4: Donor Hubs / Partner Countries */}
           <div>
-            <h4 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
+            <h3 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
               {isEn ? 'Partner countries' : isRu ? 'Страны отбора' : 'Країни відбору'}
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               {isEn ? (
                 <>
@@ -133,9 +145,9 @@ export default function Footer() {
 
           {/* Col 5: Contacts */}
           <div>
-            <h4 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
+            <h3 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
               {isEn ? 'Contacts' : isRu ? 'Контакты' : 'Контакти'}
-            </h4>
+            </h3>
             <div className="space-y-3">
               <a 
                 href="tel:+380739475324" 
@@ -165,9 +177,9 @@ export default function Footer() {
 
           {/* Col 6: Security / PIN Access */}
           <div>
-            <h4 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
+            <h3 className="text-slate-200 font-semibold mb-4 uppercase tracking-wider text-[11px]">
               {isEn ? 'Employer account' : isRu ? 'Личный кабинет' : 'Особистий кабінет'}
-            </h4>
+            </h3>
             <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-3">
               <div className="flex items-center gap-2 text-amber-400 font-bold text-[11px]">
                 <Lock className="w-3.5 h-3.5 shrink-0" />
@@ -190,8 +202,8 @@ export default function Footer() {
         {/* Bottom Strip */}
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[11px]">
           <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
-            <SlavaUkrainiBadge size="sm" />
-            <p>© 2026 Recruiter I Club.{' '}{isEn ? 'All rights reserved.' : isRu ? 'Все права защищены.' : 'Всі права захищені.'}</p>
+            <SlavaUkrainiBadge size="sm" decorative />
+            <p>© 2026 <strong className="font-bold text-slate-300">Recruiter I Club</strong>.{' '}{isEn ? 'All rights reserved.' : isRu ? 'Все права защищены.' : 'Всі права захищені.'}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-6">
             <Link href={isRu ? '/ru/konfidencialnost' : '/privacy'} className="hover:text-white">{isEn ? 'Privacy policy' : isRu ? 'Политика конфиденциальности' : 'Політика конфіденційності'}</Link>

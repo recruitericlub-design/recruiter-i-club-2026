@@ -15,8 +15,9 @@ import {
   AlertTriangle 
 } from 'lucide-react';
 import AuditSection from '@/components/AuditSection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Оформлення дозволу на застосування праці іноземців в Україні (ДЦЗ) — Держмито, терміни під ключ',
   description: 'Дозвіл на роботу іноземцю в Україні 2026: державний збір 9 984, 16 640 і 26 624 грн за строком, рішення до 7 робочих днів, чеклист роботодавця, штраф 20 мінімальних зарплат і повна вартість у калькуляторі.',
   keywords: [
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   }
-};
+});
 
 export default function WorkPermitPage() {
   const schemaJsonLd = {

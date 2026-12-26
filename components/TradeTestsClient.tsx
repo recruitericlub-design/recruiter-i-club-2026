@@ -353,7 +353,7 @@ export default function TradeTestsClient({ locale = 'uk' }: { locale?: 'uk' | 'r
                 />
               </div>
               <div className="p-4 space-y-1">
-                <h4 className="text-xs font-bold text-slate-900 leading-snug">{photo.title}</h4>
+                <h3 className="text-xs font-bold text-slate-900 leading-snug">{photo.title}</h3>
                 <span className="text-[10px] text-slate-500 font-mono block">
                   {photo.date} · {isRu ? 'Лаборатория Recruiter I Club' : 'Лабораторія Recruiter I Club'}
                 </span>

@@ -13,8 +13,9 @@ import ProfessionsShowcaseSection from '@/components/ProfessionsShowcaseSection'
 import Link from 'next/link';
 import { RU_PAGES } from '@/lib/ruPages';
 import ReliabilitySection from '@/components/ReliabilitySection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Подбор и завоз иностранцев на работу в Украину: Трудовые мигранты под ключ',
   description: 'Подбор иностранных работников в Украину из Узбекистана, Индии и Бангладеш для производств, строек и складов. Непал и Филиппины проверяем под запрос. Сроки: Узбекистан 20–45 дней, Индия 8–13 недель, Бангладеш 8–14 недель.',
   keywords: 'подбор иностранцев на работу в украину, завоз иностранцев, завоз трудовых мигрантов, трудоустройство иностранцев в украине, импорт рабочей силы в украину, рабочие из узбекистана, сварщики mig mag из индии, разрешение на работу для иностранцев украина, статья 23 зу мобилизация, recruiter i club',
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     description: 'Подбор работников из Узбекистана, Индии и Бангладеш для производств, строек и складов. Непал и Филиппины проверяем под запрос. иностранные граждане не являются военнообязанными по ст. 23 закона. Пакет под ключ от $500 со всеми документами, финальный расчет после приезда и выхода работника на работу.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png?v=20261012'],
   },
-};
+});
 
 const jsonLd = {
   '@context': 'https://schema.org',

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import LeadCta from '@/components/LeadCta';
 import { CONTACTS } from '@/lib/siteFacts';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Контакти Recruiter I Club',
   description: 'Контакти Recruiter I Club для роботодавців: телефон +380 (73) 947-53-24, WhatsApp, пошта b2b@recruiter-i.club і форма заявки на підбір іноземних працівників.',
   alternates: {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: { title: 'Контакти Recruiter I Club', description: 'Телефон, WhatsApp, пошта і форма заявки для роботодавців.', url: 'https://www.recruiter-i.club/contacts', siteName: 'Recruiter I Club', locale: 'uk_UA', type: 'website' },
-};
+});
 
 export default function ContactsPage() {
   return (

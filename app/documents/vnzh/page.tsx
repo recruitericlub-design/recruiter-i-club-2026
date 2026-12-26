@@ -15,8 +15,9 @@ import {
   ArrowRight 
 } from 'lucide-react';
 import AuditSection from '@/components/AuditSection';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Посвідка на тимчасове проживання (ВНЖ) для робітників — Оформлення в ДМС під ключ',
   description: 'Посвідка на тимчасове проживання для іноземного працівника: документи подаються не пізніше ніж за 15 робочих днів до кінця дозволеного перебування, реєстрація адреси, РНОКПП і банківський рахунок.',
   keywords: [
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     locale: 'uk_UA',
     type: 'article',
   }
-};
+});
 
 export default function VnzhPage() {
   const schemaJsonLd = {

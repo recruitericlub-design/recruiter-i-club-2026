@@ -21,8 +21,9 @@ import {
 } from 'lucide-react';
 
 import type { Metadata } from 'next';
+import { normalizeMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = normalizeMetadata({
   title: 'Керівництво та Команда 2026',
   description: 'Керівництво клубу: Роман Яновський, Станіслав Лухменко та експертна команда юристів, інженерів і координаторів логістики міжнародного найму в Україну.',
   keywords: [
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     description: 'Роман Яновський та Станіслав Лухменко: відкрите керівництво рекрутингової платформи.',
     images: ['https://www.recruiter-i.club/images/logo/og_share_preview.png'],
   },
-};
+});
 
 export default function AboutPage() {
   const founders = [

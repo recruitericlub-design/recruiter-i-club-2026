@@ -694,9 +694,9 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
 
               {/* Bio & Experience */}
               <div className="space-y-2">
-                <h4 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+                <h3 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
                   {isRu ? 'Профессиональное резюме' : 'Професійне резюме'}
-                </h4>
+                </h3>
                 <p className="text-slate-600 leading-relaxed text-xs">
                   {dossierWorker.bio}
                 </p>
@@ -705,10 +705,10 @@ export default function WorkerCatalogSection({ locale = 'uk' }: { locale?: 'uk' 
               {/* Trade Test Details */}
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-slate-900 flex items-center gap-1.5">
+                  <h3 className="font-bold text-slate-900 flex items-center gap-1.5">
                     <Award className="w-4 h-4 text-emerald-600" />
                     {isRu ? 'Практический тест:' : 'Практичний тест:'} <span className="text-emerald-700">{isRu ? 'пройден' : 'пройдено'}</span>
-                  </h4>
+                  </h3>
                   {dossierWorker.testVideoUrl && (
                     <button
                       onClick={() => setVideoModalUrl(dossierWorker.testVideoUrl!)}
