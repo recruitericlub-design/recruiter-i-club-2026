@@ -3,8 +3,19 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
+const IGNORE_STORAGE_KEY = 'ric_analytics_ignore';
+
+function isAnalyticsIgnored(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(IGNORE_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function sendSiteEvent(eventType: string, path: string, extra?: Record<string, string>) {
   try {
+    if (isAnalyticsIgnored()) return;
     const payload = JSON.stringify({
       eventType,
       path,
@@ -31,11 +42,30 @@ export default function SiteAnalytics() {
   const lastTrackedRef = useRef<string>('');
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const ignoreParam = params.get('ric_ignore');
+    if (ignoreParam === '1' || ignoreParam === '0') {
+      try {
+        if (ignoreParam === '1') {
+          window.localStorage.setItem(IGNORE_STORAGE_KEY, '1');
+        } else {
+          window.localStorage.removeItem(IGNORE_STORAGE_KEY);
+        }
+      } catch {
+        // Ignore storage errors in restricted browsing modes.
+      }
+      params.delete('ric_ignore');
+      const nextSearch = params.toString();
+      const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+      window.history.replaceState(null, '', cleanUrl);
+    }
+
     if (!pathname || pathname.startsWith('/portal')) return;
+    if (isAnalyticsIgnored()) return;
     if (lastTrackedRef.current === pathname) return;
     lastTrackedRef.current = pathname;
 
-    const params = new URLSearchParams(window.location.search);
     sendSiteEvent('pageview', pathname, {
       referrer: document.referrer || '',
       utmSource: params.get('utm_source') || '',
