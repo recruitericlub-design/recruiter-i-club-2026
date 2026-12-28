@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { RU_PAGES, getRuPage } from '@/lib/ruPages';
 import LeadCta from '@/components/LeadCta';
 import { normalizeMetadata } from '@/lib/seo';
+import { LANGUAGE_PAIRS } from '@/lib/languagePairs';
 
 interface Props {
   params: { slug: string };
@@ -27,11 +28,16 @@ export function generateMetadata({ params }: Props): Metadata {
     keywords: page.keywords,
     alternates: {
       canonical: url,
-      languages: {
-        'uk-UA': `https://www.recruiter-i.club${page.ukPath}`,
-        'ru-UA': url,
-        'x-default': `https://www.recruiter-i.club${page.ukPath}`,
-      },
+      // Only claim a uk-UA alternate when that UA page pairs back to this
+      // RU page; hub pages (uslugi, stoimost, dokumenty) have no UA twin,
+      // and a one-way hreflang is ignored by Google.
+      languages: LANGUAGE_PAIRS.some(([uk, ru]) => uk === page.ukPath && ru === `/ru/${page.slug}`)
+        ? {
+            'uk-UA': `https://www.recruiter-i.club${page.ukPath}`,
+            'ru-UA': url,
+            'x-default': `https://www.recruiter-i.club${page.ukPath}`,
+          }
+        : { 'ru-UA': url, 'x-default': url },
     },
     openGraph: {
       title: page.title,
