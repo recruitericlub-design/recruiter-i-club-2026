@@ -78,8 +78,21 @@ export default function PartnerPage({ locale, country }: { locale: PartnerLocale
   const intro = country ? country.intro[locale] : t.hubIntro;
   const defaultCountry = country ? country.name[locale] : undefined;
 
+  const pageUrl = `https://www.recruiter-i.club${country ? partnerCountryPath(country, locale) : partnerHubPath(locale)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description: intro,
+    url: pageUrl,
+    inLanguage: locale === 'en' ? 'en' : 'ru-UA',
+    isPartOf: { '@type': 'WebSite', name: 'Recruiter I Club', url: 'https://www.recruiter-i.club/' },
+    about: { '@type': 'EmploymentAgency', name: 'Recruiter I Club', url: 'https://www.recruiter-i.club/' },
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="space-y-5">
         <div className="inline-flex items-center gap-2">
           {country && <CountryFlag code={countryCodeFromSlug(country.slug)} className="w-5 h-3.5" />}
